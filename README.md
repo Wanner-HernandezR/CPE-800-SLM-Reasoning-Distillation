@@ -63,57 +63,90 @@ The goal is to preserve useful reasoning while reducing reasoning supervision th
 
 This is currently a preliminary research direction and will continue to be evaluated against related work on CoT compression, pruning, and reasoning-step selection.
 
-## Planned Experimental Structure
+## Experimental Implementation and Results
 
-Based on advisor feedback, the initial experiments will use:
+### Experimental Setup
 
-- **Model Family:** Qwen2.5 or Qwen3
-- **Student Model Range:** 0.5B–7B parameters
-- **Initial Dataset:** GSM8K
+- Student model: Qwen/Qwen2.5-0.5B-Instruct
+- Dataset: GSM8K
+- Training examples: 1,024
+- Held-out validation examples: 100
+- Training method: LoRA fine-tuning
+- Reasoning supervision: GSM8K reference solutions
 
-The experimental structure is currently planned as:
+The current experiments use GSM8K reference reasoning.
+A separate teacher model was not used to generate these
+training chains.
 
-1. Base Small Language Model
-2. Standard Full Chain-of-Thought Distillation
-3. Existing Relevant Distillation Method
-4. Proposed Student-Aware Step-Level Method
+### Validation Results
 
-The initial experiments will begin with a manageable student model before expanding to additional model sizes.
+| Experiment | Accuracy |
+|---|---:|
+| Original student | 47% (provisional, manually adjusted) |
+| Full-CoT, 64 examples | 39% (provisional, manually adjusted) |
+| Full-CoT, 256 examples | 36% |
+| Full-CoT, 1,024 examples | 36% |
+| Student-aware weighting, 1,024 examples | 35% |
 
-## Evaluation
+All results refer to the same 100-question validation set.
 
-Possible evaluation measurements include:
+The 1,024-example weighted model corrected six errors
+made by the Full-CoT model but regressed on seven other
+questions. No improvement in aggregate answer accuracy
+has yet been demonstrated.
 
-- Reasoning / answer accuracy
-- Reasoning length
-- Number of generated tokens
-- Inference efficiency
-- Training efficiency, where practical
+### Step-Level Student Analysis
 
-Testing multiple student sizes may also help determine whether the usefulness of different reasoning supervision changes with student capability.
+Using the original student model:
 
-## Current Project Stage
+- 1,024 training questions were analyzed.
+- 3,718 reasoning steps received NLL scores.
+- 2,599 steps were classified KEEP.
+- 828 steps were classified ADAPT_CANDIDATE.
+- 291 steps were classified KEEP_REVIEW.
 
-**Current Stage: Literature Review + Baseline Experimental Development**
+Dependency relationships are heuristic candidates,
+not fully verified logical dependencies.
 
-### Completed
+### Adaptation Pilot
 
-- Reviewed foundational work on reasoning distillation
-- Reviewed six recent papers related to CoT distillation and student capability
-- Identified limitations in full-CoT reasoning transfer
-- Identified student capability as an important factor in reasoning distillation
-- Narrowed the research direction toward individual reasoning-step selection
-- Received advisor feedback supporting the individual reasoning-step direction
-- Selected Qwen2.5/Qwen3 as the initial model family
-- Selected GSM8K as the initial reasoning dataset
+Six conservative rewriting proposals were evaluated.
 
-### Current Work
+All six produced lower step-level NLL than their
+original versions, with an average change of
+approximately -0.640.
 
-- Preparing the Qwen + GSM8K experimental environment
-- Implementing the Base SLM evaluation
-- Preparing the standard Full-CoT distillation baseline
-- Continuing focused literature review on step-level reasoning selection
-- Developing the Mid-Stage research report
+The generator covered only 6 of 828 adaptation
+candidates (0.72%). Some proposals still require
+semantic review.
+
+These NLL reductions do not demonstrate improved
+downstream accuracy.
+
+### Method Status
+
+The proposed framework uses KEEP, ADAPT, and REMOVE
+decisions based on student difficulty and reasoning
+dependencies.
+
+The completed weighted-LoRA experiment is an ablation,
+not the full KEEP/ADAPT/REMOVE implementation.
+
+Automatic removal has not been validated, and no
+complete adapted model has yet demonstrated improved
+held-out accuracy.
+
+### Reproducibility
+
+Primary implementation files are maintained in src/.
+Selected experimental outputs are maintained in results/.
+
+Processed datasets and model checkpoints are excluded
+from Git because they are generated or stored locally.
+
+The Stevens Linux environment uses Python 3.11,
+PyTorch 2.7.1 with CUDA 12.6, Transformers 4.52.4,
+and PEFT 0.15.2.
 
 ## Research Papers Reviewed
 
@@ -170,19 +203,24 @@ pp. 27045–27057, 2026.
 
 ## Next Steps
 
-1. Set up Qwen and GSM8K experimental environment.
-2. Evaluate the base student model on GSM8K.
-3. Implement the standard Full-CoT distillation baseline.
-4. Continue reviewing closely related work on CoT pruning, compression, and step-level selection.
-5. Refine the proposed student-aware step-level method.
-6. Compare the proposed method against the baseline approaches.
-7. Record and analyze experimental results.
-8. Continue development of the Mid-Stage report.
+1. Verify and expand dependency-safe reasoning adaptations.
+2. Audit the final-answer evaluation procedure.
+3. Evaluate the complete student-aware method against
+   the existing baselines.
+4. Improve source-code organization and reproducibility.
+5. Finalize the research poster for November 27, 2026.
+6. Continue the IEEE-format final research paper.
 
 ## Project Status
 
-**Research:** In Progress  
-**Literature Review:** In Progress  
-**Baseline Implementation:** Starting  
-**Proposed Method:** Preliminary Design  
-**Experiments:** Starting
+**Research:** In progress
+
+**Full-CoT baseline:** Completed through 1,024 examples
+
+**Student-aware weighting ablation:** Completed
+
+**Step-level NLL analysis:** Completed
+
+**Keep/Adapt/Remove implementation:** In development
+
+**Poster target:** November 27, 2026
