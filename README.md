@@ -291,6 +291,15 @@ vol. 36, no. 11, pp. 19820–19833, 2025.
 Findings of the Association for Computational Linguistics: ACL 2026,
 pp. 27045–27057, 2026.
 
+### Benchmark and Dataset References
+
+[11] K. Cobbe et al., "Training Verifiers to Solve Math Word Problems," arXiv preprint arXiv:2110.14168, 2021.
+
+**Paper:** https://arxiv.org/abs/2110.14168
+
+**Dataset:** https://huggingface.co/datasets/openai/gsm8k
+
+
 ## Next Steps
 
 1. Verify and expand dependency-safe reasoning adaptations.
