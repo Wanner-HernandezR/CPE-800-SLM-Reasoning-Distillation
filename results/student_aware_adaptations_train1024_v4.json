@@ -1,0 +1,4238 @@
+{
+  "experiment": "arithmetic_scaffolding_rewrites_v4",
+  "source": "results/student_aware_decisions_train1024.json",
+  "questions_processed": 1024,
+  "proposals_created": 10,
+  "semantic_validation_complete": false,
+  "ready_for_training": false,
+  "counts": {
+    "candidates": 828,
+    "not_proposed": 818,
+    "proposals": 10,
+    "verified_arithmetic_scaffolding": 4,
+    "verified_average_clarification": 1,
+    "contextual_spelling": 1,
+    "question_grounded_name": 2,
+    "grammar_clarification": 1,
+    "verified_promotion_explanation": 1,
+    "verified_doubling_clarification": 1
+  },
+  "results": [
+    {
+      "dataset_index": 355,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4028,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6067,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 86,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 383,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6970,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3481,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7145,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 991,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4707,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7155,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6033,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4860,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6601,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 753,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3908,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7204,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4945,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3163,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3147,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 759,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3601,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 140,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 686,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6804,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6555,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 244,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4132,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3112,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2283,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1022,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3035,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 53,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 573,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 839,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4170,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5813,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "First, we need to determine how many cell phones each machine makes per minute. We do this by performing 10/2= 5 cell phones each minute per machine.",
+          "proposed": "To determine how many cell phones each machine makes per minute, calculate 10/2= 5 cell phones each minute per machine.",
+          "nll": 1.1968917846679688,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_arithmetic_scaffolding"
+          ],
+          "review_required": true
+        },
+        {
+          "step_index": 2,
+          "original": "Next, we determine how many machines are needed in total by dividing the desired outcome of 50 by the rate of production of an individual machine, finding 50/5=10 machines needed.",
+          "proposed": "Next, to determine how many machines are needed in total, divide the desired outcome of 50 by the rate of production of an individual machine: 50/5=10 machines needed.",
+          "nll": 1.2775944471359253,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_arithmetic_scaffolding"
+          ],
+          "review_required": true
+        }
+      ]
+    },
+    {
+      "dataset_index": 912,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3428,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5275,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1292,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2276,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4139,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5745,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1628,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6778,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 356,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4970,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1563,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1763,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4597,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1564,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2757,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6440,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4467,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5062,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4493,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5457,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6942,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1998,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 71,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1618,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2253,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5701,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2349,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3934,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6074,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2329,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2668,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1675,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2078,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2982,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7323,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2817,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3952,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 60,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4392,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6470,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5865,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6611,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6536,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5747,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2389,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6671,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3521,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 922,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4931,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4365,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2278,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 177,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2506,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6216,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3100,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2227,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5719,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5977,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7308,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5309,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2364,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3059,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 837,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1670,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4274,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1166,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4310,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2166,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5733,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2940,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1275,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5827,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1178,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 918,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 865,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6913,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4535,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 796,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5855,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1530,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4542,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3449,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7018,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3179,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1273,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3141,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6953,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3839,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5744,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5392,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 338,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3456,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 874,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6008,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2145,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6121,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4121,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3423,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1755,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3511,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 712,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6356,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5961,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4837,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 727,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1307,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5656,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4512,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3945,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6839,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4827,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1803,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4164,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2081,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6066,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 692,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7377,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1799,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4869,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3092,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6929,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 406,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6728,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6094,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1143,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7375,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 227,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3256,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3170,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6017,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1805,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3717,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7275,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7121,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2006,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4488,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 99,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5750,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4054,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4656,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4747,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 27,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 192,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1828,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5025,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7230,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3880,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2787,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2102,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6302,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3702,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2939,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 792,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 767,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2509,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4417,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4840,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2652,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3334,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 807,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 938,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6630,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7159,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5441,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5914,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 204,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5239,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4373,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5323,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6254,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5428,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2856,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2063,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1665,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3010,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6957,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5863,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2799,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5238,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3263,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 697,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5998,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1498,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5994,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7092,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1555,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1722,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2692,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6795,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4147,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1905,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1952,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 914,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 762,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6157,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2615,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2360,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3763,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 260,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 288,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1791,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 217,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3462,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3436,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2830,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4307,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 41,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4464,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5697,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1589,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2339,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1939,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1097,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5806,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6882,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5543,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3679,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6138,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4333,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 70,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 695,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6282,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 156,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6490,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4666,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4654,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5418,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6116,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1865,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6115,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4673,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 909,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3844,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 116,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 793,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1487,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3245,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6968,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7029,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1945,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 390,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3612,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1801,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2160,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5208,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1293,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3487,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1980,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1173,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 111,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1496,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5512,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2054,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6179,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4435,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 470,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3366,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5916,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3083,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6973,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7469,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3863,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4116,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2533,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1343,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6815,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2429,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4479,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4484,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5925,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4788,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5195,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2326,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4624,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6022,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1569,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1747,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 188,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6586,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4210,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3430,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 818,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 503,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 907,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5467,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2399,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3636,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4176,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2949,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4384,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3589,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4667,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6333,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2566,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1046,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5618,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 900,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5538,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1984,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7040,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1940,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4070,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3978,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6670,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2623,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1068,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7362,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2246,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2322,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6923,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2416,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1684,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1201,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 885,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 353,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1590,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2031,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3694,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5411,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3300,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6024,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2476,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4126,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3322,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2718,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 443,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6797,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1622,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7113,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6317,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 639,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3895,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5576,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5310,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 724,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3526,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "First, we need to find out which fruit is cheaper individually. We start by figuring out the price for a single apple by performing 200/10= 20 cents per apple.",
+          "proposed": "First, we need to find out which fruit is cheaper individually. We start by figuring out the price for a single apple by calculating 200/10= 20 cents per apple.",
+          "nll": 1.8229783773422241,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_arithmetic_scaffolding"
+          ],
+          "review_required": true
+        }
+      ]
+    },
+    {
+      "dataset_index": 6126,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6918,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5537,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2053,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5166,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1096,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3408,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4626,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2697,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3744,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5875,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1611,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2504,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2854,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1925,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5194,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4697,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5741,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5141,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4203,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6383,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1282,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3714,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2248,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6019,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 347,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2434,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2968,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5279,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7053,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6820,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 620,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2910,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1521,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5708,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6513,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6086,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7381,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 297,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5803,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3924,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1212,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5431,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3587,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4276,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4797,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1238,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6987,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7060,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7165,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3047,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4701,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3220,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7331,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7189,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3070,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5314,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3416,
+      "adaptations": [
+        {
+          "step_index": 2,
+          "original": "These temperatures were over 7 days so the average temperature was 371/7 =53 degrees",
+          "proposed": "The average temperature over 7 days is 371/7=53 degrees.",
+          "nll": 2.1910088062286377,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_average_clarification"
+          ],
+          "review_required": true
+        }
+      ]
+    },
+    {
+      "dataset_index": 1466,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2487,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3678,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4831,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7131,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2419,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2015,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2209,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4998,
+      "adaptations": [
+        {
+          "step_index": 3,
+          "original": "Since she ads one color per year, 3 added colors = 3 added years",
+          "proposed": "Since she adds one color per year, 3 added colors = 3 added years",
+          "nll": 2.8044629096984863,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "contextual_spelling"
+          ],
+          "review_required": true
+        }
+      ]
+    },
+    {
+      "dataset_index": 5158,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1081,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 643,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5253,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4432,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4687,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4388,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 403,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5547,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1568,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1249,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1147,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 163,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5912,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6174,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6259,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6545,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7296,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4582,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3989,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6451,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 830,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5001,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2756,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4662,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 815,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6827,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3656,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4604,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4679,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7408,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7365,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 526,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4442,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2739,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4072,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 39,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3441,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6580,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1754,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3015,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4131,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3932,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3081,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5090,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1171,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2833,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4791,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 821,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5184,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6897,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4401,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6149,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6271,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2221,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5904,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6783,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6502,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5276,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6426,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 902,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3396,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 341,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5872,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1176,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4150,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 149,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7016,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1995,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3262,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 376,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5506,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2140,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 927,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5847,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1019,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3172,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2385,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 245,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1830,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3760,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4863,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3371,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5057,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5957,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 307,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7412,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4638,
+      "adaptations": [
+        {
+          "step_index": 4,
+          "original": "Everyone but Sonijs spend $9 + $6 + $4 = $19.",
+          "proposed": "Everyone except Sonja spends $9 + $6 + $4 = $19.",
+          "nll": 2.3927791118621826,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "question_grounded_name",
+            "grammar_clarification"
+          ],
+          "review_required": true
+        }
+      ]
+    },
+    {
+      "dataset_index": 2679,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6425,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6734,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7137,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 824,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3807,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 850,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6560,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 984,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4769,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5571,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7000,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2280,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4633,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1876,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6136,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 954,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4066,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7117,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2605,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5833,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1231,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1416,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5478,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3808,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3342,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4799,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3098,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2454,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2630,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5906,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3253,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 629,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4844,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4922,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7270,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3209,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 437,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4282,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4845,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2149,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2007,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1976,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4645,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4555,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5922,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2772,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3505,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7023,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 846,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 25,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1317,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3186,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6351,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3064,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5067,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3755,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4655,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5156,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1013,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6573,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 250,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3687,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5379,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5526,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3909,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6578,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2312,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2907,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6751,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1658,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2658,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7269,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3599,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6570,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2002,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6861,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5008,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 978,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1438,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5377,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6936,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7128,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6638,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 425,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 240,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4557,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3333,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4754,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 901,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6292,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5908,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7059,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4886,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5224,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4198,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3409,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6119,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6343,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7030,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6644,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3859,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5665,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3387,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7318,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 921,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 693,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 710,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3358,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "He got 10/2=5 paid",
+          "proposed": "Under the buy-one-get-one-free promotion, only 10/2=5 items must be paid for.",
+          "nll": 2.143531560897827,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_promotion_explanation"
+          ],
+          "review_required": true
+        }
+      ]
+    },
+    {
+      "dataset_index": 4576,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7180,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4526,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4374,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2185,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3507,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2164,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 646,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5972,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 418,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 719,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3152,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6301,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1059,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2646,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 329,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3785,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7289,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4189,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2255,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2250,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5574,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1654,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1024,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1251,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6642,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 504,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1108,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6759,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3303,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 528,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3145,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4851,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1385,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5453,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2369,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4364,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 899,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4603,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 459,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1305,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5328,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 65,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5434,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5730,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5164,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1706,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2883,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3541,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2758,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4123,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6420,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1780,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3269,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 75,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2382,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1694,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3703,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1874,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3134,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1900,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2394,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5240,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1491,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3124,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4571,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7170,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5404,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6473,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 73,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4485,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3627,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6658,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1917,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3696,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5936,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6934,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 312,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5734,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 827,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 125,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1156,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4545,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6916,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5318,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2323,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2515,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1592,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1690,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6517,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1632,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5482,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1402,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5343,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2295,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6326,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3102,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 154,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7146,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2645,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4174,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6212,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5795,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7321,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5808,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3042,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3174,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3068,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6828,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 934,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3159,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1860,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5541,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4154,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1503,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3016,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5798,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1439,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4778,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2974,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1927,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 268,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3549,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2186,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3090,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6867,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4818,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 20,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6135,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2412,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5063,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3997,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5102,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 97,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6162,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2874,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2553,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2321,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4249,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2181,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 420,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1793,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6241,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4049,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1738,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1435,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4773,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6557,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7442,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2620,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5077,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3315,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3211,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6352,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4138,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1988,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1696,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1815,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6962,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6626,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4019,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3106,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5763,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4360,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2535,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2184,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 232,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7140,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 230,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2125,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2191,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4716,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6234,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1445,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6554,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5013,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4024,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6072,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6685,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 619,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3537,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5233,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2120,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3770,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4149,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2264,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3034,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4980,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5045,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3200,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5407,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "First, we need to determine how many hours Jill studied in total. To find this out, we begin by performing 2*2= 4 hours spent on day two, double what she spent on day 1.",
+          "proposed": "On day two, Jill studied twice as long as on day 1: 2*2=4 hours.",
+          "nll": 2.2316184043884277,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_doubling_clarification"
+          ],
+          "review_required": true
+        }
+      ]
+    },
+    {
+      "dataset_index": 6243,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 185,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7234,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1323,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 374,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4971,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2667,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7043,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3379,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1723,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4907,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6994,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3920,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2446,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 750,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1743,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7317,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6701,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4100,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3132,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6014,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1885,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6548,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2354,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2193,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3477,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2902,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5886,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2466,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3922,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7116,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3535,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5671,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3340,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4864,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4940,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5507,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2457,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2418,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 513,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 91,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "First, we need to determine the length of John's workday if he decides to earn the bonus. We do this by performing 8+2= 10 hours for his workday.",
+          "proposed": "To determine the length of John's workday if he decides to earn the bonus, calculate 8+2= 10 hours for his workday.",
+          "nll": 1.2177917957305908,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_arithmetic_scaffolding"
+          ],
+          "review_required": true
+        }
+      ]
+    },
+    {
+      "dataset_index": 4036,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3023,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 162,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5933,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1229,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4264,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6387,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4081,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5940,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2805,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7024,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2649,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1856,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4171,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1852,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7384,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6802,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5093,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2609,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 606,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2842,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1798,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7450,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1841,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3729,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4723,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3776,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7400,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3372,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2740,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 132,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4965,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1326,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1734,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7202,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1347,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1688,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4240,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6272,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 713,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2725,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4397,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1848,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1595,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2802,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6777,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2513,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 755,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1983,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7133,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1349,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 434,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6912,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7291,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1518,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4992,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1483,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6112,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1678,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6808,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 290,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3204,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1746,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1006,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1035,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1676,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5685,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5542,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1478,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5097,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7397,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 549,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4472,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5722,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5586,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4974,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4731,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5769,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4182,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3795,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1559,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3161,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5159,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4605,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1955,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 36,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4219,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 431,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7350,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1442,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7332,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7456,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5382,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1520,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4525,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3074,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2018,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1328,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 651,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4692,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 465,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5717,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5183,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1250,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7395,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2611,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1878,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7005,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1040,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1268,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2268,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4258,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3947,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1892,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5214,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3632,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7015,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4267,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3208,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "By adding together Monday and Tuesday, Saah has 20+18= 38 pencils",
+          "proposed": "By adding together Monday and Tuesday, Sarah has 20+18= 38 pencils",
+          "nll": 2.2129740715026855,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "question_grounded_name"
+          ],
+          "review_required": true
+        }
+      ]
+    },
+    {
+      "dataset_index": 3126,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 462,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6961,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6096,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1181,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1227,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4908,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6084,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3207,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 117,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3297,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2183,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3323,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7272,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 5272,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4928,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4268,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 7135,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2498,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3634,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3144,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1042,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 570,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3039,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4134,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2995,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 108,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4487,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 3280,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 4192,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 2197,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 1494,
+      "adaptations": []
+    },
+    {
+      "dataset_index": 6890,
+      "adaptations": []
+    }
+  ]
+}

@@ -19,6 +19,98 @@ NUMBER = re.compile(
 )
 
 
+
+ARITHMETIC_EQUATION = re.compile(
+    r"(?<![\w.])(-?\d+(?:\.\d+)?)\s*"
+    r"([+\-*/])\s*"
+    r"(-?\d+(?:\.\d+)?)\s*"
+    r"=\s*(-?\d+(?:\.\d+)?)(?![\w.])"
+)
+
+
+def simplify_verified_arithmetic(text):
+    """Simplify arithmetic wording without changing numbers."""
+
+    matches = list(ARITHMETIC_EQUATION.finditer(text))
+
+    # Avoid ambiguous or chained equations.
+    if len(matches) != 1 or text.count("=") != 1:
+        return text
+
+    match = matches[0]
+
+    a = Decimal(match.group(1))
+    b = Decimal(match.group(3))
+    result = Decimal(match.group(4))
+    op = match.group(2)
+
+    correct = {
+        "+": lambda: a + b == result,
+        "-": lambda: a - b == result,
+        "*": lambda: a * b == result,
+        "/": lambda: b != 0 and a / b == result,
+    }[op]()
+
+    if not correct:
+        return text
+
+    # Reusable two-sentence arithmetic explanation.
+    pattern = (
+        r"First,\s+we need to determine "
+        r"(?P<goal>[^.!?]+)\.\s+"
+        r"We do this by performing "
+        r"(?P<calculation>[^.!?]+)\.?"
+    )
+
+    found = re.fullmatch(pattern, text, re.IGNORECASE)
+
+    if found and ARITHMETIC_EQUATION.search(
+        found["calculation"]
+    ):
+        return (
+            f"To determine {found['goal']}, calculate "
+            f"{found['calculation'].rstrip('.')}."
+        )
+
+    # Reusable division explanation.
+    pattern = (
+        r"Next,\s+we determine "
+        r"(?P<goal>[^.!?]+?) by dividing "
+        r"(?P<description>[^.!?]+?), finding "
+        r"(?P<calculation>[^.!?]+)\.?"
+    )
+
+    found = re.fullmatch(pattern, text, re.IGNORECASE)
+
+    if found and ARITHMETIC_EQUATION.search(
+        found["calculation"]
+    ):
+        return (
+            f"Next, to determine {found['goal']}, "
+            f"divide {found['description']}: "
+            f"{found['calculation'].rstrip('.')}."
+        )
+
+    # Shorten calculation-specific filler.
+    prefix = text[:match.start()]
+
+    replacements = (
+        ("We do this by performing ", "We calculate "),
+        ("we begin by performing ", "we calculate "),
+        ("by performing ", "by calculating "),
+    )
+
+    for old, new in replacements:
+        if prefix.lower().endswith(old.lower()):
+            return (
+                prefix[:-len(old)]
+                + new
+                + text[match.start():]
+            )
+
+    return text
+
+
 def propose_adaptation(original, question):
     """
     Generate a conservative proposed rewrite.
@@ -202,6 +294,17 @@ def propose_adaptation(original, question):
             "verified_doubling_clarification"
         )
 
+    # V4: General arithmetic-scaffolding adaptation.
+    # Every proposal still requires semantic review.
+    if not rules:
+        simplified = simplify_verified_arithmetic(text)
+
+        if simplified != text:
+            text = simplified
+            rules.append(
+                "verified_arithmetic_scaffolding"
+            )
+
     # Reject unchanged candidates.
 
     if not rules or text == original.strip():
@@ -250,7 +353,7 @@ def main():
         "--output",
         default=(
             "results/"
-            "student_aware_adaptations_train1024_v3.json"
+            "student_aware_adaptations_train1024_v4.json"
         ),
     )
 
@@ -371,7 +474,7 @@ def main():
     # Preserve full proposal metadata.
 
     payload = {
-        "experiment": "conservative_rewrites_v3",
+        "experiment": "arithmetic_scaffolding_rewrites_v4",
         "source": args.input,
         "questions_processed": len(results),
         "proposals_created": counts["proposals"],

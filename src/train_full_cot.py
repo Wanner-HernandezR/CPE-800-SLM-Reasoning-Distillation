@@ -39,7 +39,7 @@ def load_examples(path, tokenizer, max_length):
                 add_generation_prompt=True,
             )
 
-            prompt_ids = prompt_encoding["input_ids"]
+            prompt_ids = (prompt_encoding if isinstance(prompt_encoding, list) else prompt_encoding["input_ids"])
 
             target_response = (
                 f"{record['reasoning']}\n"
@@ -122,7 +122,7 @@ def main():
     print("Loading student model...")
     model = AutoModelForCausalLM.from_pretrained(
         args.model,
-        dtype=torch.float32,
+        torch_dtype=torch.float32,
     ).to("cuda")
 
     model.config.use_cache = False

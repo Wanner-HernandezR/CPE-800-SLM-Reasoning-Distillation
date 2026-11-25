@@ -37,6 +37,15 @@ def extract_model_answer(response):
     if final_match:
         return final_match.group(1).replace(",", "")
 
+    # Prefer an explicit boxed final answer over unrelated numbers.
+    boxed_answers = re.findall(
+        r"\\boxed\s*\{\s*\$?(-?\d+(?:,\d{3})*(?:\.\d+)?)\s*\}",
+        response,
+    )
+
+    if boxed_answers:
+        return boxed_answers[-1].replace(",", "")
+
     # Fallback for responses that do not follow the requested format
     numbers = re.findall(
         r"-?\d+(?:,\d{3})*(?:\.\d+)?",

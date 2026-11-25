@@ -63,7 +63,7 @@ def main():
 
     model = AutoModelForCausalLM.from_pretrained(
         args.model,
-        dtype="auto",
+        torch_dtype="auto",
         device_map="auto",
     )
 

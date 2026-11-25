@@ -146,7 +146,8 @@ def token_weighted_example(
     decisions,
     tokenizer,
     max_length,
-    adapt_weight
+    adapt_weight,
+    protect_final_step=False
 ):
 
     messages = [
@@ -237,11 +238,19 @@ def token_weighted_example(
 
         end = start + len(text)
 
+        action = decision["action"]
+
+        if (
+            protect_final_step
+            and len(spans) == len(decisions) - 1
+        ):
+            action = "KEEP"
+
         spans.append(
             (
                 start,
                 end,
-                decision["action"]
+                action
             )
         )
 
@@ -326,7 +335,7 @@ def token_weighted_example(
         "prompt_length": len(prompt_ids),
         "token_weights": token_weights,
         "weighted_token_count": sum(
-            weight > 1.0
+            weight != 1.0
             for weight in token_weights
         )
     }
@@ -341,7 +350,8 @@ def prepare_examples(
     by_id,
     tokenizer,
     max_length,
-    adapt_weight
+    adapt_weight,
+    protect_final_step=False
 ):
 
     examples = []
@@ -358,7 +368,8 @@ def prepare_examples(
             decisions=by_id[qid],
             tokenizer=tokenizer,
             max_length=max_length,
-            adapt_weight=adapt_weight
+            adapt_weight=adapt_weight,
+            protect_final_step=protect_final_step
         )
 
         if example is None:
@@ -461,6 +472,12 @@ def main():
     )
 
     parser.add_argument(
+        "--protect-final-step",
+        action="store_true",
+        help="Preserve normal weight on the final reasoning step"
+    )
+
+    parser.add_argument(
         "--check-only",
         action="store_true",
         help=(
@@ -483,11 +500,11 @@ def main():
 
     if (
         not math.isfinite(args.adapt_weight)
-        or args.adapt_weight <= 1.0
+        or args.adapt_weight <= 0.0
     ):
         parser.error(
             "--adapt-weight must be finite "
-            "and greater than 1.0"
+            "and greater than 0.0"
         )
 
     # Load prepared training records and decisions.
@@ -546,7 +563,8 @@ def main():
         by_id=by_id,
         tokenizer=tokenizer,
         max_length=args.max_length,
-        adapt_weight=args.adapt_weight
+        adapt_weight=args.adapt_weight,
+        protect_final_step=args.protect_final_step
     )
 
     if args.check_only:
