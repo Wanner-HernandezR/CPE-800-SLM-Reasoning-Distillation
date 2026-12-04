@@ -147,7 +147,8 @@ def token_weighted_example(
     tokenizer,
     max_length,
     adapt_weight,
-    protect_final_step=False
+    protect_final_step=False,
+    final_answer_weight=1.0
 ):
 
     messages = [
@@ -315,6 +316,32 @@ def token_weighted_example(
                 f"step {step_number}"
             )
 
+
+    # Apply optional extra weight to final numerical answer tokens.
+    # Keep FINAL_ANSWER label and EOS token at normal weight.
+    # With the default 1.0, existing behavior is unchanged.
+    if final_answer_weight != 1.0:
+        answer_start = len(reasoning) + len("\nFINAL_ANSWER: ")
+        answer_end = len(target_response)
+
+        if target_response[answer_start:answer_end] != str(
+            record["final_answer"]
+        ):
+            raise ValueError("Final-answer span mismatch")
+
+        answer_token_indices = [
+            i for i, (start, end) in enumerate(offsets)
+            if end > start
+            and start < answer_end
+            and end > answer_start
+        ]
+
+        if not answer_token_indices:
+            raise ValueError("No final-answer tokens identified")
+
+        for i in answer_token_indices:
+            token_weights[i] = final_answer_weight
+
     # Include the EOS token at normal weight.
     target_ids.append(
         tokenizer.eos_token_id
@@ -351,7 +378,8 @@ def prepare_examples(
     tokenizer,
     max_length,
     adapt_weight,
-    protect_final_step=False
+    protect_final_step=False,
+    final_answer_weight=1.0
 ):
 
     examples = []
@@ -369,7 +397,8 @@ def prepare_examples(
             tokenizer=tokenizer,
             max_length=max_length,
             adapt_weight=adapt_weight,
-            protect_final_step=protect_final_step
+            protect_final_step=protect_final_step,
+            final_answer_weight=final_answer_weight
         )
 
         if example is None:
@@ -464,6 +493,13 @@ def main():
     )
 
     parser.add_argument(
+        "--final-answer-weight",
+        type=float,
+        default=1.0,
+        help="Loss weight for final numerical answer tokens"
+    )
+
+    parser.add_argument(
         "--output",
         default=(
             "checkpoints/"
@@ -504,6 +540,15 @@ def main():
     ):
         parser.error(
             "--adapt-weight must be finite "
+            "and greater than 0.0"
+        )
+
+    if (
+        not math.isfinite(args.final_answer_weight)
+        or args.final_answer_weight <= 0.0
+    ):
+        parser.error(
+            "--final-answer-weight must be finite "
             "and greater than 0.0"
         )
 
@@ -564,7 +609,8 @@ def main():
         tokenizer=tokenizer,
         max_length=args.max_length,
         adapt_weight=args.adapt_weight,
-        protect_final_step=args.protect_final_step
+        protect_final_step=args.protect_final_step,
+        final_answer_weight=args.final_answer_weight
     )
 
     if args.check_only:

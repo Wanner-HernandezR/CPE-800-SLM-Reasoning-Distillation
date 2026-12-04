@@ -1,0 +1,324 @@
+{
+  "experiment": "V6B verification-assisted inference",
+  "dataset": "data/processed/gsm8k_reference_cot_development500_v2.jsonl",
+  "total_examples": 500,
+  "flagged_examples": 51,
+  "initial_correct": 232,
+  "corrected": 14,
+  "regressed": 2,
+  "final_correct": 244,
+  "final_accuracy": 0.488,
+  "mcnemar_p": 0.004180908203125,
+  "remaining39_corrected": 10,
+  "remaining39_regressed": 2,
+  "remaining39_mcnemar_p": 0.03857421875,
+  "status": "Exploratory development evaluation",
+  "comparison": [
+    {
+      "dataset_index": 50,
+      "group": "Pilot",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 500,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 609,
+      "group": "Remaining",
+      "before": false,
+      "after": true
+    },
+    {
+      "dataset_index": 715,
+      "group": "Remaining",
+      "before": false,
+      "after": true
+    },
+    {
+      "dataset_index": 903,
+      "group": "Remaining",
+      "before": false,
+      "after": true
+    },
+    {
+      "dataset_index": 961,
+      "group": "Pilot",
+      "before": false,
+      "after": true
+    },
+    {
+      "dataset_index": 1074,
+      "group": "Pilot",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 1161,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 1253,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 1372,
+      "group": "Remaining",
+      "before": false,
+      "after": true
+    },
+    {
+      "dataset_index": 1421,
+      "group": "Remaining",
+      "before": false,
+      "after": true
+    },
+    {
+      "dataset_index": 1450,
+      "group": "Pilot",
+      "before": false,
+      "after": true
+    },
+    {
+      "dataset_index": 1540,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 1680,
+      "group": "Pilot",
+      "before": false,
+      "after": true
+    },
+    {
+      "dataset_index": 1742,
+      "group": "Remaining",
+      "before": false,
+      "after": true
+    },
+    {
+      "dataset_index": 2366,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 2378,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 3115,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 3528,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 3704,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 3794,
+      "group": "Remaining",
+      "before": false,
+      "after": true
+    },
+    {
+      "dataset_index": 4251,
+      "group": "Remaining",
+      "before": true,
+      "after": false
+    },
+    {
+      "dataset_index": 4299,
+      "group": "Pilot",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 4341,
+      "group": "Pilot",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 4551,
+      "group": "Remaining",
+      "before": false,
+      "after": true
+    },
+    {
+      "dataset_index": 4560,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 4660,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 4708,
+      "group": "Remaining",
+      "before": false,
+      "after": true
+    },
+    {
+      "dataset_index": 4711,
+      "group": "Remaining",
+      "before": true,
+      "after": false
+    },
+    {
+      "dataset_index": 4790,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 4882,
+      "group": "Remaining",
+      "before": false,
+      "after": true
+    },
+    {
+      "dataset_index": 5075,
+      "group": "Pilot",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 5247,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 5254,
+      "group": "Pilot",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 5399,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 5760,
+      "group": "Pilot",
+      "before": false,
+      "after": true
+    },
+    {
+      "dataset_index": 5862,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 5901,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 5965,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 5978,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 6111,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 6153,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 6334,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 6521,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 6605,
+      "group": "Remaining",
+      "before": true,
+      "after": true
+    },
+    {
+      "dataset_index": 6649,
+      "group": "Pilot",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 6650,
+      "group": "Pilot",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 6853,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 6920,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 7178,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    },
+    {
+      "dataset_index": 7240,
+      "group": "Remaining",
+      "before": false,
+      "after": false
+    }
+  ]
+}

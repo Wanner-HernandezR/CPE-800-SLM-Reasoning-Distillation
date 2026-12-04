@@ -1,0 +1,446 @@
+dataset_index,change,question,gold_answer,previous_prediction,v5_prediction,previous_reasoning,v5_reasoning,error_category,review_notes
+216,REGRESSED,"Missy had a giant piggy bank in her bedroom.  Every day she would search the house for change to put in her bank.  After 4 years, the bank was opened and it contained $450 in change.  If the second, third, and fourth-year she doubled the amount of money she put in the bank from the amount she had put in the previous year, how much money, in dollars, did she put in the bank the first year?",30,30,15,"Let x be the amount of money Missy put in the bank the first year.
+The second year she put in twice as much as the first year so that's 2x.
+The third year she put in twice as much as the second year so that's 2(2x) = 4x.
+The fourth year she put in twice as much as the third year so that's 2(4x) = 8x.
+So the total amount of money she put in the bank over the four years is x + 2x + 4x + 8x = 15x
+We know that the total amount of money in the bank after four years is $450 so we can set up an equation: 15x = 450
+Dividing both sides by 15 gives us x = 30
+Therefore, Missy put $30 in the bank the first year.
+FINAL_ANSWER: 30","Let's say Missy put $x$ dollars in the bank the first year.
+After the first year, she doubled that amount, so she put $2x$ dollars in the bank.
+In the second year, she doubled the amount again, so she put $4x$ dollars in the bank.
+In the third year, she doubled the amount once more, so she put $8x$ dollars in the bank.
+And in the fourth year, she doubled the amount one last time, so she put $16x$ dollars in the bank.
+The total amount of money in the bank after four years is $x + 2x + 4x + 8x + 16x = 31x$
+We know that the total amount of money in the bank is $450$, so we can set up an equation: $31x = 450$
+Dividing both sides by 31 gives us $x = 15$
+Therefore, Missy put $15$ dollars in the bank the first year.
+FINAL_ANSWER: 15",,
+325,CORRECTED,"Bob was creating a math test for an online platform.  He created 13 questions in the first hour.  Bob then doubled his rate for the second hour, and doubled his second hour rate for the third hour.  How many questions did Bob create in the three hours?",91,81,91,"In the first hour, Bob created 13 questions.
+In the second hour, he doubled his rate to create 2*13=26 questions.
+In the third hour, he doubled his second hour rate to create 2*26=52 questions.
+In total, Bob created 13+26+52=81 questions in the three hours.
+FINAL_ANSWER: 81","In the first hour, Bob created 13 questions.
+In the second hour, he doubled his rate to 26 questions.
+In the third hour, he doubled his second hour rate to 52 questions.
+So in total, Bob created 13 + 26 + 52 = 91 questions in the three hours.
+FINAL_ANSWER: 91",,
+345,REGRESSED,Adam earns $40 daily in his job. 10% of his money is deducted as taxes. How much money will Adam have earned after taxes after 30 days of work?,1080,1080,72,"He gets taxed at a rate of 10/100 = .1
+So he gets taxed for every $100 of his pay.
+After taxes, he has earned 40*.1=$4 less than his regular earnings.
+So he has earned 40-4=$36 per day.
+In 30 days, he would earn 36*30=$1080
+FINAL_ANSWER: 1080","He gets taxed at a rate of 10/100 = .1
+So he gets taxed for every $100 of his earnings.
+After taxes, he has earned 40*.1=$4 less than his original amount.
+So he still has 40-4=36 dollars left over.
+In total, he has 36+36=$72 dollars left over after taxes.
+FINAL_ANSWER: 72",,
+370,REGRESSED,"Nurse Missy is attending to the needs of 12 patients in her hospital ward.  Most of her patients require standard care, but one-third of her patients have special dietary requirements, which increases the serving time by 20%.  At dinner time, she brings each patient their meal. It takes 5 minutes to serve each standard care patient.  How long does it take, in minutes, for Missy to serve dinner to all of her patients?",64,64,14.6,"First find how many patients have special dietary requirements: 1/3 * 12 = 4 patients.
+Then add that number to the total number of patients to find the total number of patients who need special care: 4 + 12 = 16 patients.
+Then multiply the number of patients with special dietary requirements by the increase in serving time to find the number of patients served at lunchtime: 16 * .2 = 3.2 patients.
+Then subtract the number of patients served at lunchtime from the total number of patients to find the number of patients served at dinner time: 16 - 3.2 = 12.8 patients.
+Finally, multiply the number of patients served at dinner time by the time it takes to serve each patient to find the total time it takes to serve dinner: 12.8 * 5 = 64 minutes.
+FINAL_ANSWER: 64","First find how many patients have special dietary requirements: 12 patients / 3 = 4 patients.
+Then calculate the number of patients who do not have special dietary requirements: 12 patients - 4 patients = 8 patients.
+Then multiply that number by the increase in serving time to find the total time spent with the patients: 8 patients * (1 + 20%) = 8 patients * 1.2 = 9.6 minutes.
+Then add the time spent with the patients to find the total time spent serving meals: 9.6 minutes + 5 minutes = 14.6 minutes.
+FINAL_ANSWER: 14.6",,
+372,CORRECTED,TJ ran a 10K race last Saturday. He ran the first half in 20 minutes. He completed the second half in 30 minutes. What was his average time per kilometer?,5,10,5,"The total distance of the race is 10 kilometers.
+He ran the first half of the race in 20 minutes and the second half in 30 minutes.
+So he ran 5 kilometers in total (20 + 30 = 50 minutes).
+His average time per kilometer is 50/5 = 10 minutes.
+FINAL_ANSWER: 10","The total distance of the race is 10 kilometers.
+He ran the first half of the race in 20 minutes and the second half in 30 minutes.
+So he ran 5 kilometers in total (20 + 30 = 50 minutes).
+His average time per kilometer is 50/10 = 5 minutes.
+FINAL_ANSWER: 5",,
+673,CORRECTED,Ping pong balls sell for $.10 each.  Johnny buys 10000 for a prank.  He gets a 30% discount for buying in such large bulk.  How much does he pay?,700,1700,700,"The price of each ping pong ball is $0.10.
+Johnny bought 10000 ping pong balls.
+He gets a 30% discount on the total cost.
+To calculate the discounted price, we need to find 70% of the original price because 100% - 30% = 70%
+70% of $0.10 is .10 * 0.70 = $0.07
+So, Johnny pays $0.10 + $0.07 = $0.17 for each ping pong ball.
+Therefore, Johnny pays $0.17 * 10000 = $1700 for all the ping pong balls.
+FINAL_ANSWER: 1700","The cost of 10000 ping pong balls is $0.10 x 10000 = $1000.
+He gets a 30/100 discount on the price, so he pays $1000 - ($1000 x 30/100) = $700.
+FINAL_ANSWER: 700",,
+675,REGRESSED,"Andy is a lawyer who's working on two lawsuits. The first lawsuit has a 30% chance of paying out $5,000,000 upon a win and $0 if he loses it. The second lawsuit has a 50% chance of paying out $1,000,000 if Andy loses and a 50% chance of paying out $2,000,000 if he wins.  Expressed as a percentage, how much more likely is it that Andy loses both lawsuits compared to winning both of them?",20,20,-25,"The probability that Andy will lose the first lawsuit is 1 - .3 = .7.
+If he loses, then the probability that he will win the second lawsuit is 0.5.
+So the probability that he will lose both lawsuits is .7 * 0.5 = 0.35 or 35%
+The probability that he will win both lawsuits is .3 * .5 = 0.15 or 15%
+Therefore, the difference between the probabilities of losing both lawsuits and winning both lawsuits is 35% - 15% = 20%
+FINAL_ANSWER: 20","The probability that Andy will lose the first lawsuit is 1 - .3 = .7.
+If he loses, then the payout is $0, so the probability that he will lose the first lawsuit is .7 * .5 = .35.
+The probability that Andy will lose the second lawsuit is 1 - .5 = .5.
+If he loses, then the payout is $1,000,000, so the probability that he will lose the second lawsuit is .5 * .5 = .25.
+The probability that Andy will win both lawsuits is .3 * .5 = .15.
+So the probability that Andy will win both lawsuits is 1 - .15 = .85.
+Therefore, the probability that Andy will lose both lawsuits is .35 + .25 = .6.
+Thus, the difference between the probability that Andy will lose both lawsuits and the probability that he will win both lawsuits is .6 - .85 = -.25.
+FINAL_ANSWER: -25%",,
+789,CORRECTED,"James hurt himself exercising.  The pain subsided after 3 days, but he knew that the injury would take at least 5 times that long to fully heal. After that, he wanted to wait another 3 days before he started working out again.  If he wants to wait 3 weeks after that to start lifting heavy again, how long until he can lift heavy again?",39,18,39,"The injury will take 3*5=15 days to fully heal.
+So James has to wait an additional 15+3 = 18 days
+After waiting for 18 days, he can lift heavy again.
+FINAL_ANSWER: 18","The injury will take 3*5=15 days to fully heal.
+After that, James has to wait an additional 3 days before he can work out again.
+So far, it is 15+3 = 18 days since he last worked out.
+He wants to wait an extra 3 weeks or 21 days before he can lift heavy again.
+Therefore, he needs to wait a total of 18+21 = 39 days from now until he can lift heavy again.
+FINAL_ANSWER: 39",,
+866,CORRECTED,"Jake is retrieving the notes on a communal board, putting all of the red notes in the complaints bin and all of the blue notes in the compliments bin. The red notes were in 5 rows with 6 notes in each row. There are 2 blue notes under each of the red notes, as well as another 10 blue notes scattered at the bottom of the board. How many notes in total are put into the complaints and compliments bins?",100,150,100,"There are 5 x 6 = 30 red notes.
+There are 30 x 2 = 60 blue notes.
+So there are a total of 30 + 60 = 90 blue notes.
+Therefore, Jake puts 90 + 60 = 150 notes in the complaints and compliments bins.
+FINAL_ANSWER: 150","There are 5 x 6 = 30 red notes.
+There are 30 x 2 = 60 blue notes.
+So there are a total of 30 + 60 = 90 blue notes.
+Therefore, Jake puts 90 + 10 = 100 notes in the complaints and compliments bins.
+FINAL_ANSWER: 100",,
+1203,REGRESSED,"Josh has some money. He spent $1.75 on a drink, and then spent another $1.25. If he had $6 left, how much money, in dollars, did Josh have at first?",9,9,3,"He spent 1.75 + 1.25 = $3.
+So he had 6 + 3 = $9.
+FINAL_ANSWER: 9","He spent 1.75 + 1.25 = $3.
+So he had 6 - 3 = $3 before he bought the drink.
+FINAL_ANSWER: 3",,
+1421,REGRESSED,Xavier needs 84 paper plates for a housewarming party. He already has 21 green plates and 28 red plates. How many more plates should Xavier buy?,35,35,31,"First find the total number of plates Xavier already has: 21 + 28 = 49 plates
+Then subtract that number from the total number needed to find how many more plates he should buy: 84 - 49 = 35 plates
+FINAL_ANSWER: 35","He needs to buy 84-21-28=31 more plates.
+FINAL_ANSWER: 31",,
+1616,REGRESSED,"It’s exam season and Tristan has several exams to prepare for. On Monday, he studies for 4 hours then studies for twice this long on Tuesday. On Wednesday, Thursday, and Friday he studies for 3 hours each day. He wants to study for a total of 25 hours over the week and divides the remaining amount of study time evenly between Saturday and Sunday. How many hours does Tristan spend studying on Saturday?",2,2,4,"On Monday, Tristan studies for 4 x 2 = 8 hours.
+He studies for 3 x 3 = 9 hours on Thursday and Friday.
+So far, he has studied for 4 + 8 + 9 = 21 hours.
+Thus, he needs to study for 25 - 21 = 4 hours on Saturday.
+Therefore, he spends 4/2 = 2 hours studying on Saturday.
+FINAL_ANSWER: 2","On Monday, Tristan studies for 4 x 2 = 8 hours.
+He studies for 3 x 3 = 9 hours on Thursday and Friday.
+So far, he has studied for 8 + 9 = 17 hours.
+Thus, he needs to study for 25 - 17 = 8 hours.
+Therefore, he spends 8/2 = 4 hours studying on Saturday.
+FINAL_ANSWER: 4",,
+1680,REGRESSED,There were 349 pieces of candy in a bowl. Talitha took 108 pieces and Solomon took 153 pieces. How many pieces of candy remain in the bowl?,88,88,190,"The total number of candies taken out is 108 + 153 = 261.
+Therefore, there are 349 - 261 = 88 pieces of candy remaining in the bowl.
+FINAL_ANSWER: 88","To find out how many pieces of candy are left in the bowl, we need to subtract the number of pieces taken by Talitha and Solomon from the total number of pieces.
+So, 349 - 108 - 153 = 190 pieces of candy remain in the bowl.
+FINAL_ANSWER: 190",,
+1807,CORRECTED,"Oliver collects trading cards. He has twice as many Monster Club cards as Alien Baseball cards. His Battle Gremlins card collection is the largest at 48 cards, three times the size of his Alien Baseball card collection. How many Monster Club cards does Oliver have?",32,72,32,"He has 3 * 48 = 144 cards.
+So he has 144 / 2 = 72 Monster Club cards.
+FINAL_ANSWER: 72","He has 48/3 = 16 Alien baseball cards.
+So he has 16*2 = 32 Monster Club cards.
+FINAL_ANSWER: 32",,
+2020,CORRECTED,Bob can shuck 10 oysters in 5 minutes.  How many oysters can he shuck in 2 hours?,240,24,240,"First find how many minutes are in 2 hours: 2 hours * 60 minutes/hour = 120 minutes.
+Then divide the number of minutes Bob has to shuck by the time it takes him to shuck one oyster: 120 minutes / 5 minutes/ oyster = 24 oysters.
+FINAL_ANSWER: 24","First find how many oysters Bob can shuck in one minute: 10 oysters / 5 minutes = 2 oysters/minute.
+Then multiply that number by the number of minutes Bob has to work for to find the total number of oysters he can shuck: 2 oysters/minute * 60 minutes/hour * 2 hours = 240 oysters.
+FINAL_ANSWER: 240",,
+2286,CORRECTED,"Marta works on her grandparent's farm to raise money for a new phone. So far, she has collected $240. For every hour she works, she receives $10. Her grandmother often gives her tips, and she has collected $50 in tips in total. How many hours has Marta worked on the farm so far?",19,190,19,"To find out how many hours Marta has worked, we need to subtract the amount of money she has already earned from the total amount she has earned.
+So, 240 - 50 = 190
+Therefore, Marta has worked 190 hours on the farm so far.
+FINAL_ANSWER: 190","To find out how many hours Marta has worked, we need to subtract the amount of money she has already earned from the total amount she has earned.
+So, $240 - $50 = $190
+Since Marta earns $10 per hour, we can divide the remaining amount by the hourly rate to find out how many hours she has worked.
+$190 / $10 = 19
+Therefore, Marta has worked 19 hours on the farm so far.
+FINAL_ANSWER: 19",,
+2317,CORRECTED,"Zach was a waiter in a fancy restaurant.  His last table for the night was a party for 4 people.  The mom ordered lobster for $25.50, the dad ordered steak for $35.00 their twin boys both ordered a cheeseburger and fries for $13.50 each.  They started their meal with an appetizer that cost 8.50.  Everyone also ordered a dessert that cost $6.00 each.  They wanted to give a 20% tip for Zach on the bill.  What did the final bill total come to?",144,168,144,"The mom's order was $25.50.
+The dad's order was $35.00.
+Their two brothers' orders were $13.50 x 2 = $27.00.
+They ordered 3 cheeseburgers and 3 fries for a total of $13.50 x 3 = $40.50.
+The appetizer cost $8.50.
+Everyone else ordered desserts which cost $6.00 x 4 = $24.00.
+So the total cost of all the meals was $25.50 + $35.00 + $27.00 + $40.50 + $8.50 + $24.00 = $140.00.
+A 20% tip is 20/100 x $140.00 = $28.00.
+So the total amount they should have given as a tip was $28.00.
+Therefore, the final bill came to $140.00 + $28.00 = $168.00.
+FINAL_ANSWER: 168","The mom's order was $25.50.
+The dad's order was $35.00.
+Their two brothers' orders were $13.50 x 2 = $27.00.
+They had an appetizer that cost $8.50.
+Everyone else's order was $6.00 x 4 = $24.00.
+So the total of all the meals was $25.50 + $35.00 + $27.00 + $8.50 + $24.00 = $120.00.
+They want to give a 20% tip on the bill so they will get $120.00 x .20 = $24.00 as a tip.
+Therefore, the final bill came to $120.00 + $24.00 = $144.00.
+FINAL_ANSWER: 144",,
+2367,CORRECTED,"In a restaurant, the chef prepared 17 meals to sell for lunch. During lunch, he sold 12 meals. After lunch, the chef prepared another 5 meals for dinner. How many meals does the chef have for dinner, assuming he can use the remaining lunch meals as well?",10,25,10,"The chef has 17 - 12 = 5 more meals left from lunch.
+He will prepare an additional 5 * 5 = 25 meals for dinner.
+FINAL_ANSWER: 25","The chef has 17 - 12 = 5 more meals left from lunch.
+He then prepares an additional 5 meals for dinner, making it 5 + 5 = 10 meals for dinner.
+FINAL_ANSWER: 10",,
+2432,CORRECTED,"Annie brought 20 brownies to school.  She gave half of them to the school administrator to put in the faculty lounge.  Of the remaining brownies, she gave half to her best friend, Carl, and another two to her friend, Simon.  How many brownies did she have left?",3,-2,3,"Annie gave away 1/2 x 20 = 10 brownies to the school administrator.
+She had 20 - 10 = 10 brownies left after giving some to the administrator.
+She then gave 1/2 x 10 = 5 brownies to Carl.
+So she was left with 10 - 5 = 5 brownies.
+She also gave 2 + 5 = 7 brownies to Simon.
+Thus, Annie has 5 - 7 = -2 brownies left.
+FINAL_ANSWER: -2","Annie started with 20 brownies.
+She gave half of them to the school administrator, so she gave away 20/2 = 10 brownies.
+This leaves her with 20 - 10 = 10 brownies.
+She then gave half of these to her best friend, Carl, so he got 10/2 = 5 brownies.
+This leaves her with 10 - 5 = 5 brownies.
+Finally, she gave two more brownies to her friend, Simon, leaving her with 5 - 2 = 3 brownies.
+FINAL_ANSWER: 3",,
+2559,CORRECTED,"Ben's new car cost twice as much as his old car. He sold his old car for $1800 and used that to pay off some of the cost of his new car. He still owes another $2000 on his new car. How much did his old car cost, in dollars?",1900,0,1900,"Let x be the cost of Ben’s old car.
+He sold it for 1800 and paid 2x - 2000 for his new car.
+So x + (1800 - 2000) = 2x - 2000
+x - 2000 = 2x - 2000
+2x - x = 2000 - 2000
+x = 0
+FINAL_ANSWER: 0","Let x be the price of Ben’s old car.
+He paid 2x - 2000 = 1800
+2x = 3800
+x = 1900
+His old car cost 1900 dollars.
+FINAL_ANSWER: 1900",,
+2608,CORRECTED,"Anna puts three slices of ham in each sandwich. If she has 31 slices of ham, how many more slices of ham does she need to make 50 ham sandwiches?",119,269,119,"She needs a total of 2 * 3 = 6 slices of ham for each sandwich.
+So she needs 6 * 50 = 300 slices of ham.
+Therefore, Anna needs 300 - 31 = 269 more slices of ham.
+FINAL_ANSWER: 269","First find the total number of ham slices needed for 50 sandwiches: 50 * 3 = 150 slices
+Then subtract the number of slices Anna already has from the total number needed: 150 - 31 = 119 slices
+FINAL_ANSWER: 119",,
+2889,CORRECTED,"Sean and Sierra invited 200 guests to their wedding.  If 83% of the guests RSVP with a Yes response and 9% of the guests RSVP with a No response, how many guests did not respond at all?",16,34,16,"If 83% of the guests responded with a Yes, then there were 200 x . 83 = 166 guests who responded with a Yes.
+The number of guests who responded with a No is therefore 200 - 166 = 34 guests.
+Therefore, 34 guests did not respond at all.
+FINAL_ANSWER: 34","If 83% of the guests responded with a Yes, then there were 200 x . 83 = 166 guests who responded with a Yes.
+If 9% of the guests responded with a No, then there were 200 x . 9 = 18 guests who responded with a No.
+The total number of guests who responded was 166 + 18 = 184 guests.
+Therefore, the number of guests who did not respond is 200 - 184 = 16 guests.
+FINAL_ANSWER: 16",,
+2979,CORRECTED,"Barbeck has two times as many guitars as Steve, but Davey has three times as many guitars as Barbeck. If there are 27 guitars altogether, how many guitars does Davey have?",18,54,18,"Steve has 27/3=9 guitars.
+Barbeck has 9*2=18 guitars.
+Davey has 18*3=54 guitars.
+FINAL_ANSWER: 54","Let x be the number of guitars that Steve has.
+Barbeck has 2x guitars.
+Davey has 3(2x) = 6x guitars.
+The total is 2x + 6x = 8x = 27
+x = 3
+So Steve has 3 guitars and Barbeck has 2*3 = 6 guitars.
+Davy has 6*3 = 18 guitars.
+FINAL_ANSWER: 18",,
+3040,REGRESSED,"Tim is 5 years old. His cousin, Rommel, is thrice as old as he is. His other cousin, Jenny, is 2 years older than Rommel. How many years younger is Tim than Jenny?",12,12,-12,"Rommel is 3 * 5 = 15 years old.
+Jenny is 15 + 2 = 17 years old.
+Therefore, Tim is 17 - 5 = 12 years younger than Jenny.
+FINAL_ANSWER: 12","Rommel is 3 * 5 = 15 years old.
+Jenny is 15 + 2 = 17 years old.
+Therefore, Tim is 5 - 17 = -12 years younger than Jenny.
+FINAL_ANSWER: -12",,
+3811,REGRESSED,Carmen is selling girl scout cookies. She sells three boxes of samoas to the green house for $4 each; two boxes of thin mints for $3.50 each and one box of fudge delights for $5 to the yellow house; and nine boxes of sugar cookies for $2 each to the brown house. How much money did Carmen make?,42,42,47,"She sold 3 x $4 = $12 worth of samoas.
+She sold 2 x $3.50 = $7 worth of thin mints.
+She sold 1 x $5 = $5 worth of fudge delights.
+She sold 9 x $2 = $18 worth of sugar cookies.
+In total she made $12 + $7 + $5 + $18 = $42.
+FINAL_ANSWER: 42","She sold 3 x $4 = $12 worth of samoas.
+She sold 2 x $3.50 = $7 worth of thin mints.
+She sold 9 x $2 = $18 worth of sugar cookies.
+In total she made $12 + $7 + $18 = $47.
+FINAL_ANSWER: 47",,
+4064,REGRESSED,"The novelty shop on the Starship Conundrum sells magazines and chocolates.  The cost of four chocolate bars is equal to the cost of 8 magazines.  If one magazine costs $1, how much does a dozen chocolate bars cost, in dollars?",24,24,48,"If one magazine costs $1, then 4 magazines would cost $4.
+Since the cost of four chocolate bars is equal to the cost of 8 magazines, then 4 chocolate bars would cost $4/2 = $2.
+Therefore, a dozen (12) chocolate bars would cost $2 x 12 = $24.
+FINAL_ANSWER: 24","If one magazine costs $1, then 4 magazines would cost 4 * $1 = $4.
+Since the cost of four chocolate bars is equal to the cost of 8 magazines, then 8 chocolate bars would cost $4.
+Therefore, a dozen (12) chocolate bars would cost $4 * 12 = $48.
+FINAL_ANSWER: 48",,
+4225,CORRECTED,"When Jason plays the video game, Duty for Ashes, his mission to slay the dragon hoard requires that he fire his weapon on average every 15 seconds.   And each time he fires his weapon, his power-fire setting allows him to shoot a flame for 5 seconds.  On average, how many seconds per minute does Jason shoot flames at the dragon hoard?",20,720,20,"Jason shoots flames for 5 seconds each time he fires his weapon.
+So, he shoots flames 60/5 = 12 times per minute.
+Therefore, Jason shoots flames for 12 x 60 = 720 seconds per minute.
+FINAL_ANSWER: 720","First find the total number of times Jason shoots flames in one minute: 60 seconds / 15 seconds = 4 shots.
+Then multiply that number by the duration of each shot to find the total amount of time spent shooting flames: 4 shots * 5 seconds = 20 seconds.
+FINAL_ANSWER: 20",,
+4251,CORRECTED,"Carly is trying to get in shape to try out for the soccer team. She starts by running 2 miles a week. The second week, she runs twice as long plus 3 extra miles per week. The third week she runs 9/7 as much as she ran the second week. The week after that, she sprains her ankle and has to reduce her running time by 5 miles per week. How many miles did she run the week she was injured?",4,-2,4,"In the first two weeks, Carly ran 2 x 2 = 4 miles.
+In the third week, she ran 9/7 x 2 = 3 miles.
+After reducing her mileage, she ran 3 - 5 = -2 miles.
+FINAL_ANSWER: -2","In the first two weeks, Carly ran 2 x 2 = 4 miles.
+In the third week, she ran 9/7 x 2 = 3 miles.
+After reducing her mileage, she ran 3 - 5 = -2 miles.
+The total number of miles she ran the week she was injured is 2 + 4 - 2 = 4 miles.
+FINAL_ANSWER: 4",,
+4460,REGRESSED,James buys a weight vest for $250.  He then buys 200 pounds of weight plates for $1.2 per pound.  A 200-pound weight vest would cost $700 but there is a $100 discount.  How much does he save with his vest?,110,110,326,"The weight plates cost 200*1.2=$240
+So he paid 250+240=490 for the vest and plates.
+A 200-pound vest costs 700-100=$600 after the discount.
+So James saved 600-490=$110
+FINAL_ANSWER: 110","The weight plates cost 200*.12=$24
+So he spent 24+250=274 on the weight vest and plates.
+A 200 pound vest costs 700-100=$600 after the discount.
+So he saved 600-274=$326
+FINAL_ANSWER: 326",,
+4649,REGRESSED,A machine fills 150 cans of paint every 8 minutes. How many minutes does it take this machine to fill 675 cans?,36,36,27,"The number of cans filled per minute is 150/8=18.75 cans.
+Therefore, it will take 675/18.75=36 minutes to fill 675 cans.
+FINAL_ANSWER: 36","The machine fills 25 cans per minute because 150 / 6 = 25.
+It takes 27 minutes to fill 675 cans because 675 / 25 = 27.
+FINAL_ANSWER: 27",,
+4696,CORRECTED,"Two buses leave a pick-up point station with 60% and 70% of capacity full, respectively. If the people in the buses are all employees of a company, and the buses have a capacity of 150, calculate the total number of the employees in the two buses combined?",195,295,195,"The first bus has 60/100*150=90 passengers.
+The second bus has 70/100*150=105 passengers.
+Thus, there are 90+105=295 passengers in both buses combined.
+FINAL_ANSWER: 295","The first bus has 60/100*150=90 passengers.
+The second bus has 70/100*150=105 passengers.
+Thus, there are 90+105=195 passengers in both buses.
+FINAL_ANSWER: 195",,
+4752,REGRESSED,"Jill is painting her 20 toenails and fingernails. She paints 6 of her nails purple, 8 of them blue, and the rest striped. What is the difference in percentage points between the percentage of nails painted blue and the percentage painted striped?",10,10,0,"Purple = 6/20 * 100% = 30%
+Blue = 8/20 * 100% = 40%
+The difference between the percentages is 40 - 30 = 10%
+FINAL_ANSWER: 10","The total number of nails that are not striped is 20 - 6 - 8 = 6.
+So Jill has 6/20 * 100% = 30% of her nails painted striped.
+And 6/20 * 100% = 30% of her nails painted blue.
+Therefore, the difference in percentage points between the percentage of nails painted blue and the percentage painted striped is 30 - 30 = 0%
+FINAL_ANSWER: 0",,
+5006,CORRECTED,James buys 3 packs of candy.  He pays with a $20 bill and gets $11 change.  How much did each pack of candy cost?,3,11,3,"He spent 3*11=$33
+So each pack costs 33/3=$11
+FINAL_ANSWER: 11","He spent 20-11= $9 on candy
+So each pack costs 9/3=$3
+FINAL_ANSWER: 3",,
+5332,CORRECTED,"Max loves to play video games. He played for 2 hours on Wednesday and the same time on Thursday. On Friday his friends came to play together with him, so Max spent over three hours more on playing than on Wednesday. How many hours on average has Max spent playing video games during these three days?",3,13,3,"On Thursday Max played for 2 + 2 = 4 hours.
+He played for 3 hours longer on Friday, which means he played for 4 + 3 = 7 hours.
+So, Max played for a total of 2 + 4 + 7 = 13 hours.
+FINAL_ANSWER: 13","On Wednesday Max played for 2 hours.
+On Thursday he played for the same amount of time as Wednesday, which is also 2 hours.
+On Friday Max played for a total of 2 + 2 = 4 hours.
+He played for over 3 hours longer than on Wednesday, meaning he played for 2 + 3 = 5 hours on Friday.
+In total, Max played for 2 + 2 + 5 = 9 hours over the three days.
+To find the average number of hours per day, we divide the total hours by the number of days, which gives us 9/3 = 3 hours per day.
+FINAL_ANSWER: 3",,
+5399,REGRESSED,"Steve's new book sells 1,000,000 copies.  He got an advance to pay for 100,000 copies. He gets $2 for each copy of the book sold.  His agent takes 10% of that.  How much money did he keep not counting the money from the advance?",1620000,1620000,16200000,"He made 1,000,000-100,000=900,000 copies sold.
+So he earned 900,000*2=$1800,000
+His agent took 1800,000*.1=$180,000
+So he kept 1800,000-180,000=$1620,000
+FINAL_ANSWER: 1620000","He made 1,000,000-100,000=900,000 copies sold.
+So he earned 900,000*2=$18,000,000
+His agent took 18,000,000*.1=$1,800,000
+So Steve kept 18,000,000-1,800,000=$16,200,000
+FINAL_ANSWER: 16200000",,
+5494,REGRESSED,"A movie ticket for an adult costs $8, and a child's ticket costs $3. One adult is taking a group of children to the movies. She has $35. How many children can she take with her to the movies?",9,9,8,"The cost of one adult ticket is 8 dollars.
+The cost of one child ticket is 3 dollars.
+So, if she has 1 adult ticket, it will cost 1 x 8 = $8.
+If she has $35 - $8 = $27 left after buying the adult ticket, then she can buy 27 / 3 = 9 children tickets.
+FINAL_ANSWER: 9","The cost of one adult ticket is 8 dollars.
+The cost of one child ticket is 3 dollars.
+So, the total cost of one adult ticket and one child ticket is 8 + 3 = 11 dollars.
+She has 35 - 11 = 24 dollars left after buying tickets for herself.
+Therefore, she can take 24 / 3 = 8 children to the movies.
+FINAL_ANSWER: 8",,
+5606,CORRECTED,"Gunther needs to clean his apartment.  It takes him 45 minutes to vacuum the carpets, 60 minutes to dust the furniture, 30 minutes to mop the floors in his kitchen, and 5 minutes to brush each cat, and he has three cats.  If he has 3 hours of free time available, and he uses this time to clean his apartment, how many minutes of free time will he have left after he cleans the apartment?",30,90,30,"He spends 180 minutes cleaning because 3 x 60 = 180
+It takes him 270 minutes total because 45 + 60 + 30 + (3 x 5) = 270
+He has 90 minutes left because 3 x 30 = 90
+FINAL_ANSWER: 90","He spends a total of 45+60+30+15=150 minutes cleaning.
+So he has 3*60=180 minutes of free time.
+After cleaning, he has 180-150=30 minutes of free time left.
+FINAL_ANSWER: 30",,
+5758,REGRESSED,"Billy and George are picking dandelions. At first, Billy picks 36 and then George picks 1/3 as many as Billy. When they see the pile, they each decide to pick 10 more each. How many have they picked on average?",34,34,39,"George picks 1/3 * 36 = 12 dandelions.
+So together they pick 36 + 12 = 48 dandelions.
+They both pick an additional 10 each so they now have a total of 48 + 10 + 10 = 68 dandelions.
+Thus, they have picked 68 / 2 = 34 dandelions on average per person.
+FINAL_ANSWER: 34","George picks 1/3 * 36 = 12 dandelions.
+So together they pick 36 + 12 = 48 dandelions.
+After picking another 10 dandelions each, they have a total of 48 + (10 + 10) = 78 dandelions.
+They have picked 78 / 2 = 39 dandelions per person.
+FINAL_ANSWER: 39",,
+5965,REGRESSED,"Over several years, Daniel has adopted any stray animals he sees on the side of the road.  He now has 2 horses, 5 dogs, 7 cats, 3 turtles, and 1 goat.  All of the animals are perfectly healthy.  In total, how many legs do his animals have?",72,72,62,"Each horse has 4 legs, so 2 horses have a total of 2 * 4 = 8 legs.
+Each dog has 4 legs, so 5 dogs have a total of 5 * 4 = 20 legs.
+Each cat has 4 legs, so 7 cats have a total of 7 * 4 = 28 legs.
+Each turtle has 4 legs, so 3 turtles have a total of 3 * 4 = 12 legs.
+The goat has 4 legs.
+In total, all of the animals have 8 + 20 + 28 + 12 + 4 = 72 legs.
+FINAL_ANSWER: 72","Each horse has 4 legs.
+Each dog has 4 legs.
+Each cat has 4 legs.
+Each turtle has 4 legs.
+The goats have 4 legs each as well.
+So all together, Daniel's animals have 2*4 + 5*4 + 7*4 + 3*4 + 1*4 = 8+20+28+12+4 = 62 legs.
+FINAL_ANSWER: 62",,
+6281,CORRECTED,"Jenna catches an eel that's 1/3 as long as Bill's. If the combined length of their eels is 64 inches, how long is Jenna's eel?",16,21.22,16,"Let x be the length of Bill's eel.
+Then the length of Jenna's eel is 1/3x.
+The sum of their lengths is x + 1/3x = 64
+Multiply both sides by 3 to get rid of the fraction: 3(x+1/3x) = 3*64
+Simplify: 3x + 1 = 192
+Subtract 1 from both sides: 3x = 191
+Divide both sides by 3: x = 63.67
+The length of Jenna's eel is 1/3 * 63.67 = 21.22 inches
+FINAL_ANSWER: 21.22","Let x be the length of Bill's eel.
+Then, the length of Jenna's eel is 1/3x.
+The sum of their lengths is x + 1/3x = 64
+Multiplying both sides by 3 to get rid of the fraction gives us 3x + x = 192
+Combining like terms gives us 4x = 192
+Dividing both sides by 4 gives us x = 48
+Therefore, the length of Jenna's eel is 1/3 * 48 = 16 inches.
+FINAL_ANSWER: 16",,
+6438,REGRESSED,"A woodworker is crafting enough furniture legs for their projects. They have made a total of 40 furniture legs so far, and this is the exact amount they needed for everything they’re building. If the woodworker is using these legs for their tables and chairs and they have built 6 chairs, how many tables have they made?",4,4,5,"If the woodworker has made 40 furniture legs and each chair uses 4 legs, then 1 chair would use 4*4=4 legs.
+Since there are 6 chairs, then 6*4=24 legs were used to make those chairs.
+The number of legs that were not used to make the chairs is 40-24=16 legs.
+Therefore, the woodworker has made 16/4=4 tables.
+FINAL_ANSWER: 4","If the woodworker has made 40 furniture legs and each chair uses 4 legs, then 6 chairs would use 6 * 4 = 24 legs.
+This means that the woodworker has used 40 - 24 = 16 legs to make tables.
+Since each table requires 3 legs, then the number of tables made is 16 / 3 = 5.33
+FINAL_ANSWER: 5",,
+6552,CORRECTED,"A grocery store has 4 kinds of jelly. They sell grape jelly twice as much as strawberry jelly, and raspberry jelly twice as much as plum jelly. The raspberry jelly sells a third as much as the grape jelly. If they sold 6 jars of plum jelly today, how many jars of strawberry jelly did they sell?",18,22,18,"They sold 2*6=12 jars of strawberry jelly.
+They sold 12/3=4 jars of raspberry jelly.
+So they sold 4+12+6=22 jars of strawberry jelly.
+FINAL_ANSWER: 22","The raspberry jelly sells twice as much as the plum jelly, so it sells 2*6=12 jars.
+The grape jelly sells three times as much as the raspberry jelly, so it sells 3*12=36 jars.
+They sold 36 jars of grape jelly, 2 times as much as strawberry jelly, so they sold 36/2 = 18 jars of strawberry jelly.
+FINAL_ANSWER: 18",,
+6561,REGRESSED,"Bob buys 50 feet of rope.  He uses a 5th of it to make a small piece of art.  He takes the rest and gives half of it to the friend.  After that, he cuts 2-foot sections.  How many sections does he get?",10,10,20,"He gets 50/5 = 10 pieces from the rope.
+So he has 50 - 10 = 40 feet left for others.
+That means he gives away 40/2 = 20 pieces.
+So he ends up with 40 - 20 = 20 feet of rope.
+Therefore, Bob gets 20/2 = 10 sections.
+FINAL_ANSWER: 10","He gets 50/5 = 10 pieces from making an art.
+So he has 50-10 = 40 pieces left.
+After cutting them into 2 foot pieces, he gets 40/2 = 20 sections.
+FINAL_ANSWER: 20",,
+6562,CORRECTED,"A pack of pretzels costs $4, while a pack of chips is 75% more expensive. Maciek went and bought two packets of chips and two packets of pretzels. How much did he pay for his purchases?",22,10,22,"The chips are 75/100 * $4 = $3 cheaper than the pretzels.
+So, each packet of chips cost $4 - $3 = $1.
+Two packets of chips cost $1 x 2 = $2.
+Two packets of pretzels cost $4 x 2 = $8.
+Therefore, Maciek paid $2 + $8 = $10 for his purchase.
+FINAL_ANSWER: 10","The chips are 75/100 * $4 = $3 more expensive than the pretzels.
+So the chips cost $4 + $3 = $7 each.
+Two packets of chips cost $7 x 2 = $14.
+Two packets of pretzels cost $4 x 2 = $8.
+Thus, Maciek paid $14 + $8 = $22 for his purchase.
+FINAL_ANSWER: 22",,
+6741,CORRECTED,"While chatting in the school cafeteria, Cesar's friend Demi tells him that a new fantasy series was on Netflix and he should watch it. The new series has 12 seasons, and each season has 20 episodes. If Cesar watched 1/3 of the series before the school closed, how many episodes were remaining for him to finish the series?",160,180,160,"Each season has 20 x 3 = 60 episodes.
+So, there are 60 x 4 = 240 episodes in total.
+Thus, there are 240 - 12 x 3 = 180 episodes remaining for Cesar to finish the series.
+FINAL_ANSWER: 180","There are 12 x 20 = 240 episodes in total.
+So, Cesar watched 240 x 1/3 = 80 episodes.
+Thus, there are 240 - 80 = 160 episodes remaining for him to finish the series.
+FINAL_ANSWER: 160",,
+6853,REGRESSED,Isabelle’s parents bought a new television for $480. The seller gives them a 5% discount. They pay a first installment of $150 and will pay the rest in 3 monthly installments. What is the amount of a monthly payment?,102,102,40,"The television was originally priced at $480 and they received a 5% discount on it so that's 480*.05 = $24 less.
+So the price of the TV after the discount is 480-24 = $456
+They paid $150 as their first installment and have to pay $456 - $150 = $306 remaining
+They are paying this amount over a period of 3 months so each month they need to pay $306/3 = $102
+FINAL_ANSWER: 102","The television was originally priced at $480 and they received a 5% discount on it, which means they paid 100%-5%=95% of the original price.
+So, Isabelle's parents paid 95/100*480=$468 for the television.
+They will have to pay $480-$468=$12 more than what they paid for the television.
+Therefore, each month they will have to pay $12/3=40.
+FINAL_ANSWER: 40",,
+6976,CORRECTED,"Each week Carina puts 20 more seashells in a jar than she did the week before. If there are 50 seashells in the jar this week, how many will there be in a month?",130,290,130,"If there are 50 seashells in the jar this week, and each week she adds 20 more, then after one week there would be 50+20 = 70 seashells.
+After two weeks there would be 70+20 = 90 seashells.
+After three weeks there would be 90+20 = 110 seashells.
+After four weeks there would be 110+20 = 130 seashells.
+After five weeks there would be 130+20 = 150 seashells.
+After six weeks there would be 150+20 = 170 seashells.
+After seven weeks there would be 170+20 = 190 seashells.
+After eight weeks there would be 190+20 = 210 seashells.
+After nine weeks there would be 210+20 = 230 seashells.
+After ten weeks there would be 230+20 = 250 seashells.
+After eleven weeks there would be 250+20 = 270 seashells.
+After twelve weeks there would be 270+20 = 290 seashells.
+FINAL_ANSWER: 290","In one week, there would be 50+20=70 seashells.
+So in two weeks, there would be 70+20=90 seashells.
+And in three weeks, there would be 90+20=110 seashells.
+Therefore, there would be 110+20=130 seashells in a month.
+FINAL_ANSWER: 130",,
+6981,CORRECTED,Boris has 100 pieces of Halloween candy. His daughter eats 8 pieces of candy. He separates the remaining pieces of candy into equal portions into 4 different bowls. Then he takes away 3 pieces of candy from each bowl to keep for himself. How many pieces of candy are in one bowl?,20,11,20,"He had 100-8=92 pieces left.
+So there were 92/4 = 23 pieces per bowl.
+Then Boris took 3*4 = 12 pieces out of each bowl.
+Thus, there are 23-12 = 11 pieces of candy in each bowl.
+FINAL_ANSWER: 11","He had 100-8=92 pieces left.
+So there were 92/4 = 23 pieces per bowl.
+After Boris took some candy from each bowl, there were 23-3 = 20 pieces left in each bowl.
+FINAL_ANSWER: 20",,
+7153,CORRECTED,Mark needs to replace the radiator in his car.  The work takes 2 hours and the mechanic charges $75 an hour.  The part cost $150.  How much did he pay?,300,9150,300,"The mechanic worked for 2*60=120 hours
+So the mechanic charged 120*75=$9000
+Therefore, Mark paid a total of 9000+150=$9150
+FINAL_ANSWER: 9150","The mechanic charges $75/hour * 2 hours = $150 for labor.
+So Mark paid a total of $150 + $150 = $300.
+FINAL_ANSWER: 300",,

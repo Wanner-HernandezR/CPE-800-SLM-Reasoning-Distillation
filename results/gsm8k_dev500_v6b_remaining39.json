@@ -1,0 +1,728 @@
+{
+  "experiment": "V6B structured retry remaining 39",
+  "source": "results/gsm8k_dev500_v2_finalanswer2_lr5e5.json",
+  "adapter": "checkpoints/gsm8k_student_aware_finalanswer2_1024_lr5e5",
+  "sample_count": 39,
+  "corrected": 10,
+  "regressed": 2,
+  "net_change": 8,
+  "results": [
+    {
+      "dataset_index": 500,
+      "question": "Joe played catch with Derek and Tammy. He caught the ball 23 times. Derek made four less than double the catches Joe did. Tammy caught the ball sixteen more than a third of the times Derek did. How many times did Tammy catch the ball?",
+      "gold_answer": "30",
+      "original_prediction": "57",
+      "original_correct": false,
+      "retry_prediction": "14",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "4*23-4 = 80",
+          "calculated": "88",
+          "stated": "80"
+        },
+        {
+          "equation": "80/3+16 = 57",
+          "calculated": "42.66666666666666666666666667",
+          "stated": "57"
+        }
+      ],
+      "original_response": "Derek caught the ball 4*23-4 = 80 times.\nTammy caught the ball 80/3+16 = 57 times.\nFINAL_ANSWER: 57",
+      "retry_response": "Derek caught the ball 23 * 2 = 46 times.\nTammy caught the ball 46 - 4 = 42 times.\nTamtam caught the ball 42 / 3 = 14 times.\nThe answer is 14."
+    },
+    {
+      "dataset_index": 609,
+      "question": "Angie is part of a household with shared expenses and contributes $42 a month for necessities. She has a salary of $80 per month. She also pays a share of the household taxes each month. At the end of this month, she had $18 left over. How much did she pay in taxes this month?",
+      "gold_answer": "20",
+      "original_prediction": "7.67",
+      "original_correct": false,
+      "retry_prediction": "20",
+      "retry_correct": true,
+      "verifier_flags": [
+        {
+          "equation": "38*1/6=$7.67",
+          "calculated": "6.333333333333333333333333333",
+          "stated": "7.67"
+        }
+      ],
+      "original_response": "She paid 80-42=38 dollars for necessities.\nThat means she paid 38*1/6=$7.67 in taxes.\nFINAL_ANSWER: 7.67",
+      "retry_response": "To solve the problem, we need to determine how much Angie paid in taxes this month.\n\nFirst, let's find out how much money Angie actually spent on necessities last month:\n\n\\[\n\\text{Money spent on necessities} = \\text{Salary} - \\text{Necessities}\n\\]\n\nGiven that Angie's salary is $80 and her monthly expenses are $42, we can calculate her total expenses as follows:\n\n\\[\n\\text{Total expenses} = \\text{Salary} - \\text{Necessities} = 80 - 42 = 38\n\\]\n\nNext, we know that at the end of the month, Angie had $18 leftover after paying for necessities and taxes. Therefore, the amount she paid in taxes is:\n\n\\[\n\\text{Taxes} = \\text{Total expenses} - \\text{Leftover}\n\\]\n\nSubstituting the values we have:\n\n\\[\n\\text{Taxes} = 38 - 18 = 20\n\\]\n\nThus, Angie paid $20 in taxes this month. \n\nFinal Answer: Angie paid $20 in taxes this month."
+    },
+    {
+      "dataset_index": 715,
+      "question": "You start a business selling charm bracelets. You spend $1 on the string for each bracelet and $3 on beads for each bracelet. You sell the bracelets for $6 each. If you sell 25 bracelets, how much profit will you make?",
+      "gold_answer": "50",
+      "original_prediction": "150",
+      "original_correct": false,
+      "retry_prediction": "50",
+      "retry_correct": true,
+      "verifier_flags": [
+        {
+          "equation": "25*6-75=$150",
+          "calculated": "75",
+          "stated": "150"
+        }
+      ],
+      "original_response": "The total cost of making 25 bracelets is 25*3=$75\nSo your profit from selling 25 bracelets is 25*6-75=$150\nFINAL_ANSWER: 150",
+      "retry_response": "To solve this problem, we need to calculate the total cost of making the bracelets and then subtract that from the total revenue generated.\n\nLet's break down the costs:\n\n1. **Cost per bracelet**:\n   - String cost: $1\n   - Bead cost: $3\n   - Total cost per bracelet = $1 + $3 = $4\n\n2. **Number of bracelets sold**: 25\n\n3. **Total cost for 25 bracelets**: \n   - Cost per bracelet * Number of bracelets = $4 * 25 = $100\n\n4. **Revenue per bracelet**: $6\n\n5. **Total revenue for 25 bracelets**: \n   - Revenue per bracelet * Number of bracelets = $6 * 25 = $150\n\nNow, let's find the profit by subtracting the total cost from the total revenue:\n\nProfit = Total revenue - Total cost\nProfit = $150 - $100 = $50\n\nFinal Answer: The profit made from selling 25 bracelets is $50."
+    },
+    {
+      "dataset_index": 903,
+      "question": "Margaux owns a money lending company. Her friend pays her $5 per day, her brother $8 per day, and her cousin $4 per day. How much money will she collect after 7 days?",
+      "gold_answer": "119",
+      "original_prediction": "112",
+      "original_correct": false,
+      "retry_prediction": "119",
+      "retry_correct": true,
+      "verifier_flags": [
+        {
+          "equation": "17 x 7 = $112",
+          "calculated": "119",
+          "stated": "112"
+        }
+      ],
+      "original_response": "Her total amount of money collected is $5 + $8 + $4 = $17 per day.\nSo, Margaux will collect $17 x 7 = $112 after 7 days.\nFINAL_ANSWER: 112",
+      "retry_response": "To solve this problem, we need to calculate the total amount of money Margaux collects from her friends over 7 days.\n\nFirst, let's determine how much each person contributes per day:\n\n- Friend: $5/day\n- Brother: $8/day\n- Cousin: $4/day\n\nNext, we'll add up all the contributions for one day:\n\nFriend + Brother + Cousin = $5 + $8 + $4 = $17/day\n\nNow, we multiply this daily contribution by the number of days (7) to find out the total amount collected over 7 days:\n\n$17/day * 7 days = $119\n\nSo, Margaux will collect $119 in total after 7 days.\n\nFinal Answer: $119"
+    },
+    {
+      "dataset_index": 1161,
+      "question": "Meena bakes 5 dozen cookies for the school\u2019s bake sale.  She sells 2 dozen cookies to her biology teacher, Mr. Stone.  Her friend Brock buys 7 cookies, and her friend Katy buys twice as many as Brock.  How many cookies does Meena have left?",
+      "gold_answer": "15",
+      "original_prediction": "18",
+      "original_correct": false,
+      "retry_prediction": "22",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "7 + 2 x 7 = 28",
+          "calculated": "21",
+          "stated": "28"
+        },
+        {
+          "equation": "60 - 24 - 28 = 18",
+          "calculated": "8",
+          "stated": "18"
+        }
+      ],
+      "original_response": "Meena baked a total of 5 x 12 = 60 cookies.\nShe sold 2 x 12 = 24 cookies to Mr. Stone.\nKaty bought 7 + 2 x 7 = 28 cookies.\nSo, she has 60 - 24 - 28 = 18 cookies left.\nFINAL_ANSWER: 18",
+      "retry_response": "Meena baked 5 \u00d7 12 = 60 cookies.\nShe sold 2 \u00d7 12 = 24 cookies to Mr. Stone.\nKaty bought 7 \u00d7 2 = 14 cookies.\nSo she had 60 \u2013 24 \u2013 14 = 22 cookies left.\nThe answer is 22"
+    },
+    {
+      "dataset_index": 1253,
+      "question": "Danai is decorating her house for Halloween. She puts 12 plastic skulls all around the house. She has 4 broomsticks, 1 for each side of the front and back doors to the house. She puts up 12 spiderwebs around various areas of the house. Danai puts twice as many pumpkins around the house as she put spiderwebs. She also places a large cauldron on the dining room table. If Danai has the budget left to buy 20 more decorations and has 10 left to put up, how many decorations will she put up in all?",
+      "gold_answer": "83",
+      "original_prediction": "66",
+      "original_correct": false,
+      "retry_prediction": "63",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "12+4+12+12=48",
+          "calculated": "40",
+          "stated": "48"
+        }
+      ],
+      "original_response": "She put up 12+4+12+12=48 decorations.\nShe put up 4*2=8 pumpkins.\nSo far she has put up 48+8=56 decorations.\nThat means she has 56+20 = 76 decorations.\nShe has 10 left so that leaves 76-10 = 66 decorations.\nFINAL_ANSWER: 66",
+      "retry_response": "To solve this problem, we need to determine the total number of decorations Danai will put up.\n\nFirst, let's break down the information provided:\n\n1. Danai puts 12 plastic skulls.\n2. She has 4 broomsticks, one for each side of the front and back doors.\n3. She puts up 12 spiderwebs.\n4. She puts twice as many pumpkins as spiderwebs.\n5. She places a large cauldron on the dining room table.\n6. She has 10 decorations left to put up after buying 20 more.\n\nLet's calculate the total number of decorations before any are added:\n\n- Plastic skulls: 12\n- Broomsticks: 4\n- Spiderwebs: 12\n- Pumpkins: Twice as many as spiderwebs = \\(2 \\times 12 = 24\\)\n- Large cauldron: 1\n\nTotal decorations before adding more = \\(12 + 4 + 12 + 24 + 1 = 53\\)\n\nNow, add the remaining 10 decorations to the total:\n\nTotal decorations = \\(53 + 10 = 63\\)\n\nTherefore, Danai will put up a total of 63 decorations in all."
+    },
+    {
+      "dataset_index": 1372,
+      "question": "Micah can type 20 words per minute and Isaiah can type 40 words per minute. How many more words can Isaiah type than Micah in an hour?",
+      "gold_answer": "1200",
+      "original_prediction": "1800",
+      "original_correct": false,
+      "retry_prediction": "1200",
+      "retry_correct": true,
+      "verifier_flags": [
+        {
+          "equation": "2400 - 20 x 60 = 1800",
+          "calculated": "1200",
+          "stated": "1800"
+        }
+      ],
+      "original_response": "Isaiah can type 40 x 60 = 2400 words in one hour.\nTherefore, Isaiah can type 2400 - 20 x 60 = 1800 more words than Micah in an hour.\nFINAL_ANSWER: 1800",
+      "retry_response": "To solve this problem, we need to determine how many more words Isaiah can type compared to Micah in one hour.\n\nFirst, let's find out how many words each person can type in one hour:\n\n1. **Words typed by Micah in one hour:**\n   - Micah types at a rate of 20 words per minute.\n   - There are 60 minutes in an hour.\n   \\[\n   20 \\text{ words/minute} \\times 60 \\text{ minutes/hour} = 1200 \\text{ words/hour}\n   \\]\n\n2. **Words typed by Isaiah in one hour:**\n   - Isaiah types at a rate of 40 words per minute.\n   - Again, there are 60 minutes in an hour.\n   \\[\n   40 \\text{ words/minute} \\times 60 \\text{ minutes/hour} = 2400 \\text{ words/hour}\n   \\]\n\nNext, we calculate the difference between the number of words typed by Isaiah and Micah in one hour:\n\\[\n2400 \\text{ words/hour} - 1200 \\text{ words/hour} = 1200 \\text{ words/hour}\n\\]\n\nTherefore, Isaiah can type 1200 more words than Micah in one hour."
+    },
+    {
+      "dataset_index": 1421,
+      "question": "Xavier needs 84 paper plates for a housewarming party. He already has 21 green plates and 28 red plates. How many more plates should Xavier buy?",
+      "gold_answer": "35",
+      "original_prediction": "31",
+      "original_correct": false,
+      "retry_prediction": "35",
+      "retry_correct": true,
+      "verifier_flags": [
+        {
+          "equation": "84-21-28=31",
+          "calculated": "35",
+          "stated": "31"
+        }
+      ],
+      "original_response": "He needs to buy 84-21-28=31 more plates.\nFINAL_ANSWER: 31",
+      "retry_response": "To solve this problem, we need to determine how many more plates Xavier needs to buy.\n\nFirst, let's find out how many plates Xavier currently has:\n\n- Green plates: 21\n- Red plates: 28\n\nTotal plates Xavier has = 21 + 28 = 49 plates\n\nNow, let's subtract the number of plates he already has from the total number needed:\n\nNumber of additional plates needed = Total plates needed - Plates Xavier has\nNumber of additional plates needed = 84 - 49 = 35 plates\n\nSo, Xavier needs to buy 35 more plates.\n\nFinal Answer: 35 plates"
+    },
+    {
+      "dataset_index": 1540,
+      "question": "Sam invested $10,000 and earned 20% interest compounded for 3 years. He then invested more until he had three times as much invested. The next year, he got a 15% return on his investment. How much money does he have now?",
+      "gold_answer": "59616",
+      "original_prediction": "13972",
+      "original_correct": false,
+      "retry_prediction": "3",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "11280+1692=13972",
+          "calculated": "12972",
+          "stated": "13972"
+        }
+      ],
+      "original_response": "He earned 6400*20/100=$1280 from the first year.\nSo after that he has 10000+1280=11280 dollars.\nThe second year he earns 11280*15/100=$1692 dollars.\nSo he has 11280+1692=13972 dollars.\nFINAL_ANSWER: 13972",
+      "retry_response": "To solve this problem, we need to calculate the amount of money Sam has after each investment period.\n\n### Step 1: Calculate the amount after the first investment\n\nSam initially invests $10,000 at an annual interest rate of 20%. After one year, the interest earned is:\n\n\\[ \\text{Interest} = \\$10,000 \\times 0.20 = \\$2,000 \\]\n\nSo, the total amount after the first year is:\n\n\\[ \\text{Total Amount} = \\$10,000 + \\$2,000 = \\$12,000 \\]\n\n### Step 2: Calculate the amount after the second investment\n\nAfter the first year, Sam invests another $12,000. Since the interest is compounded annually, the interest earned from the second year will be calculated over two years. The formula for compound interest is:\n\n\\[ A = P(1 + r)^n \\]\n\nWhere:\n- \\( A \\) is the future value,\n- \\( P \\) is the principal amount ($12,000),\n- \\( r \\) is the annual interest rate (0.15 or 15%),\n- \\( n \\) is the number of compounding periods (2 years).\n\nPlugging in the values:\n\n\\[ A = \\$12,000 \\times (1 + 0.15)^2 \\]\n\\[ A = \\$12,000 \\times (1.15)^2 \\]\n\\[ A = \\$12,000 \\times 1.3225 \\]\n\\[ A = \\$15,870 \\]\n\nSo, after the second year, Sam has $15,870.\n\n### Step 3: Calculate the amount after the third investment\n\nNow, Sam invests $15,870 again. The interest earned from the third year will be calculated over three years. Using the same compound interest formula:\n\n\\[ A = P(1 + r)^n \\]\n\nWhere:\n- \\( A \\) is the future value ($15,870),\n- \\( P \\) is the principal amount ($15,870),\n- \\( r \\) is the annual interest rate (0.15 or 15%),\n- \\( n \\) is the number of compounding periods (3 years).\n\nPlugging in the values:\n\n"
+    },
+    {
+      "dataset_index": 1742,
+      "question": "Jean is a customer service rep and answered 35 phone calls on Monday.  On Tuesday, she answered 46 and took 27 calls on Wednesday.  On Thursday she answered 61 calls and finished off answering 31 calls on Friday.  What\u2019s the average number of calls she answers per day?",
+      "gold_answer": "40",
+      "original_prediction": "38",
+      "original_correct": false,
+      "retry_prediction": "40",
+      "retry_correct": true,
+      "verifier_flags": [
+        {
+          "equation": "35 + 46 + 27 + 61 + 31 = 190",
+          "calculated": "200",
+          "stated": "190"
+        }
+      ],
+      "original_response": "On Monday, Jean answered 35 calls.\nOn Tuesday, she answered 46 calls.\nOn Wednesday, she answered 27 calls.\nOn Thursday, she answered 61 calls.\nOn Friday, she answered 31 calls.\nIn total, she answered 35 + 46 + 27 + 61 + 31 = 190 calls.\nTo find the average, we divide the total number of calls by the number of days, which is 5.\nSo, the average number of calls she answers per day is 190 / 5 = 38 calls.\nFINAL_ANSWER: 38",
+      "retry_response": "To find the average number of calls Jean answered per day over the five days, we need to follow these steps:\n\n1. **Calculate the total number of calls**:\n   - Monday: 35 calls\n   - Tuesday: 46 calls\n   - Wednesday: 27 calls\n   - Thursday: 61 calls\n   - Friday: 31 calls\n\n   Total calls = 35 + 46 + 27 + 61 + 31\n\n2. **Sum up all the calls**:\n   \\[\n   35 + 46 = 81\n   \\]\n   \\[\n   81 + 27 = 108\n   \\]\n   \\[\n   108 + 61 = 169\n   \\]\n   \\[\n   169 + 31 = 200\n   \\]\n\n   So, the total number of calls is 200.\n\n3. **Determine the number of days**:\n   There are 5 days in total.\n\n4. **Calculate the average number of calls per day**:\n   Average calls per day = Total calls / Number of days\n   \\[\n   \\text{Average calls per day} = \\frac{200}{5}\n   \\]\n   \\[\n   \\text{Average calls per day} = 40\n   \\]\n\nFinal Answer: The average number of calls Jean answered per day is 40."
+    },
+    {
+      "dataset_index": 2366,
+      "question": "Alyssa took 100 photos on vacation. She wants to put them in a photo album with 30 pages. She can place 3 photos each on the first 10 pages. Then she can place 4 photos each on the next 10 pages. If she wants to put an equal number of photos on each of the remaining pages of the album, how many photos can she place on each page?",
+      "gold_answer": "3",
+      "original_prediction": "1",
+      "original_correct": false,
+      "retry_prediction": "1.5",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "40/30 = 1",
+          "calculated": "1.333333333333333333333333333",
+          "stated": "1"
+        }
+      ],
+      "original_response": "She has already placed 3*10=30 photos on the first 20 pages.\nThere are 100-30=70 photos left for the last 10 pages.\nShe can place 4*10=40 photos on those pages.\nSo far, she has placed 30+40=70 photos on the album.\nThis means that there are 30-70=-40 photos left to be added to the album.\nTherefore, Alyssa can add 40/30 = 1 1/3 photos per page.\nFINAL_ANSWER: 1 1/3",
+      "retry_response": "To solve this problem, we need to determine how many photos Alyssa can place on each of the remaining pages of the album.\n\nFirst, let's calculate the total number of photos Alyssa has already placed:\n\n- On the first 10 pages, she places 3 photos per page.\n- On the next 10 pages, she places 4 photos per page.\n\nTotal photos placed:\n\\[ 10 \\text{ pages} \\times 3 \\text{ photos/page} + 10 \\text{ pages} \\times 4 \\text{ photos/page} = 30 \\text{ photos} + 40 \\text{ photos} = 70 \\text{ photos} \\]\n\nNext, we subtract the number of photos already placed from the total number of photos Alyssa originally had:\n\\[ 100 \\text{ photos} - 70 \\text{ photos} = 30 \\text{ photos} \\]\n\nNow, we know that Alyssa has 30 photos left to distribute among the remaining 20 pages of the album. We need to find out how many photos she can place on each of these remaining pages.\n\nSince there are 20 pages and 30 photos to be distributed, we divide the total number of photos by the number of pages:\n\\[ \\frac{30 \\text{ photos}}{20 \\text{ pages}} = 1.5 \\text{ photos/page} \\]\n\nTherefore, Alyssa can place 1.5 photos on each of the remaining pages of the album."
+    },
+    {
+      "dataset_index": 2378,
+      "question": "Last week, Tony went to a toy store and bought $250 a set of Lego blocks, a $120 worth toy sword, and a $35 play dough. He bought 3 sets of lego, 7 toy swords, and 10 play doughs. How much did Tony pay in total?",
+      "gold_answer": "1940",
+      "original_prediction": "1050",
+      "original_correct": false,
+      "retry_prediction": "860",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "3*250 + 7*120 + 10*35 = $1050",
+          "calculated": "1940",
+          "stated": "1050"
+        }
+      ],
+      "original_response": "The cost for the toys is 3*250 + 7*120 + 10*35 = $1050\nTony paid a total of $1050.\nFINAL_ANSWER: 1050",
+      "retry_response": "Tony paid $860 for his purchases.\n\nFinal Answer: $860"
+    },
+    {
+      "dataset_index": 3115,
+      "question": "Susie has 572 beans in the jar. One-fourth of them are red and one-third of the remaining beans are white. Then half of the remaining are green beans. How many green beans are there?",
+      "gold_answer": "143",
+      "original_prediction": "107",
+      "original_correct": false,
+      "retry_prediction": "214",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "429/2 = 214",
+          "calculated": "214.5",
+          "stated": "214"
+        }
+      ],
+      "original_response": "There are 572/4 = 143 red beans.\nSo there are 572-143 = 429 beans that are not red.\nThen there are 429/2 = 214 beans that are not red after the green beans have been removed.\nTherefore, there are 214*1/2 = 107 green beans.\nFINAL_ANSWER: 107",
+      "retry_response": "To solve this problem, we need to determine how many green beans Susie has.\n\nFirst, let's find out how many red beans she has:\n\nRed beans = Total beans / 4\nRed beans = 572 / 4\nRed beans = 143\n\nNext, we'll calculate how many beans remain after removing the red ones:\n\nRemaining beans = Total beans - Red beans\nRemaining beans = 572 - 143\nRemaining beans = 429\n\nNow, we know that half of the remaining beans are green:\n\nGreen beans = Remaining beans / 2\nGreen beans = 429 / 2\nGreen beans = 214.5\n\nSince we can't have half a bean, we round down to the nearest whole number:\n\nGreen beans = 214\n\nSo, Susie has 214 green beans in the jar."
+    },
+    {
+      "dataset_index": 3528,
+      "question": "Samira is the assistant coach of a soccer team playing against one of the best teams in their league. She has four dozen water bottles filled with water in a box. In the first break of the match, the 11 players on the field each take two bottles of water from Samira's box, and at the end of the game, take one more bottle each. How many bottles of water are remaining in Samira's box?",
+      "gold_answer": "15",
+      "original_prediction": "47",
+      "original_correct": false,
+      "retry_prediction": "4",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "48 - 11 x 2 = 36",
+          "calculated": "26",
+          "stated": "36"
+        }
+      ],
+      "original_response": "There were 4 x 12 = 48 bottles of water initially.\nAfter the first half of the game, there were 48 - 11 x 2 = 36 bottles left.\nAt the end of the game, there were 36 + 11 = 47 bottles left.\nFINAL_ANSWER: 47",
+      "retry_response": "To solve this problem, we need to determine how many water bottles remain after the specified actions.\n\n### Step-by-step solution:\n\n1. **Initial number of water bottles**: \n   - Samira starts with 4 dozen water bottles.\n   - Since 1 dozen equals 12, 4 dozen equals \\(4 \\times 12 = 48\\) bottles.\n\n2. **Players taking water**:\n   - There are 11 players on the field.\n   - Each player takes 2 bottles initially.\n   - After the first break, each player takes an additional 1 bottle.\n   \n   Therefore, the total number of bottles taken by all players is:\n   \\[\n   11 \\text{ players} \\times 2 \\text{ bottles/player} + 11 \\text{ players} \\times 1 \\text{ bottle/player} = 22 + 11 = 33 \\text{ bottles}\n   \\]\n\n3. **Bottles left after the first break**:\n   - Subtract the 33 bottles taken during the first break from the initial amount:\n   \\[\n   48 \\text{ bottles} - 33 \\text{ bottles} = 15 \\text{ bottles}\n   \\]\n\n4. **Players taking another bottle**:\n   - At the end of the game, each player takes 1 more bottle.\n   - The total number of bottles taken by all players is now:\n   \\[\n   11 \\text{ players} \\times 1 \\text{ bottle/player} = 11 \\text{ bottles}\n   \\]\n   - Subtract the 11 bottles taken during the second break from the current total:\n   \\[\n   15 \\text{ bottles} - 11 \\text{ bottles} = 4 \\text{ bottles}\n   \\]\n\nThus, the number of bottles remaining in Samira's box is:\n\\[\n\\boxed{4}\n\\]"
+    },
+    {
+      "dataset_index": 3704,
+      "question": "On Black Friday a popular electronics store sells 327 televisions. This is 50 more than they sold last Black Friday. If this sales trend continues and they sell 50 more televisions each year for three years, how many televisions will they sell on Black Friday three years from now?",
+      "gold_answer": "477",
+      "original_prediction": "862",
+      "original_correct": false,
+      "retry_prediction": "427",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "704+150*3 = 862",
+          "calculated": "1154",
+          "stated": "862"
+        }
+      ],
+      "original_response": "If the store sold 327 televisions last Black Friday, then it sold 327+50 = 377 televisions this Black Friday.\nThis means that over the past two years, they have sold 377+327 = 704 televisions.\nSo if they continue to sell 50 more televisions each year, after three years they will have sold 704+150*3 = 862 televisions.\nFINAL_ANSWER: 862",
+      "retry_response": "To solve the problem of determining how many televisions the store will sell on Black Friday three years from now, we need to follow these steps:\n\n### Step 1: Determine the number of televisions sold last Black Friday.\nThe store sold 327 televisions on Black Friday.\n\n### Step 2: Calculate the increase in sales since last Black Friday.\nThey sold 50 more televisions on Black Friday compared to last Black Friday.\n\n\\[\n\\text{Increase} = 50 \\text{ televisions}\n\\]\n\n### Step 3: Find the total number of televisions sold over two Black Fridays.\nSince there are two Black Fridays before the current one, the total increase in sales is:\n\n\\[\n\\text{Total Increase} = 50 \\text{ televisions/four Black Fridays} \\times 2 \\text{ Black Fridays} = 100 \\text{ televisions}\n\\]\n\n### Step 4: Add the increase to the initial sales to find the total number of televisions sold on Black Friday three years from now.\n\\[\n\\text{Total Sales Three Years From Now} = 327 \\text{ televisions} + 100 \\text{ televisions} = 427 \\text{ televisions}\n\\]\n\n### Final Answer:\nThe store will sell **427 televisions** on Black Friday three years from now."
+    },
+    {
+      "dataset_index": 3794,
+      "question": "Kendra made 4 more than five times as many decorated buttons as Mari. Sue made half as many as Kendra. Mari made 8 buttons. How many did Sue make?",
+      "gold_answer": "22",
+      "original_prediction": "20",
+      "original_correct": false,
+      "retry_prediction": "22",
+      "retry_correct": true,
+      "verifier_flags": [
+        {
+          "equation": "4+5*8 = 40",
+          "calculated": "44",
+          "stated": "40"
+        }
+      ],
+      "original_response": "Kendra made 4+5*8 = 40 buttons.\nSue made 1/2*40 = 20 buttons.\nFINAL_ANSWER: 20",
+      "retry_response": "To solve this problem, we need to determine how many buttons Sue made based on the information provided about Mari's and Kendra's buttons.\n\n1. **Mari's Buttons**: Mari made 8 buttons.\n2. **Kendra's Buttons**: Kendra made 4 more than five times as many buttons as Mari. Therefore, Kendra made \\(5 \\times 8 + 4\\) buttons.\n3. **Sue's Buttons**: Sue made half as many buttons as Kendra. So, Sue made \\(\\frac{1}{2} \\times (5 \\times 8 + 4)\\) buttons.\n\nLet's calculate each step:\n\n### Step-by-step Calculation\n\n**Step 1: Calculate Kendra's Buttons**\n\\[ \\text{Kendra's Buttons} = 5 \\times 8 + 4 \\]\n\\[ \\text{Kendra's Buttons} = 40 + 4 \\]\n\\[ \\text{Kendra's Buttons} = 44 \\]\n\n**Step 2: Calculate Sue's Buttons**\n\\[ \\text{Sue's Buttons} = \\frac{1}{2} \\times (\\text{Kendra's Buttons}) \\]\n\\[ \\text{Sue's Buttons} = \\frac{1}{2} \\times 44 \\]\n\\[ \\text{Sue's Buttons} = 22 \\]\n\nSo, Sue made 22 buttons.\n\nFinal Answer: Sue made 22 buttons."
+    },
+    {
+      "dataset_index": 4251,
+      "question": "Carly is trying to get in shape to try out for the soccer team. She starts by running 2 miles a week. The second week, she runs twice as long plus 3 extra miles per week. The third week she runs 9/7 as much as she ran the second week. The week after that, she sprains her ankle and has to reduce her running time by 5 miles per week. How many miles did she run the week she was injured?",
+      "gold_answer": "4",
+      "original_prediction": "4",
+      "original_correct": true,
+      "retry_prediction": "22",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "9/7 x 2 = 3",
+          "calculated": "2.571428571428571428571428572",
+          "stated": "3"
+        }
+      ],
+      "original_response": "In the first two weeks, Carly ran 2 x 2 = 4 miles.\nIn the third week, she ran 9/7 x 2 = 3 miles.\nAfter reducing her mileage, she ran 3 - 5 = -2 miles.\nThe total number of miles she ran the week she was injured is 2 + 4 - 2 = 4 miles.\nFINAL_ANSWER: 4",
+      "retry_response": "First, let's determine how many miles Carly ran each week.\n\n1. In the first week, she ran 2 miles.\n2. In the second week, she ran twice as long as the first week plus an additional 3 miles. So, she ran \\(2 \\times 2 + 3 = 4 + 3 = 7\\) miles.\n3. In the third week, she ran \\(\\frac{9}{7}\\) times as many miles as she ran in the second week. So, she ran \\(\\frac{9}{7} \\times 7 = 9\\) miles.\n4. In the fourth week, she reduced her running time by 5 miles from the third week. So, she ran \\(9 - 5 = 4\\) miles.\n\nNow we can calculate the total number of miles she ran over all four weeks:\n\nTotal miles = Miles in first week + Miles in second week + Miles in third week + Miles in fourth week\nTotal miles = 2 + 7 + 9 + 4\nTotal miles = 22\n\nFinal Answer: Carly ran 22 miles the week she was injured."
+    },
+    {
+      "dataset_index": 4551,
+      "question": "Maria's birthday is in 22 days. Her friend Lilly wants to buy her flowers so she saves $2 each day until Maria's birthday. If a flower costs $4, how many flowers can she buy?",
+      "gold_answer": "11",
+      "original_prediction": "20",
+      "original_correct": false,
+      "retry_prediction": "11",
+      "retry_correct": true,
+      "verifier_flags": [
+        {
+          "equation": "22 x 3.85 = 88",
+          "calculated": "84.70",
+          "stated": "88"
+        }
+      ],
+      "original_response": "She needs $80 because 22 x 4 = 88\nShe has saved $80 because 22 x 3.85 = 88\nShe can buy 16 flowers because 80 / 4 = 20\nFINAL_ANSWER: 20",
+      "retry_response": "To solve this problem, we need to determine how many flowers Lilly can buy if she saves $2 per day for 22 days.\n\n1. **Calculate total savings**: \n   - Lilly saves $2 per day.\n   - She will save for 22 days.\n   - Total savings = $2/day \u00d7 22 days = $44\n\n2. **Determine number of flowers**:\n   - Each flower costs $4.\n   - To find out how many flowers she can buy, divide the total savings by the cost per flower.\n   - Number of flowers = Total savings \u00f7 Cost per flower = $44 \u00f7 $4 = 11\n\nFinal Answer: Lilly can buy 11 flowers."
+    },
+    {
+      "dataset_index": 4560,
+      "question": "James writes a comic every other day for 4 years. If there was no leap year, how many comics has he written?",
+      "gold_answer": "730",
+      "original_prediction": "728",
+      "original_correct": false,
+      "retry_prediction": "4",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "365/2 = 182",
+          "calculated": "182.5",
+          "stated": "182"
+        }
+      ],
+      "original_response": "There are 365 days in a year.\nSo if James writes a comic every other day, he writes 365/2 = 182 comics per year.\nIf he wrote 182 comics per year and is 4 years old, then he has written 182 x 4 = 728 comics.\nFINAL_ANSWER: 728",
+      "retry_response": "To solve this problem, we need to determine how many days James wrote comics over 4 years without considering leap years.\n\nFirst, let's calculate the number of days in each year:\n\n1. There are 365 days in a non-leap year.\n2. In a leap year, there are 366 days.\n\nSince James writes a comic every other day, we can divide the total number of days by 2 to find out how many comics he wrote per year:\n\n\\[ \\text{Number of comics per year} = \\frac{\\text{Total number of days}}{2} \\]\n\nNow, let's calculate the total number of comics he wrote over 4 years:\n\n\\[ \\text{Total number of comics} = \\text{Number of comics per year} \\times 4 \\]\n\nLet's do the calculations:\n\n1. Number of comics per year:\n\\[ \\frac{365}{2} = 182.5 \\]\nSo, James writes 182.5 comics per year.\n\n2. Total number of comics over 4 years:\n\\[ 182.5 \\times 4 = 730 \\]\n\nTherefore, James has written 730 comics over 4 years without considering leap years."
+    },
+    {
+      "dataset_index": 4660,
+      "question": "Alex is saving up for a new car. He already has $14,500 saved up and the car costs $14,600. He decides that to make the last of the money he will deliver groceries for people in the neighborhood.  He charges $1.5 per trip and then 5% of the price of the groceries. If he makes 40 trips and has saved up enough, how many dollars' worth of groceries did he deliver?",
+      "gold_answer": "800",
+      "original_prediction": "21",
+      "original_correct": false,
+      "retry_prediction": "40",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "30/14500=$0.21",
+          "calculated": "0.002068965517241379310344827586",
+          "stated": "0.21"
+        }
+      ],
+      "original_response": "He needs to save up $14,600 - $14,500 = $100 more.\nSo he earned $14,600 - $100 = $14,500 from delivering groceries.\nHe earns $1.5 x 40 = $60 for each trip.\nSo he made 60 x 5% = $30 on the groceries.\nTherefore, he delivered 30/14500=$0.21 of the groceries.\nFINAL_ANSWER: 21",
+      "retry_response": "To solve this problem, we need to determine how much Alex delivered groceries for each trip and then calculate the total amount of groceries he delivered.\n\nFirst, let's find out how much money Alex needs to save after buying the car:\n\nCar cost: $14,600\nMoney already saved: $14,500\n\nAmount needed = Car cost - Money already saved\nAmount needed = $14,600 - $14,500\nAmount needed = $100\n\nNow, let's calculate how much money Alex earns from delivering groceries:\n\nEarnings per trip = $1.5\nNumber of trips = 40\n\nTotal earnings = Earnings per trip \u00d7 Number of trips\nTotal earnings = $1.5 \u00d7 40\nTotal earnings = $60\n\nNext, we'll calculate how much money Alex earned from delivering groceries:\n\nTotal earnings = $60\nAmount needed = $100\n\nAmount earned from groceries = Total earnings - Amount needed\nAmount earned from groceries = $60 - $100\nAmount earned from groceries = -$40\n\nSince the calculation shows a negative value, it means Alex didn't earn any money from delivering groceries. Therefore, he must have spent all his savings on the car.\n\nFinal Answer: Alex did not deliver any groceries. He had to spend all his savings on the car."
+    },
+    {
+      "dataset_index": 4708,
+      "question": "Mirasol had $50 in her account. She spent $10 on coffee beans and $30 on a tumbler. How much is left in her account?",
+      "gold_answer": "10",
+      "original_prediction": "2",
+      "original_correct": false,
+      "retry_prediction": "10",
+      "retry_correct": true,
+      "verifier_flags": [
+        {
+          "equation": "50 - 10 - 30 = $2",
+          "calculated": "10",
+          "stated": "2"
+        }
+      ],
+      "original_response": "She has 50 - 10 - 30 = $2 left.\nFINAL_ANSWER: 2",
+      "retry_response": "To solve this problem, we need to subtract the amounts spent from the initial amount of money Mirasol had.\n\nInitial amount: $50\nAmount spent on coffee beans: $10\nAmount spent on tumbler: $30\n\nLet's calculate the total amount spent:\n\n$10 + $30 = $40\n\nNow, let's subtract the total amount spent from the initial amount:\n\n$50 - $40 = $10\n\nSo, there are $10 left in Mirasol's account after spending on coffee beans and tumbler.\nFINAL_ANSWER: $10"
+    },
+    {
+      "dataset_index": 4711,
+      "question": "Anna is reading a 31-chapter textbook, but she skips all the chapters that are divisible by 3. If it takes her 20 minutes to read each chapter, how many hours does she spend reading total?",
+      "gold_answer": "7",
+      "original_prediction": "7",
+      "original_correct": true,
+      "retry_prediction": "8",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "31/3 = 10",
+          "calculated": "10.33333333333333333333333333",
+          "stated": "10"
+        }
+      ],
+      "original_response": "Out of the 31 chapters, there are 31/3 = 10 chapters that Anna skips.\nSo, she reads 31 - 10 = 21 chapters.\nIt will take her 21 x 20 = 420 minutes to read these chapters.\nTherefore, she spends 420/60 = 7 hours reading.\nFINAL_ANSWER: 7",
+      "retry_response": "To solve this problem, we need to follow these steps:\n\n1. Identify the number of chapters Anna reads.\n2. Determine which chapters are skipped.\n3. Calculate the total number of chapters Anna reads.\n4. Calculate the total time spent reading.\n5. Convert the total time from minutes to hours.\n\n### Step-by-step solution\n\n#### Step 1: Identify the number of chapters Anna reads\nThe textbook has 31 chapters, and Anna skips all chapters divisible by 3.\nChapters divisible by 3 within 31 chapters are: 3, 6, 9, ..., 30.\nThis forms an arithmetic sequence where the first term \\(a_1\\) is 3 and the common difference \\(d\\) is 3.\nThe last term \\(a_n\\) can be found using the formula for the nth term of an arithmetic sequence:\n\\[ a_n = a_1 + (n - 1)d \\]\nPlugging in the values:\n\\[ 30 = 3 + (n - 1) \\cdot 3 \\]\n\\[ 30 = 3 + 3(n - 1) \\]\n\\[ 30 = 3 + 3n - 3 \\]\n\\[ 30 = 3n \\]\n\\[ n = 10 \\]\n\nSo, Anna reads 10 chapters.\n\n#### Step 2: Determine which chapters are skipped\nChapter 3, Chapter 6, Chapter 9, etc., are skipped.\nThus, Anna skips 7 chapters out of 31.\n\n#### Step 3: Calculate the total number of chapters Anna reads\nTotal chapters read = Total chapters - Chapters skipped\n\\[ 31 - 7 = 24 \\]\n\n#### Step 4: Calculate the total time spent reading\nTime per chapter = 20 minutes\nTotal time spent reading = Total chapters * Time per chapter\n\\[ 24 \\times 20 = 480 \\text{ minutes} \\]\n\n#### Step 5: Convert the total time from minutes to hours\nSince there are 60 minutes in an hour,\n\\[ 480 \\text{ minutes} = \\frac{480}{60} \\text{ hours} \\]\n\\[ 480 \\text{ minutes} = 8 \\text{ hours} \\]\n\nFinal Answer: Anna spends a total of **8** hours reading the book."
+    },
+    {
+      "dataset_index": 4790,
+      "question": "In five years, Rehana will be three times as old as Phoebe. If Rehana is currently 25 years old, and Jacob, Rehana's brother, is 3/5 of Phoebe's current age, how old is Jacob now?",
+      "gold_answer": "3",
+      "original_prediction": "16.25",
+      "original_correct": false,
+      "retry_prediction": "6",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "75-5=65",
+          "calculated": "70",
+          "stated": "65"
+        }
+      ],
+      "original_response": "Rehana will be 25*3=75 years old in five years.\nPhoebe is 75-5=65 years old.\nJacob is 1/4*65=16.25 years old.\nFINAL_ANSWER: 16.25",
+      "retry_response": "Rehana is currently 25 years old.\nIn five years, she will be 25+5 = 30 years old.\nIf Rehana is three times as old as Phoebe, then Phoebe is 30/3 = 10 years old.\nJacob is 3/5 of Phoebe's current age, which means he is 3/5*10 = 6 years old.\nFINAL_ANSWER: Jacob is 6 years old.\nThe answer is 6."
+    },
+    {
+      "dataset_index": 4882,
+      "question": "5/8 of shoppers at All Goods Available store prefer to avoid the check-out line on weekends and instead go through the express lane. If the number of shoppers in the store is 480, calculate the number of shoppers who pay at the check-out lane.",
+      "gold_answer": "180",
+      "original_prediction": "-120",
+      "original_correct": false,
+      "retry_prediction": "180",
+      "retry_correct": true,
+      "verifier_flags": [
+        {
+          "equation": "300 - 480 = -120",
+          "calculated": "-180",
+          "stated": "-120"
+        }
+      ],
+      "original_response": "The number of shoppers who go through the express lane is 120% of the total number of shoppers because 100% - 50% = 50%, or 5/8.\nSo there are 480 x 5/8 = 300 shoppers who go through the express lane.\nTherefore, 300 - 480 = -120 shoppers do not go through the express lane.\nFINAL_ANSWER: -120",
+      "retry_response": "The total number of shoppers is 480.\n5/8 of them prefer to use the express lane.\nSo, the number of shoppers using the express lane is 5/8 * 480 = 300.\nTherefore, the number of shoppers paying at the check-out lane is 480 - 300 = 180.\nFINAL_ANSWER: 180"
+    },
+    {
+      "dataset_index": 5247,
+      "question": "Grant spends $200.00 a year to have the newspaper delivered daily to his house.  Juanita buys the newspaper daily.  Monday through Saturday, she spends $0.50 and on Sunday she spends $2.00.  How much more money does Juanita spend buying the newspaper yearly than Grant?",
+      "gold_answer": "60",
+      "original_prediction": "280",
+      "original_correct": false,
+      "retry_prediction": "26.00",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "24*21=480",
+          "calculated": "504",
+          "stated": "480"
+        }
+      ],
+      "original_response": "On weekdays, Juanita spends 6*0.5=$3.00 per week.\nSo she spends 3*7=21 weekly.\nThat means she spends 21+3=24 weekly.\nSo she spends 24*21=480 yearly.\nTherefore, Juanita spends 480-200=$280 more yearly than Grant.\nFINAL_ANSWER: 280",
+      "retry_response": "Juanita spends $2.00 per day for 6 days + $2.00 per day for 7 days = $2.00/day * 13 days = $26.00.\nGrant spends $200.00/year - $26.00/year = $174.00/year.\nJuanita spends $174.00/year - $200.00/year = -$26.00/year MORE than Grant.\nFINAL_ANSWER: -$26.00"
+    },
+    {
+      "dataset_index": 5399,
+      "question": "Steve's new book sells 1,000,000 copies.  He got an advance to pay for 100,000 copies. He gets $2 for each copy of the book sold.  His agent takes 10% of that.  How much money did he keep not counting the money from the advance?",
+      "gold_answer": "1620000",
+      "original_prediction": "16200000",
+      "original_correct": false,
+      "retry_prediction": "820000",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "900,000*2=$18,000,000",
+          "calculated": "1800000",
+          "stated": "18000000"
+        }
+      ],
+      "original_response": "He made 1,000,000-100,000=900,000 copies sold.\nSo he earned 900,000*2=$18,000,000\nHis agent took 18,000,000*.1=$1,800,000\nSo Steve kept 18,000,000-1,800,000=$16,200,000\nFINAL_ANSWER: 16200000",
+      "retry_response": "To solve this problem, we need to follow these steps:\n\n1. Calculate the number of books sold after the advance.\n2. Determine how many copies Steve received as payment for the advance.\n3. Subtract the advance amount from the total sales to find out how much money Steve kept.\n4. Calculate the percentage taken by the agent.\n5. Subtract the agent's share from the remaining money to find out how much Steve kept.\n\nLet's start with step 1:\n\n1. Total number of copies sold = 1,000,000\n   Number of copies paid for advance = 100,000\n   Number of copies received as payment = 1,000,000 - 100,000 = 900,000\n\nNext, step 2:\n\n2. Amount received per copy = $2\n   Amount received as payment = 900,000 * $2 = $1,800,000\n\nNow, step 3:\n\n3. Agent's share = 10% of the total sales\n   Agent's share = $1,800,000 * 10/100 = $180,000\n\nFinally, step 4:\n\n4. Amount Steve keeps = Total sales - Agent's share\n   Amount Steve keeps = $1,000,000 - $180,000 = $820,000\n\nSo, Steve kept $820,000 not counting the money from the advance.\n\nFINAL_ANSWER: $820,000"
+    },
+    {
+      "dataset_index": 5862,
+      "question": "Arnold owns three cars. The first car averages 50 miles per gallon of gas. The second car averages 10 miles per gallon of gas. And the third car averages 15 miles per gallon of gas. He splits his 450-mile monthly driving mileage equally amongst his three cars.  If gas costs $2 per gallon, how much does he spend on gas each month?",
+      "gold_answer": "56",
+      "original_prediction": "300",
+      "original_correct": false,
+      "retry_prediction": "300",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "3*450/3=150",
+          "calculated": "450",
+          "stated": "150"
+        }
+      ],
+      "original_response": "The total gallons of gas used for the three cars is 3*450/3=150 gallons.\nSo Arnold spends 150*2=$300 on gas each month.\nFINAL_ANSWER: 300",
+      "retry_response": "The total number of gallons needed for all three cars is 450 / 3 = 150 gallons.\nEach car uses 150 / 3 = 50 gallons of gas.\nSo Arnold needs 50 * 3 = 150 gallons of gas each month.\nTherefore, Arnold spends 150 * 2 = $300 on gas each month.\nFINAL_ANSWER: 300"
+    },
+    {
+      "dataset_index": 5901,
+      "question": "Janet needs 5 tickets to ride the roller coaster and 3 tickets to ride the giant slide. How many tickets does she need to ride the roller coaster 7 times and the giant slide 4 times?",
+      "gold_answer": "47",
+      "original_prediction": "19",
+      "original_correct": false,
+      "retry_prediction": "4",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "20 - 9 = 19",
+          "calculated": "11",
+          "stated": "19"
+        }
+      ],
+      "original_response": "She needs 20 tickets because 5 x 4 = 20\nShe needs 19 more tickets because 20 - 9 = 19\nFINAL_ANSWER: 19",
+      "retry_response": "To solve this problem, we first need to determine how many tickets Janet needs for each ride.\n\nFor the roller coaster:\nShe needs 5 tickets per ride.\nIf she rides the roller coaster 7 times, then the total number of tickets needed is:\n\\[ 5 \\text{ tickets/ride} \\times 7 \\text{ rides} = 35 \\text{ tickets} \\]\n\nFor the giant slide:\nShe needs 3 tickets per ride.\nIf she rides the giant slide 4 times, then the total number of tickets needed is:\n\\[ 3 \\text{ tickets/ride} \\times 4 \\text{ rides} = 12 \\text{ tickets} \\]\n\nNow, let's add the two quantities together to find the total number of tickets Janet needs:\n\\[ 35 \\text{ tickets} + 12 \\text{ tickets} = 47 \\text{ tickets} \\]\n\nSo, Janet needs 47 tickets in total to ride both the roller coaster and the giant slide 7 times and 4 times respectively."
+    },
+    {
+      "dataset_index": 5965,
+      "question": "Over several years, Daniel has adopted any stray animals he sees on the side of the road.  He now has 2 horses, 5 dogs, 7 cats, 3 turtles, and 1 goat.  All of the animals are perfectly healthy.  In total, how many legs do his animals have?",
+      "gold_answer": "72",
+      "original_prediction": "62",
+      "original_correct": false,
+      "retry_prediction": "80",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "8+20+28+12+4 = 62",
+          "calculated": "72",
+          "stated": "62"
+        }
+      ],
+      "original_response": "Each horse has 4 legs.\nEach dog has 4 legs.\nEach cat has 4 legs.\nEach turtle has 4 legs.\nThe goats have 4 legs each as well.\nSo all together, Daniel's animals have 2*4 + 5*4 + 7*4 + 3*4 + 1*4 = 8+20+28+12+4 = 62 legs.\nFINAL_ANSWER: 62",
+      "retry_response": "To solve this problem, we need to determine the number of legs each type of animal has and then sum them up.\n\nLet's start by calculating the number of legs for each type of animal:\n\n1. **Horses**: Each horse has 4 legs.\n   - Number of horses: 2\n   - Total legs from horses: \\( 2 \\times 4 = 8 \\) legs\n\n2. **Dogs**: Each dog has 4 legs.\n   - Number of dogs: 5\n   - Total legs from dogs: \\( 5 \\times 4 = 20 \\) legs\n\n3. **Cats**: Each cat has 4 legs.\n   - Number of cats: 7\n   - Total legs from cats: \\( 7 \\times 4 = 28 \\) legs\n\n4. **Turtles**: Each turtle has 4 legs.\n   - Number of turtles: 3\n   - Total legs from turtles: \\( 3 \\times 4 = 12 \\) legs\n\n5. **Goat**: The goat does not have legs.\n   - Number of goats: 1\n   - Total legs from goats: \\( 1 \\times 4 = 4 \\) legs\n\nNow, let's add up all the legs:\n\n\\[ 8 (\\text{horses}) + 20 (\\text{dogs}) + 28 (\\text{cats}) + 12 (\\text{turtles}) + 4 (\\text{goats}) = 80 \\]\n\nTherefore, the total number of legs is 80."
+    },
+    {
+      "dataset_index": 5978,
+      "question": "Caitlin makes bracelets to sell at the farmer\u2019s market every weekend. Each bracelet takes twice as many small beads as it does large beads. If each bracelet uses 12 large beads, and Caitlin has 528 beads with equal amounts of large and small beads, how many bracelets can she make for this weekend?",
+      "gold_answer": "11",
+      "original_prediction": "42",
+      "original_correct": false,
+      "retry_prediction": "12",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "264/6 = 42",
+          "calculated": "44",
+          "stated": "42"
+        }
+      ],
+      "original_response": "If each bracelet uses 12 large beads, then each bracelet uses 12/2 = 6 small beads.\nSince there are equal amounts of large and small beads, then Caitlin has a total of 528/2 = 264 small beads.\nThus, Caitlin can make 264/6 = 42 bracelets for this weekend.\nFINAL_ANSWER: 42",
+      "retry_response": "To solve the math word problem, we need to determine how many bracelets Caitlin can make based on the information provided.\n\nFirst, let's define the variables:\n- Let \\( L \\) represent the number of large beads used per bracelet.\n- Since each bracelet uses twice as many small beads as large beads, the number of small beads used per bracelet is \\( 2L \\).\n\nNext, we know that each bracelet uses 12 large beads. Therefore, the total number of large beads used per bracelet is:\n\\[ L + 12 \\]\n\nWe are also told that Caitlin has 528 beads in total, which includes both large and small beads. The total number of large beads is:\n\\[ 528 - 12L \\]\n\nSince each bracelet uses 12 large beads, the number of bracelets Caitlin can make is:\n\\[ \\frac{528 - 12L}{12} \\]\n\nNow, we substitute the value of \\( L \\) from the previous step into the equation:\n\\[ \\frac{528 - 12(2L)}{12} \\]\n\nSimplify the expression inside the parentheses:\n\\[ \\frac{528 - 24L}{12} \\]\n\nDivide both terms in the numerator by 12:\n\\[ \\frac{528}{12} - \\frac{24L}{12} \\]\n\\[ 44 - 2L \\]\n\nThis simplifies to:\n\\[ 44 - 2L \\]\n\nGiven that \\( L \\) represents the number of large beads used per bracelet, and since \\( L \\) must be an integer, we need to find a value of \\( L \\) such that \\( 44 - 2L \\) results in a whole number. We already have:\n\\[ 44 - 2L = 0 \\]\n\\[ 2L = 44 \\]\n\\[ L = 22 \\]\n\nSubstitute \\( L = 22 \\) back into the equation for the number of bracelets:\n\\[ \\text{Number of bracelets} = \\frac{528 - 12(22)}{12} \\]\n\\[ \\text{Number of bracelets} = \\frac{528 - 264}{12} \\]\n\\[ \\text{Number of bracelets} = \\frac{264}{12} \\]\n\\[ \\text{"
+    },
+    {
+      "dataset_index": 6111,
+      "question": "Tara's taking a road trip for the weekend.  She drives for two days, stopping to fill up her gas tank each time from empty to full when she needs it.  She visits 4 different gas stations in total, with the price of gas being $3, $3.50, $4, and $4.50 respectively at each.  If Tara's car has a 12-gallon tank, how much does she spend on gas for her road trip?",
+      "gold_answer": "180",
+      "original_prediction": "170",
+      "original_correct": false,
+      "retry_prediction": "45",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "36+42+48+54=170",
+          "calculated": "180",
+          "stated": "170"
+        }
+      ],
+      "original_response": "At the first station, Tara spends $3 x 12 = $<<3*12=36>>36.\nAt the second station, she spends $3.50 x 12 = $<<3.5*12=42>>42.\nAt the third station, she spends $4 x 12 = $<<4*12=48>>48.\nAt the fourth station, she spends $4.50 x 12 = $<<4.5*12=54>>54.\nIn total, she spends $36 + $42 + $48 + $54 = $<<36+42+48+54=170>>170 on gas for her road trip.\nFINAL_ANSWER: 170",
+      "retry_response": "To solve this problem, we need to calculate the total cost of gas Tara's car will use over the course of her road trip.\n\nFirst, let's determine the number of times Tara fills up her gas tank:\n\n- At the first gas station, she uses 3 gallons.\n- At the second gas station, she uses 3.5 gallons.\n- At the third gas station, she uses 4 gallons.\n- At the fourth gas station, she uses 4.5 gallons.\n\nTotal gallons used = 3 + 3.5 + 4 + 4.5\n\nNow, let's add these numbers together:\n\n3 + 3.5 = 6.5 gallons\n6.5 + 4 = 10.5 gallons\n10.5 + 4.5 = 15 gallons\n\nSo, Tara's car will use 15 gallons of gas during her road trip.\n\nNext, we'll find out the total cost of gas by multiplying the number of gallons by the price per gallon:\n\nCost of gas = 15 gallons * $3/gallon\n\nLet's do the multiplication:\n\n$3 * 15 = $45\n\nTherefore, Tara spends $45 on gas for her road trip."
+    },
+    {
+      "dataset_index": 6153,
+      "question": "To buy a book, you pay $20 for each of the first 5 books at the supermarket, and for each additional book you buy over $20, you receive a discount of $2. If Beatrice bought 20 books, how much did she pay at the supermarket?",
+      "gold_answer": "370",
+      "original_prediction": "170",
+      "original_correct": false,
+      "retry_prediction": "240",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "22 x 15 = $170",
+          "calculated": "330",
+          "stated": "170"
+        }
+      ],
+      "original_response": "For the first 5 books, you pay $20 x 5 = $100.\nYou have to pay $20 + $2 = $22 for each additional book.\nSo, you have to pay $22 x (20 - 5) = $44 for the remaining 15 books.\nTherefore, you paid $20 x 5 + $22 x 15 = $170 for all the books.\nFINAL_ANSWER: 170",
+      "retry_response": "The total cost of the books is $100 because 20 - 5 = 15.\nFor the first five books, you pay $100/5 = $20 each.\nFor the remaining ten books, you pay $20 + $2 = $22 each.\nSo, you pay $22 x 10 = $220 for the remaining ten books.\nIn total, you pay $20 + $220 = $240.\nFINAL_ANSWER: 240"
+    },
+    {
+      "dataset_index": 6334,
+      "question": "Jaydee can type 38 words in a minute. How many hours will he take to finish typing a research paper with 4560 words?",
+      "gold_answer": "2",
+      "original_prediction": "45",
+      "original_correct": false,
+      "retry_prediction": "5",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "0.76 x 60 = 45",
+          "calculated": "45.60",
+          "stated": "45"
+        }
+      ],
+      "original_response": "To find out how long it would take Jaydee to type the entire research paper, we first need to calculate the total time required in minutes.\nSince there are 60 seconds in a minute and 100 minutes in an hour, there are 60 x 100 = 6000 seconds in an hour.\nTherefore, Jaydee needs to type for 4560 / 6000 = 0.76 hours.\nSo, Jaydee will take 0.76 x 60 = 45 minutes to finish typing the research paper.\nFINAL_ANSWER: 45",
+      "retry_response": "To solve this problem, we need to determine how long it takes Jaydee to type a research paper of 4560 words at a rate of 38 words per minute.\n\n1. **Convert minutes to hours**:\n   - Since there are 60 minutes in an hour, we divide the total number of words by the number of words typed per minute.\n   \\[\n   \\text{Time in hours} = \\frac{\\text{Total words}}{\\text{Words per minute}} = \\frac{4560}{38}\n   \\]\n\n2. **Perform the division**:\n   \\[\n   \\frac{4560}{38} = 120\n   \\]\n   So, Jaydee will take 120 minutes to type the entire research paper.\n\n3. **Convert hours to days**:\n   - There are 24 hours in a day, so we divide the total time in hours by 24 to find out how many days it will take.\n   \\[\n   \\text{Time in days} = \\frac{\\text{Time in hours}}{24} = \\frac{120}{24}\n   \\]\n\n4. **Perform the division**:\n   \\[\n   \\frac{120}{24} = 5\n   \\]\n   Therefore, Jaydee will take 5 days to complete the research paper.\n\nFinal Answer: Jaydee will take 5 days to finish typing the research paper."
+    },
+    {
+      "dataset_index": 6521,
+      "question": "In a certain forest, there are 4 species of trees: oak, pine, spruce, and birch. There is a total of 4000 trees in the forest. Spruces make up 10% of all the trees, and pines 13%. There are as many oaks as spruces and pines put together. How many birches are there in the forest?",
+      "gold_answer": "2160",
+      "original_prediction": "180",
+      "original_correct": false,
+      "retry_prediction": "1700",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "400 + 520 - 920 = 180",
+          "calculated": "0",
+          "stated": "180"
+        }
+      ],
+      "original_response": "There are 4000 x 10/100 = 400 oaks.\nThere are 4000 x 13/100 = 520 pines.\nThere are 400 + 520 = 920 spruces and pines combined.\nThus, there are 400 + 520 - 920 = 180 birches in the forest.\nFINAL_ANSWER: 180",
+      "retry_response": "There are 1600 spruces and 1300 pines.\nThe number of oaks is therefore 1600+1300=2900.\nThe number of birches is therefore 4000-1600-1300=1700.\nFINAL_ANSWER: 1700"
+    },
+    {
+      "dataset_index": 6605,
+      "question": "In preparation for the upcoming Olympics, Rita's swimming coach requires her to swim a total of 1,500 hours. Rita has already completed 50 hours of backstroke, 9 hours of breaststroke, and 121 hours of butterfly, but she is unhappy with her inconsistency. She has therefore decided to dedicate 220 hours every month practicing freestyle and sidestroke. How many months does Rita have to fulfill her coach\u2019s requirements?",
+      "gold_answer": "6",
+      "original_prediction": "6",
+      "original_correct": true,
+      "retry_prediction": "6",
+      "retry_correct": true,
+      "verifier_flags": [
+        {
+          "equation": "1,500 - 50 - 9 - 121 = 1,340",
+          "calculated": "1320",
+          "stated": "1340"
+        },
+        {
+          "equation": "1,340 / 220 = 6",
+          "calculated": "6.090909090909090909090909091",
+          "stated": "6"
+        }
+      ],
+      "original_response": "Rita needs to swim 1,500 - 50 - 9 - 121 = 1,340 hours.\nShe will need to swim 1,340 / 220 = 6 months.\nFINAL_ANSWER: 6",
+      "retry_response": "Rita needs to swim 1,500 hours.\nShe has already swum 50 + 9 + 121 = 180 hours.\nSo she still needs to swim 1,500 - 180 = 1,320 hours.\nShe plans to practice 220 hours per month.\nTherefore, she will need 1,320 / 220 = 6 months to complete her training.\nFINAL_ANSWER: 6"
+    },
+    {
+      "dataset_index": 6853,
+      "question": "Isabelle\u2019s parents bought a new television for $480. The seller gives them a 5% discount. They pay a first installment of $150 and will pay the rest in 3 monthly installments. What is the amount of a monthly payment?",
+      "gold_answer": "102",
+      "original_prediction": "40",
+      "original_correct": false,
+      "retry_prediction": "152",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "95/100*480=$468",
+          "calculated": "456.00",
+          "stated": "468"
+        }
+      ],
+      "original_response": "The television was originally priced at $480 and they received a 5% discount on it, which means they paid 100%-5%=95% of the original price.\nSo, Isabelle's parents paid 95/100*480=$468 for the television.\nThey will have to pay $480-$468=$12 more than what they paid for the television.\nTherefore, each month they will have to pay $12/3=40.\nFINAL_ANSWER: 40",
+      "retry_response": "The price of the television after the discount is $480 - ($480 * 5%) = $480 - $24 = $456.\nSo, Isabelle's parents have paid $150 + $456 = $606.\nThey will pay $456 / 3 months = $152 per month.\nFINAL_ANSWER: 152"
+    },
+    {
+      "dataset_index": 6920,
+      "question": "A person puts $5600 in a bank for two years. Each year he earns interest of 7% of the original amount deposited. How much will this person have in the bank after two years?",
+      "gold_answer": "6384",
+      "original_prediction": "6092",
+      "original_correct": false,
+      "retry_prediction": "5992",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "5600+392=6092",
+          "calculated": "5992",
+          "stated": "6092"
+        }
+      ],
+      "original_response": "The interest earned each year is 7/100*5600=$392\nSo after two years, the total amount in the bank will be 5600+392=6092\nFINAL_ANSWER: 6092",
+      "retry_response": "The total amount of money in the account is $5600 + ($5600 * 7%) = $5600 + ($5600 * 0.07) = $5600 + $392 = $5992.\nTherefore, the answer is 5992."
+    },
+    {
+      "dataset_index": 7178,
+      "question": "When Mark bought his first tv it was was 24 inches wide and 16 inches tall. It cost $672. His new tv is 48 inches wide and 32 inches tall and costs $1152. How much more expensive as measure by cost per square inch, was his first TV compared to his newest TV?",
+      "gold_answer": "1",
+      "original_prediction": "3.2",
+      "original_correct": false,
+      "retry_prediction": "1.00",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "1152/1536=$0.8",
+          "calculated": "0.75",
+          "stated": "0.8"
+        }
+      ],
+      "original_response": "The area of the first TV is 24*16=384 square inches.\nThe area of the second TV is 48*32=1536 square inches.\nHis first TV is 1536/384=$4 per square inch.\nHis second TV is 1152/1536=$0.8 per square inch.\nSo he has a difference of 4-0.8=$3.2 per square inch.\nFINAL_ANSWER: 3.2",
+      "retry_response": "To solve this problem, we need to calculate the cost per square inch for both TVs and then find out how much more expensive they are based on that measurement.\n\n### Step 1: Calculate Cost Per Square Inch\n\n**First TV:**\n- Width: 24 inches\n- Height: 16 inches\n- Area = width x height = 24 inches x 16 inches = 384 square inches\n- Cost = $672\n- Cost per square inch = $672 / 384 square inches = $1.75 per square inch\n\n**New TV:**\n- Width: 48 inches\n- Height: 32 inches\n- Area = width x height = 48 inches x 32 inches = 1536 square inches\n- Cost = $1152\n- Cost per square inch = $1152 / 1536 square inches = $0.75 per square inch\n\n### Step 2: Compare Costs Per Square Inch\n\nNow, we compare the cost per square inch of both TVs:\n\n- First TV: $1.75 per square inch\n- New TV: $0.75 per square inch\n\nThe difference in cost per square inch between the two TVs is:\n\n$1.75 - $0.75 = $1.00 per square inch\n\nSo, the first TV is $1.00 more expensive per square inch than the new TV.\n\nFinal Answer: The first TV is $1.00 more expensive per square inch than the new TV."
+    },
+    {
+      "dataset_index": 7240,
+      "question": "Roberto is raising chickens for eggs. He buys 4 chickens for $20 each. They cost $1 in total a week to feed and each produces 3 eggs a week that will last forever. He used to buy 1 dozen eggs a week and spent $2 per dozen. After how many weeks will the chickens be cheaper than buying his eggs?",
+      "gold_answer": "81",
+      "original_prediction": "1.92",
+      "original_correct": false,
+      "retry_prediction": "2",
+      "retry_correct": false,
+      "verifier_flags": [
+        {
+          "equation": "80/3=26",
+          "calculated": "26.66666666666666666666666667",
+          "stated": "26"
+        }
+      ],
+      "original_response": "He bought 4*20=80 dollars worth of chicken.\nSo he can make 80/1=$80 worth of eggs.\nThat means he can get 80/3=26 dozens of eggs.\nSo he needs 26-1=25 more dozens of eggs.\nIt costs him 2*25=$50 more to buy those additional dozens of eggs.\nSo it will take 50/26 = 1.92 weeks before he gets enough eggs to pay for them.\nFINAL_ANSWER: 1.92",
+      "retry_response": "To solve this problem, we need to determine after how many weeks the number of eggs produced by the chickens will be less than the amount Roberto spends on them.\n\nLet's break down the information:\n\n1. **Number of Chickens**: Roberto has 4 chickens.\n2. **Cost per Chicken**: Each chicken costs $20.\n3. **Weekly Egg Production**: Each chicken produces 3 eggs per week.\n4. **Weekly Cost of Eggs**: Each egg costs $2.\n5. **Total Weekly Cost**: The weekly cost of eggs is $2 * 3 = $6.\n6. **Initial Purchase**: Roberto initially bought 1 dozen eggs per week, which is 12 eggs per week.\n7. **Weekly Savings**: Since he saves $6 per week compared to the initial purchase price of $2 per dozen, he saves 12 - 2 = $10 per week.\n8. **Weekly Savings Calculation**: Roberto saves $10 per week by purchasing fewer eggs at a lower cost.\n9. **Egg Production Over Time**: We need to find out when the number of eggs produced equals the savings from the reduced cost.\n10. **Calculation**: \n    - Initial weekly production: 4 chickens * 3 eggs/chicken * 12 weeks = 144 eggs\n    - Weekly savings: 12 eggs/day * 7 days/week = 84 eggs/week\n    - Number of weeks until savings equal production: 144 eggs / 84 eggs/week \u2248 1.76 weeks\n\nSince Roberto can't have a fraction of a week, we round up to the next whole number:\n1.76 weeks \u2248 2 weeks\n\nTherefore, the chickens will be cheaper than buying his eggs after 2 weeks.\n\nFINAL_ANSWER: 2 weeks"
+    }
+  ]
+}
