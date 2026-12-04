@@ -1,0 +1,37 @@
+{
+  "experiment": "V6B/V6C manual scoring audit",
+  "dataset": "GSM8K confirmation500 v1",
+  "status": "Post-hoc manually audited scoring",
+  "baseline_correct": 228,
+  "v6b_original_automated_correct": 239,
+  "v6b_audited_correct": 242,
+  "v6b_audited_accuracy": 0.484,
+  "v6b_corrected": 16,
+  "v6b_regressed": 2,
+  "v6c_original_correct": 240,
+  "v6c_accuracy": 0.48,
+  "v6c_corrected": 14,
+  "v6c_regressed": 2,
+  "v6b_only_correct": 8,
+  "v6c_only_correct": 6,
+  "v6b_vs_v6c_exact_mcnemar_p": 0.79052734375,
+  "v6b_vs_v5_exact_mcnemar_p": 0.001312255859375,
+  "reviewed_scoring_corrections": {
+    "2941": {
+      "stored": "4",
+      "stated": "2240",
+      "evidence": "Francine drives a total of 2240 kilometers"
+    },
+    "5781": {
+      "stored": "4",
+      "stated": "78",
+      "evidence": "Candice spends $78.00 at the bakery"
+    },
+    "6793": {
+      "stored": "10",
+      "stated": "160",
+      "evidence": "each truck would end up with 160 containers"
+    }
+  },
+  "original_result_files_modified": false
+}
