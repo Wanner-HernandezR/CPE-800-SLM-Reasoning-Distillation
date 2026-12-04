@@ -347,3 +347,9 @@ The remaining research and documentation tasks are:
 **Complete Keep/Adapt/Remove evaluation:** Not yet completed
 **Research poster:** Submitted
 **Final report deadline:** December 15, 2026
+
+## Dataset Reproducibility
+
+The four GSM8K experimental subsets can be reconstructed and verified using the pinned dataset revision and source-index manifest.
+
+See [GSM8K Reproducibility](docs/gsm8k-reproducibility.md) for instructions and validation details.
