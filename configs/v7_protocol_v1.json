@@ -1,0 +1,40 @@
+{
+  "experiment": "V7 selective structured retry",
+  "status": "Frozen before V7 model evaluation",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "dataset_manifest": "configs/gsm8k_v7_heldout1000_manifest_v1.json",
+  "dataset_sha256": "0229026279079f0b56aac972dc2182f1f64eb7a69376e329a7c05896d95810e0",
+  "sample_count": 1000,
+  "baseline": {
+    "adapter": null,
+    "do_sample": false,
+    "max_new_tokens": 512,
+    "evaluation_script": "src/evaluate_validation.py"
+  },
+  "retry": {
+    "budget_per_method": 100,
+    "selection_seed": 20261205,
+    "do_sample": false,
+    "max_new_tokens": 512,
+    "method_a": "Select verifier-flagged responses first. If more than 100 are flagged, sample 100 with the selection seed. If fewer than 100 are flagged, fill remaining slots randomly from unflagged responses.",
+    "method_b": "Select 100 questions uniformly at random from all 1000 questions using the same selection seed.",
+    "selection_uses_gold_answers": false,
+    "same_retry_prompt_for_both_methods": true,
+    "system_prompt": "Solve this mathematical word problem independently. First identify the given quantities and units. Then identify what the question asks. Write the mathematical relationships, calculate step by step, and check the arithmetic and units. End with exactly one line in this format: FINAL_ANSWER: <number>.",
+    "user_prompt": "{question}"
+  },
+  "scoring": {
+    "primary": "evaluate_base.extract_model_answer",
+    "gold_comparison": "Existing evaluation behavior",
+    "manual_corrections_in_primary_score": false,
+    "extraction_error_audit": "Report separately",
+    "paired_test": "Exact McNemar"
+  },
+  "limitations": [
+    "Evaluation uses GSM8K training-partition questions.",
+    "Pretraining exposure cannot be excluded.",
+    "Verifier checks arithmetic, not complete reasoning.",
+    "Results measure inference-time retry selection.",
+    "This is not the complete Keep/Adapt/Remove framework."
+  ]
+}
