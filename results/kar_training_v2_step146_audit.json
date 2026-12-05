@@ -1,0 +1,302 @@
+{
+  "experiment": "kar_training_data_builder_v2",
+  "input_train": "data/processed/gsm8k_reference_cot_train1024.jsonl",
+  "decision_source": "results/student_aware_decisions_train1024.json",
+  "adapt_evaluation_source": "results/kar_adaptation_nll_combined_v2.json",
+  "removal_approval_source": "configs/kar_removal_approvals_v1.json",
+  "examples": 1024,
+  "step_action_counts": {
+    "ADAPT": 5,
+    "KEEP": 3712,
+    "REMOVE": 1,
+    "eligible_adaptations": 6
+  },
+  "changed_examples": 6,
+  "changed_decisions": [
+    {
+      "dataset_index": 922,
+      "decisions": [
+        {
+          "step_index": 1,
+          "planned_action": "ADAPT_CANDIDATE",
+          "applied_action": "KEEP",
+          "reason": "no_evaluated_adaptation_available"
+        },
+        {
+          "step_index": 2,
+          "planned_action": "ADAPT_CANDIDATE",
+          "applied_action": "ADAPT",
+          "reason": "approved_nll_improvement_and_math_tokens_match"
+        },
+        {
+          "step_index": 3,
+          "planned_action": "KEEP",
+          "applied_action": "KEEP",
+          "reason": "preserve_by_default"
+        },
+        {
+          "step_index": 4,
+          "planned_action": "KEEP",
+          "applied_action": "KEEP",
+          "reason": "preserve_by_default"
+        },
+        {
+          "step_index": 5,
+          "planned_action": "KEEP",
+          "applied_action": "KEEP",
+          "reason": "preserve_by_default"
+        },
+        {
+          "step_index": 6,
+          "planned_action": "KEEP",
+          "applied_action": "KEEP",
+          "reason": "preserve_by_default"
+        },
+        {
+          "step_index": 7,
+          "planned_action": "KEEP",
+          "applied_action": "KEEP",
+          "reason": "protect_final_reasoning_step"
+        }
+      ]
+    },
+    {
+      "dataset_index": 2416,
+      "decisions": [
+        {
+          "step_index": 1,
+          "planned_action": "KEEP",
+          "applied_action": "KEEP",
+          "reason": "preserve_by_default"
+        },
+        {
+          "step_index": 2,
+          "planned_action": "ADAPT_CANDIDATE",
+          "applied_action": "ADAPT",
+          "reason": "approved_nll_improvement_and_math_tokens_match"
+        },
+        {
+          "step_index": 3,
+          "planned_action": "KEEP",
+          "applied_action": "KEEP",
+          "reason": "preserve_by_default"
+        },
+        {
+          "step_index": 4,
+          "planned_action": "KEEP",
+          "applied_action": "KEEP",
+          "reason": "protect_final_reasoning_step"
+        }
+      ]
+    },
+    {
+      "dataset_index": 4126,
+      "decisions": [
+        {
+          "step_index": 1,
+          "planned_action": "KEEP_REVIEW",
+          "applied_action": "KEEP",
+          "reason": "preserve_by_default"
+        },
+        {
+          "step_index": 2,
+          "planned_action": "KEEP_REVIEW",
+          "applied_action": "KEEP",
+          "reason": "preserve_by_default"
+        },
+        {
+          "step_index": 3,
+          "planned_action": "KEEP_REVIEW",
+          "applied_action": "REMOVE",
+          "reason": "manually_verified_noncomputational_transition"
+        },
+        {
+          "step_index": 4,
+          "planned_action": "KEEP_REVIEW",
+          "applied_action": "KEEP",
+          "reason": "preserve_by_default"
+        },
+        {
+          "step_index": 5,
+          "planned_action": "KEEP_REVIEW",
+          "applied_action": "KEEP",
+          "reason": "preserve_by_default"
+        },
+        {
+          "step_index": 6,
+          "planned_action": "KEEP_REVIEW",
+          "applied_action": "KEEP",
+          "reason": "preserve_by_default"
+        },
+        {
+          "step_index": 7,
+          "planned_action": "KEEP_REVIEW",
+          "applied_action": "KEEP",
+          "reason": "preserve_by_default"
+        },
+        {
+          "step_index": 8,
+          "planned_action": "KEEP_REVIEW",
+          "applied_action": "KEEP",
+          "reason": "preserve_by_default"
+        },
+        {
+          "step_index": 9,
+          "planned_action": "ADAPT_CANDIDATE",
+          "applied_action": "KEEP",
+          "reason": "protect_final_reasoning_step"
+        }
+      ]
+    },
+    {
+      "dataset_index": 4998,
+      "decisions": [
+        {
+          "step_index": 1,
+          "planned_action": "ADAPT_CANDIDATE",
+          "applied_action": "KEEP",
+          "reason": "no_evaluated_adaptation_available"
+        },
+        {
+          "step_index": 2,
+          "planned_action": "KEEP",
+          "applied_action": "KEEP",
+          "reason": "preserve_by_default"
+        },
+        {
+          "step_index": 3,
+          "planned_action": "ADAPT_CANDIDATE",
+          "applied_action": "ADAPT",
+          "reason": "approved_nll_improvement_and_math_tokens_match"
+        },
+        {
+          "step_index": 4,
+          "planned_action": "KEEP",
+          "applied_action": "KEEP",
+          "reason": "protect_final_reasoning_step"
+        }
+      ]
+    },
+    {
+      "dataset_index": 4638,
+      "decisions": [
+        {
+          "step_index": 1,
+          "planned_action": "KEEP",
+          "applied_action": "KEEP",
+          "reason": "preserve_by_default"
+        },
+        {
+          "step_index": 2,
+          "planned_action": "ADAPT_CANDIDATE",
+          "applied_action": "KEEP",
+          "reason": "no_evaluated_adaptation_available"
+        },
+        {
+          "step_index": 3,
+          "planned_action": "KEEP",
+          "applied_action": "KEEP",
+          "reason": "preserve_by_default"
+        },
+        {
+          "step_index": 4,
+          "planned_action": "ADAPT_CANDIDATE",
+          "applied_action": "ADAPT",
+          "reason": "approved_nll_improvement_and_math_tokens_match"
+        },
+        {
+          "step_index": 5,
+          "planned_action": "KEEP",
+          "applied_action": "KEEP",
+          "reason": "protect_final_reasoning_step"
+        }
+      ]
+    },
+    {
+      "dataset_index": 3208,
+      "decisions": [
+        {
+          "step_index": 1,
+          "planned_action": "ADAPT_CANDIDATE",
+          "applied_action": "ADAPT",
+          "reason": "approved_nll_improvement_and_math_tokens_match"
+        },
+        {
+          "step_index": 2,
+          "planned_action": "KEEP",
+          "applied_action": "KEEP",
+          "reason": "preserve_by_default"
+        },
+        {
+          "step_index": 3,
+          "planned_action": "KEEP",
+          "applied_action": "KEEP",
+          "reason": "protect_final_reasoning_step"
+        }
+      ]
+    }
+  ],
+  "adaptation_review_queue": [
+    {
+      "dataset_index": 922,
+      "step_index": 2,
+      "original": "If each month she was paid $5000, her total earnings in the old company were $5000* 36 =$180000",
+      "proposed": "If each month she was paid $5000, her total earnings in the old company were $5000 multiplied by 36 = $180000",
+      "adapted_sha256": "9991080f021b13ba1c28aa33b7684a5b69365c964076dd85f5290dd71b103e79",
+      "original_nll": 0.9644980430603027,
+      "adapted_nll": 0.8195029497146606,
+      "manually_approved": true
+    },
+    {
+      "dataset_index": 2416,
+      "step_index": 2,
+      "original": "Then subtract three fewer bobby pins than barrettes 6-3 =3 bobby pins",
+      "proposed": "Then subtract three fewer bobby pins than barrettes 6 minus 3 = 3 bobby pins",
+      "adapted_sha256": "cfa2756205e2ea188ae0d1b85cf48956486bea3d207ebc57543046f8da52135b",
+      "original_nll": 1.4731860160827637,
+      "adapted_nll": 1.021894097328186,
+      "manually_approved": true
+    },
+    {
+      "dataset_index": 4998,
+      "step_index": 3,
+      "original": "Since she ads one color per year, 3 added colors = 3 added years",
+      "proposed": "Since she adds one color per year, 3 added colors = 3 added years",
+      "adapted_sha256": "2f8562c56f4062be80e606ffb3ec6ebfe898083bb1b9c51d8d3c9594bdab41d8",
+      "original_nll": 2.8350281715393066,
+      "adapted_nll": 1.9607840776443481,
+      "manually_approved": true
+    },
+    {
+      "dataset_index": 4638,
+      "step_index": 4,
+      "original": "Everyone but Sonijs spend $9 + $6 + $4 = $19.",
+      "proposed": "Everyone except Sonja spends $9 + $6 + $4 = $19.",
+      "adapted_sha256": "b71422bc3580ce7c4fa0dc4ae0ae22b21189998a49a5fe3e57c735c0b36c63f8",
+      "original_nll": 2.382913589477539,
+      "adapted_nll": 1.3872387409210205,
+      "manually_approved": true
+    },
+    {
+      "dataset_index": 3358,
+      "step_index": 1,
+      "original": "He got 10/2=5 paid",
+      "proposed": "Under the buy-one-get-one-free promotion, only 10/2=5 items must be paid for.",
+      "adapted_sha256": "c5c1589d95958ccc2bd560da14c87423211a1955ca954f9873f1b977be71cc23",
+      "original_nll": 2.1605441570281982,
+      "adapted_nll": 2.1435532569885254,
+      "manually_approved": false
+    },
+    {
+      "dataset_index": 3208,
+      "step_index": 1,
+      "original": "By adding together Monday and Tuesday, Saah has 20+18= 38 pencils",
+      "proposed": "By adding together Monday and Tuesday, Sarah has 20+18= 38 pencils",
+      "adapted_sha256": "4c5558e1d704c59da01438ee2ed97ec0f614e0363e06f7e7ab20df3a876ffad2",
+      "original_nll": 2.2052078247070312,
+      "adapted_nll": 1.5207374095916748,
+      "manually_approved": true
+    }
+  ],
+  "safety_note": "Exact duplicates can be removed; adaptations require explicit approval. Matching math tokens is not a semantic proof."
+}

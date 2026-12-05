@@ -1,0 +1,20 @@
+[
+  {
+    "dataset_index": 4998,
+    "step_index": 3,
+    "adapted_sha256": "2f8562c56f4062be80e606ffb3ec6ebfe898083bb1b9c51d8d3c9594bdab41d8",
+    "review_reason": "spelling correction"
+  },
+  {
+    "dataset_index": 4638,
+    "step_index": 4,
+    "adapted_sha256": "b71422bc3580ce7c4fa0dc4ae0ae22b21189998a49a5fe3e57c735c0b36c63f8",
+    "review_reason": "name and grammar correction"
+  },
+  {
+    "dataset_index": 3208,
+    "step_index": 1,
+    "adapted_sha256": "4c5558e1d704c59da01438ee2ed97ec0f614e0363e06f7e7ab20df3a876ffad2",
+    "review_reason": "name correction"
+  }
+]

@@ -1,0 +1,9 @@
+[
+  {
+    "dataset_index": 4126,
+    "step_index": 3,
+    "original_sha256": "300b10a9e15f4ef3615339e85057738f497ba5665f879311ff0399ccfdad54eb",
+    "reasoning_sha256": "49eb8ea65bd49c0eaf05e875dad71e0d349d7693541b6566121ca677b1ef2465",
+    "review_reason": "Noncomputational transition; adjacent algebra preserves the complete operation"
+  }
+]
