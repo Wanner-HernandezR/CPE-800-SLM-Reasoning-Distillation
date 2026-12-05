@@ -1,0 +1,32 @@
+{
+  "experiment": "V8 conservative arithmetic correction",
+  "status": "Frozen before V8 evaluation",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": null,
+  "dataset": "data/processed/gsm8k_v8_holdout1000_v1.jsonl",
+  "dataset_sha256": "4ee3adcc602513ab5061cb267057108c229545299b368e15d3eba99a9a5a8404",
+  "sample_count": 1000,
+  "selection_seed": 20261205,
+  "baseline_evaluator": "src/evaluate_validation.py",
+  "do_sample": false,
+  "max_new_tokens": 512,
+  "answer_extractor": "evaluate_base.extract_model_answer",
+  "primary_scoring": "Exact equality of finite Decimal numbers after removing thousands separators",
+  "missing_predictions": "Incorrect",
+  "manual_score_changes": false,
+  "correction_algorithm": "src/v8_arithmetic_guard_v1.py",
+  "correction_sha256": "54b321987d0b4d58537b2004d5e271ddbbc9daf7e31b97c7ba6f2c855531932d",
+  "verifier_sha256": "19b8fc01163e30a019546d78c797d8c352feee9a10b80fd9b6377b9936e4bda2",
+  "evaluator_sha256": "3b12599e4434728f48983313e94454b31ca37bd84115ba60bb4fb4c2870108a7",
+  "extractor_source_sha256": "32b283acf32f62a86b713b6043ff9110ef2b057b4224ce6b8eafc21abdf155c5",
+  "selection_uses_gold_answers": false,
+  "correction_uses_gold_answers": false,
+  "notes": [
+    "The correction algorithm must remain unchanged.",
+    "Compare baseline and corrected results on identical questions.",
+    "Gold answers are used for evaluation only.",
+    "No new model training.",
+    "Training-partition examples; pretraining exposure unknown.",
+    "No guarantee of improvement."
+  ]
+}
