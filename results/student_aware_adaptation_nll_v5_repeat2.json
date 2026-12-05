@@ -1,0 +1,38 @@
+{
+  "experiment": "adaptation_nll_comparison_pilot",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "nll_source": "results/gsm8k_reference_step_nll_train1024.json",
+  "adaptation_source": "results/student_aware_adaptations_v5_nll_repeat2.json",
+  "evaluated": 2,
+  "skipped": 0,
+  "lower_nll_count": 2,
+  "higher_or_equal_nll_count": 0,
+  "results": [
+    {
+      "dataset_index": 2416,
+      "step_index": 2,
+      "original": "Then subtract three fewer bobby pins than barrettes 6-3 =3 bobby pins",
+      "adapted": "Then subtract three fewer bobby pins than barrettes 6 minus 3 = 3 bobby pins",
+      "original_nll_saved": 1.4634402990341187,
+      "original_nll_recomputed": 1.4731860160827637,
+      "adapted_nll": 1.021894097328186,
+      "delta_nll": -0.45129191875457764,
+      "original_tokens": 21,
+      "adapted_tokens": 23,
+      "lower_nll": true
+    },
+    {
+      "dataset_index": 922,
+      "step_index": 2,
+      "original": "If each month she was paid $5000, her total earnings in the old company were $5000* 36 =$180000",
+      "adapted": "If each month she was paid $5000, her total earnings in the old company were $5000 multiplied by 36 = $180000",
+      "original_nll_saved": 0.9658483266830444,
+      "original_nll_recomputed": 0.9644980430603027,
+      "adapted_nll": 0.8195029497146606,
+      "delta_nll": -0.1449950933456421,
+      "original_tokens": 37,
+      "adapted_tokens": 39,
+      "lower_nll": true
+    }
+  ]
+}

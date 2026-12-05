@@ -1,0 +1,490 @@
+{
+  "experiment": "student_aware_v5_nonfinal_nll_pilot32",
+  "source": "results/student_aware_adaptations_train1024_v5.json",
+  "selection_method": "Seeded random sample of eight nonfinal new V5 arithmetic verbalizations per operation; distinct dataset IDs",
+  "random_seed": 8002026,
+  "semantic_validation_complete": false,
+  "ready_for_training": false,
+  "results": [
+    {
+      "dataset_index": 312,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "Each emu has 1+2=3 heads and legs.",
+          "proposed": "Each emu has 1 plus 2 = 3 heads and legs.",
+          "nll": 0.9511356353759766,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 2191,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "There were 10 + 15 = 25 girls in the party.",
+          "proposed": "There were 10 plus 15 = 25 girls in the party.",
+          "nll": 1.101855754852295,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 4907,
+      "adaptations": [
+        {
+          "step_index": 2,
+          "original": "Together, the first and the second building had to have 1600+4000=5600.",
+          "proposed": "Together, the first and the second building had to have 1600 plus 4000 = 5600.",
+          "nll": 1.0096168518066406,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 4970,
+      "adaptations": [
+        {
+          "step_index": 3,
+          "original": "Now (5 years after that time) the daughter is 18+5=23 years old",
+          "proposed": "Now (5 years after that time) the daughter is 18 plus 5 = 23 years old",
+          "nll": 1.2445646524429321,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 1865,
+      "adaptations": [
+        {
+          "step_index": 2,
+          "original": "She also increased the total number of quarters to 6+10 = 16 after her mother gave her 10 more.",
+          "proposed": "She also increased the total number of quarters to 6 plus 10 = 16 after her mother gave her 10 more.",
+          "nll": 1.0202305316925049,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 7043,
+      "adaptations": [
+        {
+          "step_index": 2,
+          "original": "She then made another payment, which means she has paid 30 + 5 =$35 of her gas bill.",
+          "proposed": "She then made another payment, which means she has paid 30 plus 5 = $35 of her gas bill.",
+          "nll": 1.3820817470550537,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 6135,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "She had 55 bags and restocked 132 after selling some, so if she had not sold any, she would have a total of 55+132 = 187 bags",
+          "proposed": "She had 55 bags and restocked 132 after selling some, so if she had not sold any, she would have a total of 55 plus 132 = 187 bags",
+          "nll": 1.1851446628570557,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 3481,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "If Mariam remains with 30 marbles after giving her brother 60 marbles, she had 30+60 = 90 marbles.",
+          "proposed": "If Mariam remains with 30 marbles after giving her brother 60 marbles, she had 30 plus 60 = 90 marbles.",
+          "nll": 1.256015658378601,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 5224,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "Hammond’s statues weighed 80 - 22 = 58 pounds after the discarded marble was carved off.",
+          "proposed": "Hammond’s statues weighed 80 minus 22 = 58 pounds after the discarded marble was carved off.",
+          "nll": 1.5660414695739746,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 2184,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "He has 6 - 2 = 4 cats.",
+          "proposed": "He has 6 minus 2 = 4 cats.",
+          "nll": 1.765876293182373,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 390,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "Oscar needs to increase his maximum running time from 20 - 2 = 18 miles.",
+          "proposed": "Oscar needs to increase his maximum running time from 20 minus 2 = 18 miles.",
+          "nll": 1.9665627479553223,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 356,
+      "adaptations": [
+        {
+          "step_index": 3,
+          "original": "Since missing one question would only disqualify him from receiving a bonus in one round, he would earn a bonus for 5-1=4 rounds.",
+          "proposed": "Since missing one question would only disqualify him from receiving a bonus in one round, he would earn a bonus for 5 minus 1 = 4 rounds.",
+          "nll": 2.038119316101074,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 2416,
+      "adaptations": [
+        {
+          "step_index": 2,
+          "original": "Then subtract three fewer bobby pins than barrettes 6-3 =3 bobby pins",
+          "proposed": "Then subtract three fewer bobby pins than barrettes 6 minus 3 = 3 bobby pins",
+          "nll": 1.4634402990341187,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 1227,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "Francine has 85 - 5 = 80 crayons in total that are in the boxes.",
+          "proposed": "Francine has 85 minus 5 = 80 crayons in total that are in the boxes.",
+          "nll": 1.1559184789657593,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 5872,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "To find how far Jim travels, we must first find out how far Jill did. To do this, we perform 15-5=10 miles in total for Jill.",
+          "proposed": "To find how far Jim travels, we must first find out how far Jill did. To do this, we perform 15 minus 5 = 10 miles in total for Jill.",
+          "nll": 1.854260802268982,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 830,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "100-40=60 percent of students are remaining.",
+          "proposed": "100 minus 40 = 60 percent of students are remaining.",
+          "nll": 1.7311514616012573,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 3880,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "The hay previously cost $15 per bale so 10 bales would cost $15*10 = $150",
+          "proposed": "The hay previously cost $15 per bale so 10 bales would cost $15 multiplied by 10 = $150",
+          "nll": 0.9508830904960632,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 217,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "If Maude's age is 8 by the time Anne's age is four times Emile's age, Emile will be six times as old as Maude, which totals 6*8 = 48 years.",
+          "proposed": "If Maude's age is 8 by the time Anne's age is four times Emile's age, Emile will be six times as old as Maude, which totals 6 multiplied by 8 = 48 years.",
+          "nll": 1.0229136943817139,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 922,
+      "adaptations": [
+        {
+          "step_index": 2,
+          "original": "If each month she was paid $5000, her total earnings in the old company were $5000* 36 =$180000",
+          "proposed": "If each month she was paid $5000, her total earnings in the old company were $5000 multiplied by 36 = $180000",
+          "nll": 0.9658483266830444,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 1734,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "Wade's points is 5 x 20 = 100 after 5 games.",
+          "proposed": "Wade's points is 5 multiplied by 20 = 100 after 5 games.",
+          "nll": 1.3838942050933838,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 4844,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "He had 5 Kit-Kats and had 3 times that amount in Kisses so he had 5*3 = 15 Hershey kisses",
+          "proposed": "He had 5 Kit-Kats and had 3 times that amount in Kisses so he had 5 multiplied by 3 = 15 Hershey kisses",
+          "nll": 1.0090583562850952,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 2902,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "Two daughters planted 5*2=10 flowers.",
+          "proposed": "Two daughters planted 5 multiplied by 2 = 10 flowers.",
+          "nll": 1.459277629852295,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 5908,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "There were 4*5=20 trees to clean",
+          "proposed": "There were 4 multiplied by 5 = 20 trees to clean",
+          "nll": 1.3709332942962646,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 2360,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "Two pairs of socks cost $2 x 2 = $4.",
+          "proposed": "Two pairs of socks cost $2 multiplied by 2 = $4.",
+          "nll": 0.94607013463974,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 3945,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "She needs to buy 15 / 3 = 5 pizzas.",
+          "proposed": "She needs to buy 15 divided by 3 = 5 pizzas.",
+          "nll": 1.1652196645736694,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 3589,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "The bigger sail will make the trip in 4 hours because 200 / 50 = 4",
+          "proposed": "The bigger sail will make the trip in 4 hours because 200 divided by 50 = 4",
+          "nll": 1.0350278615951538,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 5708,
+      "adaptations": [
+        {
+          "step_index": 4,
+          "original": "Therefore, the price of a Reuben is $3 because 45 / 15 =3",
+          "proposed": "Therefore, the price of a Reuben is $3 because 45 divided by 15 = 3",
+          "nll": 1.0664242506027222,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 2758,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "The number of Dorito bags is 80 / 4 = 20 bags",
+          "proposed": "The number of Dorito bags is 80 divided by 4 = 20 bags",
+          "nll": 1.0640759468078613,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 1791,
+      "adaptations": [
+        {
+          "step_index": 2,
+          "original": "Then 20/2=10 made hand-written badges",
+          "proposed": "Then 20 divided by 2 = 10 made hand-written badges",
+          "nll": 1.236862301826477,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 1438,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "On the first day, the soup reduces down to 80/2=40 kg.",
+          "proposed": "On the first day, the soup reduces down to 80 divided by 2 = 40 kg.",
+          "nll": 1.1535619497299194,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 2498,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "He orders 100/20=5 boxes",
+          "proposed": "He orders 100 divided by 20 = 5 boxes",
+          "nll": 1.0622729063034058,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 1518,
+      "adaptations": [
+        {
+          "step_index": 1,
+          "original": "The gluten-free cupcakes are 80 / 2 = 40.",
+          "proposed": "The gluten-free cupcakes are 80 divided by 2 = 40.",
+          "nll": 1.0710480213165283,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    }
+  ]
+}
