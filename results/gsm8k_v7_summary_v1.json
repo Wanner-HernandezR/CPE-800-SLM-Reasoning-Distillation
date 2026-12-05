@@ -1,0 +1,21 @@
+{
+  "experiment": "V7 selective structured retry",
+  "protocol_sha256": "f2d51f365ee2b5295087d7a93d013bb2e2644d38e2fce6c48265af5db92fe9c5",
+  "plan_sha256": "ad3d431b2b9547e19608cab09e5baa0abdfa4ad570c8dd3910b3d34e444a3eec",
+  "baseline_sha256": "3a352d118806a316b9b3a65ffbd99e2ee31b6bb56d8be26dd4099bd9cdf5321e",
+  "sample_count": 1000,
+  "baseline_correct": 501,
+  "baseline_accuracy": 0.501,
+  "v7a_correct": 475,
+  "v7a_accuracy": 0.475,
+  "v7a_corrected": 5,
+  "v7a_regressed": 31,
+  "v7b_correct": 456,
+  "v7b_accuracy": 0.456,
+  "v7b_corrected": 2,
+  "v7b_regressed": 47,
+  "v7a_only_correct": 43,
+  "v7b_only_correct": 24,
+  "exact_mcnemar_v7a_vs_v7b": 0.027119992403126347,
+  "note": "Project-held-out GSM8K training split. Same frozen structured retry prompt; same 100-retry budget per method. No manual primary-score corrections."
+}

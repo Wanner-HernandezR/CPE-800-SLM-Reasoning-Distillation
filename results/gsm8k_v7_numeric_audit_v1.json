@@ -1,0 +1,58 @@
+{
+  "analysis": "V7 numerical-equivalence secondary scoring",
+  "scoring": "Exact equality of finite Decimal values",
+  "dataset_sha256": "0229026279079f0b56aac972dc2182f1f64eb7a69376e329a7c05896d95810e0",
+  "protocol_sha256": "f2d51f365ee2b5295087d7a93d013bb2e2644d38e2fce6c48265af5db92fe9c5",
+  "selection_plan_sha256": "ad3d431b2b9547e19608cab09e5baa0abdfa4ad570c8dd3910b3d34e444a3eec",
+  "source_file_sha256": {
+    "Original": "3a352d118806a316b9b3a65ffbd99e2ee31b6bb56d8be26dd4099bd9cdf5321e",
+    "V7A": "86ee8f392a3d4696a894dc1907e0fb31c87a3a3ab9d24fdb1bc62986c81b4a77",
+    "V7B": "d4a71a5d845f02e8c15d4bfa1ecb03617bf550f53a79c8dc56f22284f5a7337e"
+  },
+  "metrics": {
+    "Original": {
+      "strict_correct": 501,
+      "numeric_correct": 520,
+      "numeric_accuracy": 0.52,
+      "strict_false_negatives": 19
+    },
+    "V7A": {
+      "strict_correct": 475,
+      "numeric_correct": 493,
+      "numeric_accuracy": 0.493,
+      "strict_false_negatives": 18,
+      "retry_count": 100,
+      "corrected": 5,
+      "regressed": 32,
+      "net_change": -27,
+      "mcnemar_vs_baseline": 7.427530363202095e-06
+    },
+    "V7B": {
+      "strict_correct": 456,
+      "numeric_correct": 474,
+      "numeric_accuracy": 0.474,
+      "strict_false_negatives": 18,
+      "retry_count": 100,
+      "corrected": 2,
+      "regressed": 48,
+      "net_change": -46,
+      "mcnemar_vs_baseline": 2.2666313270747196e-12
+    }
+  },
+  "v7a_only_correct": 44,
+  "v7b_only_correct": 25,
+  "mcnemar_v7a_vs_v7b": 0.029493493531317288,
+  "verifier": {
+    "flagged": 28,
+    "flagged_errors": 23,
+    "baseline_errors": 480,
+    "precision": 0.8214285714285714,
+    "recall": 0.04791666666666667
+  },
+  "notes": [
+    "Secondary analysis; original frozen scores unchanged.",
+    "Uses project-held-out GSM8K training questions.",
+    "No inference or retraining performed.",
+    "No claim of improvement over the original model."
+  ]
+}
