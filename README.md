@@ -3,7 +3,7 @@
 **Stevens Institute of Technology — CPE 800 Research Project**  
 **Final report target:** December 15, 2026
 
-Research project investigating how reasoning supervision can be better matched to the capabilities of Small Language Models (SLMs). The proposed Keep/Adapt/Remove framework remains under development; the repository also documents completed baseline and student-aware loss-weighting experiments.
+This repository documents experimental investigations of student-aware reasoning for small language models, including baseline evaluation, LoRA fine-tuning, step-level NLL analysis, structured inference retries, and conservative arithmetic correction. The proposed Keep/Adapt/Remove framework has been defined but has not been implemented or evaluated end-to-end.
 
 ## Project Overview
 
@@ -171,6 +171,8 @@ The difference was not statistically significant
 
 An additional final-step protection ablation restored normal weight to the final reasoning step in 162 training examples. It achieved 37% validation accuracy, matching ordinary downweighting without improving aggregate validation performance.
 
+**Baseline run provenance:** The 489/1,319 result above was recorded in the historical corrected-extraction analysis. A separately preserved rerun also records 489 correct answers, but matching totals alone do not establish identical prediction provenance. The originally committed baseline file records 493/1,319 correct answers on the same questions. The two preserved baseline files contain different generated responses, and the cause remains unverified. The historical 487-to-489 answer-extraction correction is distinct from this run discrepancy. See [Baseline Evaluation Provenance](docs/baseline-evaluation-provenance.md).
+
 ### Answer-Extraction Correction
 
 The original scoring procedure prioritized the
@@ -300,56 +302,215 @@ pp. 27045–27057, 2026.
 
 ## Completed Work
 
-The following work has been completed as part of this research:
+This repository contains the completed experimental components
+of the CPE 800 research project, *Student-Aware Step-Level
+Reasoning Distillation for Small Language Models*.
 
-- Reviewed recent research on Chain-of-Thought distillation and student-capacity-aligned reasoning.
-- Developed the proposed student-aware Keep/Adapt/Remove framework.
-- Established the Qwen2.5-0.5B-Instruct baseline using GSM8K.
-- Completed full-CoT LoRA fine-tuning using 1,024 training examples.
-- Completed the student-aware training-loss weighting experiment.
-- Evaluated all three model conditions on 1,319 GSM8K test questions.
-- Corrected the answer-extraction procedure and preserved the evaluation results.
-- Analyzed 3,718 reasoning steps using student NLL.
-- Conducted exploratory reasoning-step adaptation experiments.
-- Recorded statistical comparisons and experimental limitations.
-- Submitted the CPE 800 research poster.
-- Prepared the IEEE-format final research paper draft.
+The following work has been completed:
 
-### Current Experimental Findings
+- Literature review of Chain-of-Thought (CoT) distillation
+  and student-capacity-aligned reasoning.
+- Design of the proposed student-aware Keep/Adapt/Remove framework.
+- GSM8K dataset preparation with reproducible source-index manifests.
+- Qwen2.5-0.5B-Instruct baseline evaluation.
+- Full-CoT LoRA training using 1,024 training examples.
+- Student-aware training-loss weighting experiments.
+- Step-level NLL analysis of 3,718 reasoning steps.
+- Exploratory step-rewriting and adaptation experiments.
+- Arithmetic consistency verification experiments.
+- V6 structured retry investigations.
+- V7 verifier-prioritized and random retry evaluation.
+- V8 conservative deterministic arithmetic correction.
+- Frozen V8 evaluation on 1,000 newly selected project questions.
+- Research poster submission and IEEE paper preparation.
 
-| Model | GSM8K Test Accuracy |
-|---|---:|
-| Original Qwen student | 37.07% |
-| Full-CoT distillation | 30.71% |
-| Student-aware weighting | 30.02% |
+### Implementation Status
 
-The completed training experiments did not demonstrate an improvement over the original student model. These findings remain part of the research and provide direction for further investigation.
+| Component | Status |
+|---|---|
+| Baseline evaluation | Implemented and evaluated |
+| Full-CoT LoRA training | Implemented and evaluated |
+| Student-aware loss weighting | Implemented and evaluated |
+| Step-level NLL analysis | Implemented and tested |
+| Candidate step adaptation | Pilot evaluated |
+| Arithmetic verification | Implemented and tested |
+| Structured inference retries | Implemented and evaluated |
+| V8 guarded arithmetic correction | Implemented and evaluated |
+| Complete Keep/Adapt/Remove training pipeline | Proposed; not implemented end-to-end |
+| End-to-end framework validation | Not completed |
 
-## Next Steps
+The complete Keep/Adapt/Remove pipeline remains proposed.
+The completed component experiments do not establish the
+performance of the full framework.
 
-The remaining research and documentation tasks are:
+## Experimental Results
 
-1. Continue evaluating reasoning-step adaptations and their mathematical correctness.
-2. Improve dependency analysis and validation of modified reasoning chains.
-3. Complete and evaluate the proposed Keep/Adapt/Remove framework when feasible.
-4. Add a small reproducible test with documented setup instructions, commands, and expected outputs.
-5. Verify that the public GitHub repository contains the necessary source code and experimental documentation.
-6. Review the IEEE paper for consistency with verified experimental results.
-7. Finalize the research paper and repository documentation for the December 15, 2026 submission.
+### Original Student and Fine-Tuned Models
+
+Official GSM8K test partition: 1,319 questions.
+
+| Evaluation | Correct | Accuracy |
+|---|---:|---:|
+| Original Qwen, committed baseline | 493 / 1,319 | 37.38% |
+| Original Qwen, later rerun | 489 / 1,319 | 37.07% |
+| Full-CoT LoRA | 405 / 1,319 | 30.71% |
+| Student-aware loss downweighting | 396 / 1,319 | 30.02% |
+
+The two original-model evaluations use identical questions
+and reference answers but contain different generated responses.
+The precise cause of this difference has not been established.
+
+The fine-tuning experiments did not demonstrate an accuracy
+improvement over either recorded original-model baseline.
+
+Differences between saved evaluations must not be interpreted
+as a controlled comparison unless their generation and scoring
+configurations are verified to be compatible.
+
+See [Baseline Evaluation Provenance](docs/baseline-evaluation-provenance.md).
+
+### V7: Structured Inference Retrying
+
+V7 evaluated deterministic retry strategies on 1,000
+project-held-out examples from the GSM8K training partition.
+
+The numerically normalized results were:
+
+| Method | Correct | Accuracy |
+|---|---:|---:|
+| Original Qwen | 520 / 1,000 | 52.00% |
+| V7A verifier-prioritized retry | 493 / 1,000 | 49.30% |
+| V7B random retry | 474 / 1,000 | 47.40% |
+
+Both retry methods performed below the original model.
+
+The V7 retry attempts were independent re-solves rather
+than validated repairs to the original reasoning steps.
+
+See [V7 Experimental Results](docs/v7-experiment-results.md).
+
+### V8: Conservative Arithmetic Correction
+
+V8 applies a frozen deterministic correction rule to
+existing model outputs without retraining the model.
+
+The rule accepts a replacement only under strict
+arithmetic-consistency conditions.
+
+| Dataset | Original | With V8 | Net |
+|---|---:|---:|---:|
+| Development (500) | 53.00% | 53.20% | +1 correct |
+| V7 retrospective (1,000) | 52.00% | 52.20% | +2 correct |
+| New V8 evaluation (1,000) | 51.30% | 51.50% | +2 correct |
+
+On the newly selected V8 evaluation:
+
+- Seven correction candidates were accepted.
+- Two incorrect answers were corrected.
+- Zero previously correct answers were changed to incorrect.
+- Five accepted changes remained incorrect.
+- Net accuracy increased by 0.20 percentage points.
+- Exact McNemar p-value was 0.5000.
+
+The observed improvement was not statistically significant.
+
+The development and V7 comparisons are retrospective.
+The new V8 evaluation used previously unused project examples,
+but these came from the GSM8K training partition; possible
+base-model pretraining exposure cannot be excluded.
+
+V8 is inference-time answer post-processing, not a trained
+Keep/Adapt/Remove model.
+
+See [V8 Experimental Results](docs/v8-experiment-results.md).
+
+## Reproducibility
+
+The original experimental subsets can be reconstructed using
+the pinned GSM8K revision and source-index manifests.
+
+Additional manifests and frozen protocols document the V7
+and V8 project-held-out evaluation sets.
+
+Key reproducibility files:
+
+- `configs/gsm8k_dataset_manifest_v2.json`
+- `configs/gsm8k_v7_heldout1000_manifest_v1.json`
+- `configs/gsm8k_v8_holdout1000_manifest_v1.json`
+- `configs/v8_protocol_v1.json`
+- `src/reconstruct_gsm8k_from_manifest.py`
+- `src/build_v7_dataset.py`
+- `src/build_v8_holdout.py`
+- `src/v8_arithmetic_guard_v1.py`
+- `src/evaluate_v8_results.py`
+
+The archived V7 retry outputs contain 185 verified records.
+
+The frozen V8 evaluation produced 515 numerically correct
+answers out of 1,000 after guarded correction.
+
+Previously generated result files are preserved and should
+not be overwritten during reproduction.
+
+The V8 results evaluator refuses to overwrite an existing
+output artifact.
+
+See [GSM8K Reproducibility](docs/gsm8k-reproducibility.md).
+
+## Research Documentation
+
+- [GSM8K Reproducibility](docs/gsm8k-reproducibility.md)
+- [Baseline Evaluation Provenance](docs/baseline-evaluation-provenance.md)
+- [V7 Experimental Results](docs/v7-experiment-results.md)
+- [V8 Experimental Results](docs/v8-experiment-results.md)
+
+## Limitations
+
+The completed experiments cover one small student architecture
+and mathematical reasoning tasks on GSM8K.
+
+The full Keep/Adapt/Remove training pipeline has not been
+implemented or validated end-to-end.
+
+Step-level NLL measures student predictability, not
+mathematical validity or reasoning necessity.
+
+Arithmetic verification detects only a subset of errors.
+Correcting an inconsistent equation does not guarantee
+a correct word-problem answer.
+
+V8 showed a small observed improvement, but the result was
+not statistically significant.
+
+No general superiority over existing reasoning-distillation
+methods has been established.
 
 ## Project Status
 
-**Research:** Ongoing
-**Baseline evaluation:** Completed
-**Full-CoT fine-tuning:** Completed
-**Student-aware weighting experiment:** Completed
-**Step-level NLL analysis:** Completed
-**Complete Keep/Adapt/Remove evaluation:** Not yet completed
-**Research poster:** Submitted
-**Final report deadline:** December 15, 2026
+**Project:** Stevens Institute of Technology, CPE 800
 
-## Dataset Reproducibility
+**Research implementation:** Experimental scope completed
+through V8; final documentation and code freeze in progress.
 
-The four GSM8K experimental subsets can be reconstructed and verified using the pinned dataset revision and source-index manifest.
+**Full Keep/Adapt/Remove framework:** Proposed, with selected
+components evaluated; end-to-end implementation remains future work.
 
-See [GSM8K Reproducibility](docs/gsm8k-reproducibility.md) for instructions and validation details.
+**Research poster:** Submitted.
+
+**Final IEEE paper:** In preparation.
+
+**Submission deadline:** December 15, 2026.
+
+## Future Work
+
+Future research may implement a complete step-level
+Keep/Adapt/Remove training-data transformation pipeline.
+
+This would require dependency-aware step selection,
+mathematically validated adaptations and removals,
+reconstruction of complete reasoning chains, and training
+a student model on those transformed chains.
+
+Controlled ablations and independent evaluations would
+then be needed to determine whether the full framework
+improves accuracy or training efficiency.
