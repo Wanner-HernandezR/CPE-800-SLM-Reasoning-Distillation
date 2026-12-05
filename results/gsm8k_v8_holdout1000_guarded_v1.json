@@ -1,0 +1,86 @@
+{
+  "experiment": "V8 frozen arithmetic correction evaluation",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": null,
+  "dataset": "data/processed/gsm8k_v8_holdout1000_v1.jsonl",
+  "dataset_sha256": "4ee3adcc602513ab5061cb267057108c229545299b368e15d3eba99a9a5a8404",
+  "protocol_sha256": "dd2048fca3da560d2cf09cb72eca2e643cd699f98500e3ea74ca8fe4a7702b0a",
+  "baseline_sha256": "921a898c429a3f4f3bf54efc60ba566be028402a306e96ebfea7c77fe4f02021",
+  "correction_sha256": "54b321987d0b4d58537b2004d5e271ddbbc9daf7e31b97c7ba6f2c855531932d",
+  "sample_count": 1000,
+  "scoring": "Finite Decimal numerical equivalence",
+  "baseline_strict_correct": 501,
+  "baseline_numeric_correct": 513,
+  "baseline_numeric_accuracy": 0.513,
+  "accepted_count": 7,
+  "corrected": 2,
+  "regressed": 0,
+  "net_change": 2,
+  "final_correct": 515,
+  "final_accuracy": 0.515,
+  "exact_mcnemar_p": 0.5,
+  "accepted_candidates": [
+    {
+      "dataset_index": 366,
+      "original_prediction": "7592",
+      "corrected_prediction": "7512",
+      "gold_answer": "11880",
+      "original_correct": false,
+      "final_correct": false
+    },
+    {
+      "dataset_index": 1792,
+      "original_prediction": "570",
+      "corrected_prediction": "470",
+      "gold_answer": "290",
+      "original_correct": false,
+      "final_correct": false
+    },
+    {
+      "dataset_index": 5148,
+      "original_prediction": "146",
+      "corrected_prediction": "136",
+      "gold_answer": "136",
+      "original_correct": false,
+      "final_correct": true
+    },
+    {
+      "dataset_index": 5047,
+      "original_prediction": "300",
+      "corrected_prediction": "400",
+      "gold_answer": "680",
+      "original_correct": false,
+      "final_correct": false
+    },
+    {
+      "dataset_index": 994,
+      "original_prediction": "18",
+      "corrected_prediction": "21",
+      "gold_answer": "11",
+      "original_correct": false,
+      "final_correct": false
+    },
+    {
+      "dataset_index": 7089,
+      "original_prediction": "702",
+      "corrected_prediction": "682.0",
+      "gold_answer": "832",
+      "original_correct": false,
+      "final_correct": false
+    },
+    {
+      "dataset_index": 4135,
+      "original_prediction": "30",
+      "corrected_prediction": "40",
+      "gold_answer": "40",
+      "original_correct": false,
+      "final_correct": true
+    }
+  ],
+  "limitations": [
+    "GSM8K training partition; base-model pretraining exposure unknown.",
+    "Inference-time post-processing, not new model training.",
+    "Two additional correct answers; not statistically significant.",
+    "Complete Keep/Adapt/Remove distillation not evaluated."
+  ]
+}
