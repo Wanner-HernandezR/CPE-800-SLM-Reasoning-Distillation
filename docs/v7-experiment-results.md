@@ -265,3 +265,28 @@ This archive retains the full generated responses for
 reproducibility and scoring audits.
 
 The original individual checkpoint files remain unchanged.
+
+## 15. Final-Answer Consistency Audit
+
+An additional read-only audit examined 185 unique V7 retry responses.
+
+- Multiple final-answer markers: 2 responses
+- Conflicting final-answer markers: 1 response
+- Extraction disagreement with the last marker: 1 response
+
+Question 5137 contained an initial final-answer marker of 3
+and a later final-answer statement of 6. The gold answer was 5.
+
+Both extracted candidates were incorrect.
+
+This demonstrates an answer-consistency failure but does not
+establish that correcting the extraction rule would improve
+the overall model accuracy.
+
+Only 1 of 185 retry responses contained conflicting
+final-answer markers. Therefore, marker conflicts cannot
+explain the substantial accuracy regressions observed
+in V7.
+
+This audit was conducted after the frozen experiment and
+does not modify its original or secondary scoring results.
