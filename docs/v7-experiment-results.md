@@ -2,291 +2,376 @@
 
 ## 1. Research Objective
 
-V7 investigates whether prioritizing arithmetic-inconsistent
-responses for independent re-solving produces better final
-accuracy than randomly selecting responses for re-solving.
+For the V7 experiment, I investigated whether selecting answers with detected arithmetic errors for a second attempt would improve accuracy compared with randomly selecting answers for another attempt.
 
-This experiment uses the original, untuned
-Qwen/Qwen2.5-0.5B-Instruct model.
+The experiment used the original Qwen2.5-0.5B-Instruct model without fine-tuning or a LoRA adapter.
 
-V7 is an inference-time selection experiment, not an
-implementation of the complete proposed Keep/Adapt/Remove
-reasoning-distillation framework.
+I compared three approaches: keeping the original model answer, retrying questions prioritized by an arithmetic verifier, and retrying randomly selected questions.
+
+The purpose was to determine whether identifying potentially incorrect answers could make inference-time retries more useful.
+
+V7 is separate from my KEEP/ADAPT/REMOVE (KAR) reasoning-distillation framework. It examines how answers are selected for independent re-solving rather than changing the model's training data.
 
 ## 2. Dataset
 
-- Source: openai/gsm8k, main, train partition
-- Evaluation examples: 1,000
-- Dataset-selection seed: 20261204
-- Previously allocated project examples excluded: 2,124
-- Eligible candidate pool: 5,349
-- Detected overlap with inspected historical questions: 0
+I used 1,000 questions selected from the official GSM8K training partition. These questions were kept separate from the examples previously assigned to this project's training, validation, development, and confirmation subsets.
 
-Dataset:
-data/processed/gsm8k_v7_heldout1000_v1.jsonl
+### Dataset Selection
 
-Manifest:
-configs/gsm8k_v7_heldout1000_manifest_v1.json
+| Item | Value |
+|---|---|
+| Dataset | `openai/gsm8k` |
+| Configuration | `main` |
+| Source partition | `train` |
+| Evaluation questions | 1,000 |
+| Selection seed | 20261204 |
+| Previously allocated examples excluded | 2,124 |
+| Eligible questions | 5,349 |
+| Overlap with inspected historical questions | 0 |
 
-Dataset SHA256:
-0229026279079f0b56aac972dc2182f1f64eb7a69376e329a7c05896d95810e0
+The dataset is stored at:
 
-This is a project-held-out subset of the GSM8K training
-partition, not the official GSM8K test split.
-Base-model pretraining exposure cannot be ruled out.
+`data/processed/gsm8k_v7_heldout1000_v1.jsonl`
 
-## 3. Frozen Experimental Protocol
+The selection manifest is stored at:
 
-Protocol:
-configs/v7_protocol_v1.json
+`configs/gsm8k_v7_heldout1000_manifest_v1.json`
 
-Selection plan:
-configs/v7_retry_selection_v1.json
+**Dataset SHA256:**
 
-Protocol and dataset design were committed before V7
-model evaluation.
+`0229026279079f0b56aac972dc2182f1f64eb7a69376e329a7c05896d95810e0`
 
-- Model: Qwen/Qwen2.5-0.5B-Instruct
-- LoRA adapter: None
-- Decoding: Greedy
-- Maximum new tokens: 512
-- Retry-selection seed: 20261205
-- Retry budget: 100 per method
-- Same retry prompt across both methods
-- Gold answers excluded from retry selection
+Although these questions were held out from the project's earlier experimental subsets, they came from GSM8K's official training partition rather than its official test set.
 
-Methods:
+I therefore cannot rule out the possibility that the original pretrained Qwen model encountered some of these questions during its pretraining.
 
-Original:
-No retry; retain the initial model answer.
+## 3. Experimental Setup
 
-V7A:
-Prioritize arithmetic-verifier-flagged responses.
-Fill any remaining retry slots randomly from unflagged
-responses.
+Before running the V7 model evaluation, I committed the dataset design and experimental protocol so the selection rules and settings would be recorded.
 
-V7B:
-Randomly select 100 questions for retry.
+The configuration files are:
 
-The retry prompt requested an independent solution.
-It did not provide the initial answer, previous reasoning,
-arithmetic flags, or explicit correction feedback.
+- `configs/v7_protocol_v1.json`
+- `configs/v7_retry_selection_v1.json`
+
+### Evaluation Settings
+
+| Setting | Value |
+|---|---|
+| Student model | Qwen/Qwen2.5-0.5B-Instruct |
+| LoRA adapter | None |
+| Decoding | Greedy |
+| Maximum generated tokens | 512 |
+| Retry-selection seed | 20261205 |
+| Retry budget | 100 per method |
+| Retry prompt | Same for both methods |
+| Gold answers used for selection | No |
+
+I compared the following methods.
+
+**Original Qwen:** The model generated one answer for each question. These answers served as the baseline, with no retry performed.
+
+**V7A — Verifier-Prioritized Retry:** An arithmetic checker was used to flag responses containing certain arithmetic inconsistencies. Flagged responses received priority for retrying. If fewer than 100 were flagged, the remaining retry slots were filled by randomly selecting unflagged responses.
+
+**V7B — Random Retry:** A random selection of 100 questions received another attempt, without using the arithmetic checker to determine which questions to retry.
+
+Both retry methods used the same prompt, which asked the model to solve the question independently.
+
+The retry prompt did not include the original model answer, its earlier reasoning, the arithmetic-verifier flags, or feedback explaining what might have been incorrect.
+
+This distinction matters because the model was asked to solve the problem again, not to repair a specific error in its previous solution.
 
 ## 4. Retry Selection
 
-Of 1,000 baseline responses, the verifier flagged 28.
+After evaluating the 1,000 baseline responses, the arithmetic verifier flagged 28 questions.
 
-V7A:
-- 28 verifier-flagged questions
-- 72 randomly selected unflagged questions
-- 100 total retries
+V7A selected all 28 flagged questions and randomly selected another 72 from the unflagged responses to reach the 100-question budget.
 
-V7B:
-- 100 randomly selected questions
-- 1 verifier-flagged question among those selected
+V7B independently selected 100 questions at random. Only one of those questions had been flagged by the arithmetic verifier.
 
-Selection overlap:
-- 15 questions selected by both methods
-- 185 unique retry generations
-
-Shared questions reused the same generated retry response.
-
-## 5. Original Frozen Scoring
-
-The initial scoring compared extracted answers against
-gold-answer strings.
-
-| Method | Correct | Accuracy |
+| Selection Detail | V7A | V7B |
 |---|---:|---:|
-| Original Qwen | 501/1000 | 50.10% |
-| V7A | 475/1000 | 47.50% |
-| V7B | 456/1000 | 45.60% |
+| Verifier-flagged questions selected | 28 | 1 |
+| Unflagged questions selected | 72 | 99 |
+| Total retries | 100 | 100 |
 
-The original frozen result files were preserved unchanged.
+The two methods selected 15 of the same questions.
 
-## 6. Numerical-Equivalence Secondary Analysis
+As a result, there were 185 unique retry generations rather than 200. For questions selected by both methods, the same generated retry response was reused.
 
-An additional audit identified numerically equivalent
-answers that failed strict string comparison.
+This allowed both methods to be compared with an equal retry budget while avoiding duplicate generation for overlapping questions.
 
-Examples include "80.00" versus "80".
+## 5. Original Evaluation Results
 
-The secondary analysis compares finite Decimal values,
-after removing thousands separators.
+The original frozen scoring compared extracted model answers with the gold-answer strings.
 
-| Method | Correct | Accuracy |
+The recorded results were:
+
+| Method | Correct Answers | Accuracy |
 |---|---:|---:|
-| Original Qwen | 520/1000 | 52.00% |
-| V7A | 493/1000 | 49.30% |
-| V7B | 474/1000 | 47.40% |
+| Original Qwen | 501/1,000 | 50.10% |
+| V7A — Verifier-Prioritized | 475/1,000 | 47.50% |
+| V7B — Random Retry | 456/1,000 | 45.60% |
 
-Strict-scoring false negatives:
-- Original: 19
-- V7A: 18
-- V7B: 18
+Both retry methods performed worse than keeping the original model answers.
 
-The secondary analysis did not modify original predictions,
-checkpoints, or frozen scores.
+V7A performed better than V7B, but neither approach improved overall accuracy.
 
-## 7. Corrections and Regressions
+The original frozen results were preserved without modification. A separate numerical-equivalence analysis was conducted afterward to check whether strict answer formatting affected the scores.
 
-Under numerical-equivalence scoring:
+## 6. Numerical-Equivalence Analysis
+
+During a later review of the scoring results, I found that some answers were mathematically equivalent but had been marked incorrect because their text formats differed.
+
+For example, `80.00` and `80` represent the same numerical value, even though their strings are different.
+
+To account for this, I conducted a secondary analysis using finite Decimal values after removing thousands separators.
+
+### Updated Numerical Scoring
+
+| Method | Correct Answers | Accuracy |
+|---|---:|---:|
+| Original Qwen | 520/1,000 | 52.00% |
+| V7A — Verifier-Prioritized | 493/1,000 | 49.30% |
+| V7B — Random Retry | 474/1,000 | 47.40% |
+
+The audit identified the following answers that had been marked incorrect by strict scoring despite being numerically equivalent:
+
+| Method | Strict-Scoring False Negatives |
+|---|---:|
+| Original Qwen | 19 |
+| V7A | 18 |
+| V7B | 18 |
+
+The numerical-equivalence analysis increased the reported accuracy for all three methods, but it did not change the overall finding.
+
+Both retry methods still performed below the original model.
+
+This analysis was performed without changing the model predictions, saved retry responses, checkpoints, or original frozen scores.
+
+## 7. Corrected Answers and Regressions
+
+I also examined which answers improved or became incorrect after retrying.
+
+The following results use numerical-equivalence scoring.
 
 | Measurement | V7A | V7B |
 |---|---:|---:|
-| Retried | 100 | 100 |
+| Questions retried | 100 | 100 |
 | Incorrect answers corrected | 5 | 2 |
-| Correct answers regressed | 32 | 48 |
-| Net change | -27 | -46 |
+| Previously correct answers changed to incorrect | 32 | 48 |
+| Net change in correct answers | -27 | -46 |
 
-Both retry methods reduced overall accuracy relative
-to the original model.
+V7A corrected five incorrect answers but changed 32 previously correct answers into incorrect ones. This produced a net loss of 27 correct answers.
 
-## 8. Paired Statistical Comparison
+V7B corrected only two incorrect answers and introduced 48 regressions, resulting in a net loss of 46 correct answers.
 
-Under numerical-equivalence scoring:
+These results helped identify a major limitation of the retry approach.
 
-- V7A-only correct: 44 questions
-- V7B-only correct: 25 questions
-- Exact McNemar p-value: 0.02949349
+Even when the model received another opportunity to solve a question, it could replace an originally correct answer with an incorrect one.
 
-V7A exceeded V7B by 1.90 percentage points.
+The number of regressions was much larger than the number of corrections for both methods.
 
-However, V7A remained 2.70 percentage points below
-the original model.
+## 8. Statistical Comparison
 
-These are exploratory, unadjusted comparisons.
-V7A and V7B selected different question sets,
-which had different initial correctness distributions.
+I compared V7A and V7B using their question-level correctness outcomes under numerical-equivalence scoring.
 
-The observed difference does not isolate the causal
-effect of arithmetic verification on reasoning quality.
+The paired comparison showed:
+
+| Measurement | Result |
+|---|---:|
+| Questions correct only under V7A | 44 |
+| Questions correct only under V7B | 25 |
+| Exact McNemar p-value | 0.02949349 |
+| V7A advantage over V7B | 1.90 percentage points |
+
+V7A achieved 49.30% accuracy compared with 47.40% for V7B.
+
+The exact McNemar test indicated a difference between the two recorded methods at the conventional 0.05 level, without adjustment for multiple comparisons.
+
+However, V7A was still 2.70 percentage points below the original Qwen baseline of 52.00%.
+
+These comparisons should be interpreted cautiously. V7A and V7B selected different questions for retrying, and the selected groups had different initial correctness distributions.
+
+The results therefore do not isolate whether arithmetic verification itself improved the model's reasoning.
+
+They show that the verifier-prioritized selection procedure produced a better result than random selection in this experiment, while both methods remained below the original baseline.
 
 ## 9. Arithmetic Verifier Performance
 
-Under numerical-equivalence scoring:
+The arithmetic verifier was used to identify responses that might contain calculation errors.
 
-- Baseline incorrect answers: 480
-- Verifier-flagged questions: 28
-- Incorrect answers among flagged: 23
-- Correct answers among flagged: 5
-- Error-detection precision: 82.14%
-- Error-detection recall: 4.79%
+Under numerical-equivalence scoring, 480 of the original 1,000 model answers were incorrect.
 
-The checker detects certain explicit arithmetic
-inconsistencies. It does not comprehensively validate
-word-problem semantics or reasoning correctness.
+The verifier flagged 28 responses, including 23 incorrect answers and five answers that were actually correct.
 
-## 10. Retry Response Format Audit
+| Measurement | Result |
+|---|---:|
+| Incorrect baseline answers | 480 |
+| Responses flagged | 28 |
+| Incorrect answers among flagged | 23 |
+| Correct answers among flagged | 5 |
+| Error-detection precision | 82.14% |
+| Error-detection recall | 4.79% |
 
-Across 185 unique retry generations:
+The verifier had relatively high precision among the responses it flagged. Most flagged answers were incorrect.
 
-- Answer-only responses: 143
-- Missing FINAL_ANSWER marker: 22
-- Responses longer than 800 characters: 17
+However, its recall was low. It detected only 23 of the 480 incorrect baseline answers.
 
-The model frequently failed to produce the requested
-step-by-step reasoning format.
+This is because the checker focuses on certain explicit arithmetic inconsistencies. It does not determine whether the model fully understood the word problem, selected the correct mathematical operations, or produced logically valid reasoning.
 
-The retry procedure therefore should not be described
-as consistently performing explicit reasoning correction.
+The verifier was therefore useful for identifying a small subset of potential errors, but it could not detect most incorrect answers.
 
-## 11. Interpretation
+## 10. Retry Response Format
 
-Verifier-prioritized independent re-solving performed
-better than random re-solving under equal retry budgets.
+I reviewed the 185 unique retry generations to check whether the model followed the requested reasoning format.
 
-Neither method improved accuracy over the original model.
+The audit found:
 
-The results indicate that selecting potentially erroneous
-answers is insufficient when the retry procedure itself
-introduces substantial regressions.
+| Response Characteristic | Count |
+|---|---:|
+| Answer-only responses | 143 |
+| Missing `FINAL_ANSWER` marker | 22 |
+| Responses longer than 800 characters | 17 |
 
-These findings motivate research on preserving correct
-reasoning while selectively modifying problematic steps.
+These characteristics are not necessarily mutually exclusive.
 
-They do not establish an accuracy improvement for the
-proposed full student-aware distillation framework.
+The model frequently returned a short answer instead of the requested step-by-step reasoning.
+
+This limits what can be concluded from the retry experiment. Although the model was asked to solve the problem again, the responses did not consistently show an explicit reasoning process that could be inspected for corrections.
+
+For that reason, V7 should be described as independent re-solving rather than a method that reliably repairs previous reasoning.
+
+## 11. Interpretation of the Results
+
+The V7 experiment showed that verifier-prioritized retry selection performed better than random retry selection when both methods were given the same retry budget.
+
+However, neither method improved overall accuracy compared with the original Qwen model.
+
+The main issue was not simply identifying which answers might be wrong. The retry procedure also needed to avoid changing answers that were already correct.
+
+In V7A, five incorrect answers were corrected, but 32 correct answers became incorrect after retrying. Random retrying produced even more regressions.
+
+The results suggest that selecting potentially incorrect answers is not sufficient when the second attempt can introduce additional errors.
+
+This finding helped motivate the broader investigation into preserving useful reasoning while modifying only steps that may need improvement.
+
+However, V7 did not test whether the complete student-aware KEEP/ADAPT/REMOVE training framework could improve accuracy. That question was explored separately in the later, limited KAR V2 experiment.
 
 ## 12. Reproducibility and Source Files
 
-Dataset builder:
-src/build_v7_dataset.py
+The main scripts and experimental artifacts are listed below.
 
-Selection implementation:
-src/plan_v7_retry_selection.py
+### Dataset Preparation
 
-Retry evaluator:
-src/evaluate_v7_retries.py
+**Dataset builder:**  
+`src/build_v7_dataset.py`
 
-Numerical scoring analysis:
-src/analyze_v7_numeric.py
+**Dataset manifest:**  
+`configs/gsm8k_v7_heldout1000_manifest_v1.json`
 
-Baseline:
-results/gsm8k_v7_heldout1000_original_qwen.json
+### Retry Selection and Evaluation
 
-V7A:
-results/gsm8k_v7a_verifier_prioritized_100.json
+**Selection script:**  
+`src/plan_v7_retry_selection.py`
 
-V7B:
-results/gsm8k_v7b_random_100.json
+**Retry evaluator:**  
+`src/evaluate_v7_retries.py`
 
-Primary V7 summary:
-results/gsm8k_v7_summary_v1.json
+**Experimental protocol:**  
+`configs/v7_protocol_v1.json`
 
-Secondary numerical analysis:
-results/gsm8k_v7_numeric_audit_v1.json
+**Retry selection plan:**  
+`configs/v7_retry_selection_v1.json`
 
-Individual retry generation records:
-results/v7_retry_progress_v1/
+### Evaluation Results
 
-The evaluation scripts contain non-overwrite safeguards.
-Existing output files should not be deleted or replaced
-merely to rerun an analysis.
+**Original model:**  
+`results/gsm8k_v7_heldout1000_original_qwen.json`
+
+**V7A results:**  
+`results/gsm8k_v7a_verifier_prioritized_100.json`
+
+**V7B results:**  
+`results/gsm8k_v7b_random_100.json`
+
+**Original V7 summary:**  
+`results/gsm8k_v7_summary_v1.json`
+
+**Numerical-equivalence audit:**  
+`results/gsm8k_v7_numeric_audit_v1.json`
+
+**Numerical scoring script:**  
+`src/analyze_v7_numeric.py`
+
+### Individual Retry Checkpoints
+
+The original individual retry-generation checkpoints were stored locally in:
+
+`results/v7_retry_progress_v1/`
+
+This directory should not be assumed to be part of the public GitHub repository unless its files have been committed.
+
+The consolidated response archive is identified in Section 14.
+
+The evaluation scripts include safeguards intended to prevent existing results from being overwritten.
+
+I preserved the frozen outputs because replacing them during later evaluations would make it more difficult to trace how the original results were obtained.
 
 ## 13. Limitations
 
-1. The dataset originates from GSM8K's training partition.
-2. Exposure during base-model pretraining is unknown.
-3. The arithmetic verifier has low error-detection recall.
-4. Independent re-solving is not targeted reasoning repair.
-5. Numerical-equivalence scoring was introduced as a
-   secondary audit after the primary experiment.
-6. Several method comparisons are exploratory.
-7. Full Keep/Adapt/Remove training was not evaluated.
+Several limitations affect how the V7 results should be interpreted.
+
+1. **Dataset source:** The evaluation questions came from GSM8K's official training partition rather than the official test partition.
+
+2. **Possible pretraining exposure:** Although the questions were held out from my project's earlier fine-tuning subsets, exposure during the original Qwen model's pretraining is unknown.
+
+3. **Limited verifier coverage:** The arithmetic checker identified only a small fraction of the incorrect answers.
+
+4. **Independent retries:** The retry procedure generated new solutions rather than repairing specific errors in the original reasoning.
+
+5. **Secondary scoring analysis:** Numerical-equivalence scoring was introduced after the original frozen experiment. Both scoring versions are preserved.
+
+6. **Exploratory comparisons:** The method comparisons were not designed to isolate every factor that might affect retry performance.
+
+7. **Separate KAR experiments:** V7 did not evaluate KEEP/ADAPT/REMOVE training. The later approval-gated KAR V2 implementation was evaluated separately and should not be combined with the V7 results.
+
+These limitations are important because the experiment does not establish that arithmetic verification improves general reasoning accuracy or that inference-time retrying improves the student's mathematical performance.
 
 ## 14. Archived Retry Responses
 
-The 185 unique retry-generation records are also preserved in:
+To support later analysis, the 185 unique retry generations were preserved in a consolidated JSONL archive:
 
-results/gsm8k_v7_retry_responses_v1.jsonl
+`results/gsm8k_v7_retry_responses_v1.jsonl`
 
-This archive retains the full generated responses for
-reproducibility and scoring audits.
+This file records the generated retry responses used in the experiment and supports the later scoring and format audits.
 
-The original individual checkpoint files remain unchanged.
+The original individual checkpoint files were retained without modification.
+
+Keeping the generated responses separate from the scoring summaries allows the archived predictions to be examined without rerunning the model.
 
 ## 15. Final-Answer Consistency Audit
 
-An additional read-only audit examined 185 unique V7 retry responses.
+I also conducted a read-only audit of the 185 unique V7 retry responses to check for conflicting final answers within the same generated response.
 
-- Multiple final-answer markers: 2 responses
-- Conflicting final-answer markers: 1 response
-- Extraction disagreement with the last marker: 1 response
+The audit found:
 
-Question 5137 contained an initial final-answer marker of 3
-and a later final-answer statement of 6. The gold answer was 5.
+| Measurement | Count |
+|---|---:|
+| Responses with multiple final-answer markers | 2 |
+| Responses with conflicting final-answer markers | 1 |
+| Responses where extraction disagreed with the last marker | 1 |
 
-Both extracted candidates were incorrect.
+One example involved GSM8K question ID 5137.
 
-This demonstrates an answer-consistency failure but does not
-establish that correcting the extraction rule would improve
-the overall model accuracy.
+The generated response contained an initial final-answer marker indicating `3`, followed by a later final-answer statement indicating `6`.
 
-Only 1 of 185 retry responses contained conflicting
-final-answer markers. Therefore, marker conflicts cannot
-explain the substantial accuracy regressions observed
-in V7.
+The correct reference answer was `5`.
 
-This audit was conducted after the frozen experiment and
-does not modify its original or secondary scoring results.
+Both values were incorrect.
+
+This example shows that the model could produce conflicting final-answer statements within a single response. However, it does not establish that choosing a different extraction rule would improve the model's accuracy.
+
+Only one of the 185 retry responses contained conflicting final-answer markers. These conflicts therefore cannot explain the substantial accuracy regressions observed in V7.
+
+This audit was completed after the original experiment. It did not change the frozen results, numerical-equivalence scores, or saved model responses.
