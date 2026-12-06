@@ -1,9 +1,23 @@
 # Student-Aware Step-Level Reasoning Distillation for Small Language Models
 
+<!-- professor-verification-start -->
+## Professor Verification — KAR V2
+
+**Verified December 6, 2026:** The conservative KEEP/ADAPT/REMOVE (KAR) V2 workflow is implemented and tested. Across 1,024 training examples and 3,718 reasoning steps, it applied 3,712 KEEP decisions, five approved adaptations, and one approved removal.
+
+Independent dataset reconstruction passed SHA256 checks. The V2 integration test passed, and the saved LoRA adapter loaded successfully in a five-question inference test.
+
+**Recorded full GSM8K V2 evaluation:** 384/1,319 (29.11%) for V2 LoRA versus 494/1,319 (37.45%) for its paired original student. No accuracy improvement was demonstrated. The full evaluation has not been independently rerun in the merged review worktree.
+
+Historical baselines and V7/V8 experiments remain separate from this V2 comparison. Automated dependency verification and general semantic-equivalence guarantees remain unproven.
+
+See the [Professor Reproducibility and Verification Guide](docs/PROFESSOR_REPRODUCIBILITY.md) for tested commands, environment setup, dataset reconstruction, saved-model inference, and limitations.
+<!-- professor-verification-end -->
+
 **Stevens Institute of Technology — CPE 800 Research Project**  
 **Final report target:** December 15, 2026
 
-This repository documents experimental investigations of student-aware reasoning for small language models, including baseline evaluation, LoRA fine-tuning, step-level NLL analysis, structured inference retries, and conservative arithmetic correction. The proposed Keep/Adapt/Remove framework has been defined but has not been implemented or evaluated end-to-end.
+This repository documents experimental investigations of student-aware reasoning for small language models, including baseline evaluation, LoRA fine-tuning, step-level NLL analysis, structured inference retries, and conservative arithmetic correction. A limited, approval-gated KEEP/ADAPT/REMOVE (KAR) V2 pipeline has also been implemented, trained, and evaluated. Fully automated dependency-aware reasoning distillation remains unvalidated.
 
 ## Project Overview
 
@@ -64,7 +78,7 @@ Instead of automatically distilling the complete reasoning chain, the proposed d
 
 The goal is to preserve useful reasoning while reducing reasoning supervision that may be unnecessary or difficult for a smaller student model to learn.
 
-The proposed framework would split a solution into steps, calculate student NLL for each step, assess its dependency on later reasoning, and consider **KEEP**, **ADAPT**, or **REMOVE**. Any modified reasoning would need mathematical and logical validation before training. Student NLL measures predictability, not correctness or importance. **Automatic removal and end-to-end retraining with reconstructed reasoning have not been validated.**
+The broader framework considers reasoning-step segmentation, student NLL, reasoning dependencies, and KEEP/ADAPT/REMOVE actions. The implemented KAR V2 experiment used explicit approvals and conservative validation safeguards. Student NLL measures predictability, not mathematical correctness. Fully automatic dependency verification and unrestricted step removal remain unvalidated.
 
 ## Experimental Implementation and Results
 
@@ -127,15 +141,11 @@ These NLL reductions do not demonstrate improved downstream accuracy. This early
 
 ### Method Status
 
-The proposed framework uses KEEP, ADAPT, and REMOVE
-decisions based on student difficulty and reasoning
-dependencies.
+The KAR framework considers KEEP, ADAPT, and REMOVE decisions based on student difficulty and reasoning dependencies. The conservative KAR V2 implementation applied 3,712 KEEP, five ADAPT, and one REMOVE decisions across 1,024 examples.
 
-The completed full-CoT experiment is a baseline; the completed weighted-LoRA experiment is a student-aware **loss-weighting ablation**, not the full KEEP/ADAPT/REMOVE implementation.
+The earlier Full-CoT experiment is a baseline, and weighted-LoRA training is a separate student-aware loss-weighting ablation. The subsequent approval-gated KAR V2 experiment is documented separately.
 
-Automatic removal has not been validated, and no
-complete adapted model has yet demonstrated improved
-held-out accuracy.
+Fully automatic removal has not been validated. The trained KAR V2 model was evaluated but did not improve held-out accuracy over its paired baseline.
 
 ### Official GSM8K Held-Out Evaluation (Corrected)
 
@@ -213,7 +223,7 @@ rewrites do not necessarily provide easier supervision.
 
 ### Experimental Limitations
 
-The completed training comparisons include a full-CoT baseline and a student-aware token-weighting ablation. Neither is an end-to-end implementation of the proposed KEEP/ADAPT/REMOVE framework.
+The historical Full-CoT and student-aware weighting experiments are distinct from the later approval-gated KAR V2 experiment. KAR V2 was trained and evaluated, but only six examples were modified and no accuracy improvement was demonstrated.
 
 The models use GSM8K reference reasoning rather than
 new reasoning generated by a separate teacher model.
@@ -234,12 +244,11 @@ Primary implementation files are maintained in `src/`. Selected experimental out
 
 The corrected original-student evaluation is reported at `results/gsm8k_test1319_original_qwen_rescored.json`. Confirm this file and the relevant inference/training scripts are present in the public repository before asking someone else to reproduce results. The reported accuracies, by themselves, do not constitute a one-command reproduction.
 
-Processed datasets and model checkpoints are excluded
-from Git because they are generated or stored locally.
+Some generated datasets and checkpoints remain local. The KAR V2 adapter, selected experimental outputs, and reconstruction manifest are committed to the repository.
 
 The recorded Stevens Linux environment uses Python 3.11, PyTorch 2.7.1 with CUDA 12.6, Transformers 4.52.4, and PEFT 0.15.2.
 
-A short reviewer-oriented test is the **next documentation task**. We will add copy-and-paste commands only after confirming the public repository's actual scripts, dependencies, and input paths. A numerical cross-check is different from a full model-evaluation reproduction.
+Reviewer instructions for dataset reconstruction, KAR integration testing, and saved-model inference are available in [Professor Verification](docs/PROFESSOR_REPRODUCIBILITY.md). These checks passed in the merged review worktree. The full 1,319-question evaluation was not independently rerun in that worktree.
 
 ## Research Papers Reviewed
 
@@ -336,12 +345,10 @@ The following work has been completed:
 | Arithmetic verification | Implemented and tested |
 | Structured inference retries | Implemented and evaluated |
 | V8 guarded arithmetic correction | Implemented and evaluated |
-| Complete Keep/Adapt/Remove training pipeline | Proposed; not implemented end-to-end |
-| End-to-end framework validation | Not completed |
+| Approval-gated KAR V2 pipeline | Implemented and evaluated |
+| Fully automated dependency-aware KAR framework | Not validated |
 
-The complete Keep/Adapt/Remove pipeline remains proposed.
-The completed component experiments do not establish the
-performance of the full framework.
+The conservative approval-gated KAR V2 pipeline was implemented, trained, and evaluated. These results do not validate a fully automated framework or demonstrate improved answer accuracy.
 
 ## Experimental Results
 
@@ -368,6 +375,21 @@ as a controlled comparison unless their generation and scoring
 configurations are verified to be compatible.
 
 See [Baseline Evaluation Provenance](docs/baseline-evaluation-provenance.md).
+
+### KAR V2: Approval-Gated Training and Evaluation
+
+The conservative KAR V2 experiment used 1,024 training examples and 3,718 reasoning steps. It applied 3,712 KEEP, five approved ADAPT, and one approved REMOVE decisions. Six training examples changed and 1,018 remained unchanged.
+
+The transformed training dataset was used for LoRA fine-tuning. The archived evaluation covers 1,319 official GSM8K test questions.
+
+| Model | Correct | Accuracy |
+| --- | ---: | ---: |
+| Paired original Qwen student | 494 / 1,319 | 37.45% |
+| KAR V2 LoRA student | 384 / 1,319 | 29.11% |
+
+KAR V2 performed 8.34 percentage points below its paired baseline. This is a separate evaluation series from the historical Full-CoT and loss-weighting results. It does not demonstrate improved accuracy or isolate the effects of the six modified examples.
+
+See [KAR Framework](docs/KAR_FRAMEWORK.md) and [Professor Verification](docs/PROFESSOR_REPRODUCIBILITY.md).
 
 ### V7: Structured Inference Retrying
 
@@ -459,6 +481,9 @@ See [GSM8K Reproducibility](docs/gsm8k-reproducibility.md).
 
 ## Research Documentation
 
+- [KAR Framework](docs/KAR_FRAMEWORK.md)
+- [Professor Verification](docs/PROFESSOR_REPRODUCIBILITY.md)
+
 - [GSM8K Reproducibility](docs/gsm8k-reproducibility.md)
 - [Baseline Evaluation Provenance](docs/baseline-evaluation-provenance.md)
 - [V7 Experimental Results](docs/v7-experiment-results.md)
@@ -469,8 +494,7 @@ See [GSM8K Reproducibility](docs/gsm8k-reproducibility.md).
 The completed experiments cover one small student architecture
 and mathematical reasoning tasks on GSM8K.
 
-The full Keep/Adapt/Remove training pipeline has not been
-implemented or validated end-to-end.
+The limited, approval-gated KAR V2 pipeline has been implemented and evaluated. General dependency validation, larger-scale adaptation, and mathematical correctness guarantees remain unproven.
 
 Step-level NLL measures student predictability, not
 mathematical validity or reasoning necessity.
@@ -489,11 +513,9 @@ methods has been established.
 
 **Project:** Stevens Institute of Technology, CPE 800
 
-**Research implementation:** Experimental scope completed
-through V8; final documentation and code freeze in progress.
+**Research implementation:** Historical experiments completed through V8, followed by the KAR V2 implementation and evaluation. Final documentation and code freeze are in progress.
 
-**Full Keep/Adapt/Remove framework:** Proposed, with selected
-components evaluated; end-to-end implementation remains future work.
+**KAR V2 status:** Approval-gated implementation and evaluation completed. Recorded V2 accuracy was 29.11%, versus 37.45% for its paired baseline. The broader fully automated framework remains future work.
 
 **Research poster:** Submitted.
 
@@ -503,13 +525,9 @@ components evaluated; end-to-end implementation remains future work.
 
 ## Future Work
 
-Future research may implement a complete step-level
-Keep/Adapt/Remove training-data transformation pipeline.
+Future research may extend the limited KAR V2 pipeline into a broader, more automated step-level reasoning-distillation system.
 
-This would require dependency-aware step selection,
-mathematically validated adaptations and removals,
-reconstruction of complete reasoning chains, and training
-a student model on those transformed chains.
+This would require stronger dependency checks, scalable mathematical validation, greater modification coverage, and controlled training experiments.
 
 Controlled ablations and independent evaluations would
 then be needed to determine whether the full framework
