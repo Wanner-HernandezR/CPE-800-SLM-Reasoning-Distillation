@@ -1,0 +1,39 @@
+{
+  "experiment": "v5_nll_repeatability_two_candidates",
+  "source": "results/student_aware_adaptations_v5_nll_pilot32.json",
+  "selection": "Two strongest NLL reductions from pilot32",
+  "semantic_validation_complete": false,
+  "ready_for_training": false,
+  "results": [
+    {
+      "dataset_index": 2416,
+      "adaptations": [
+        {
+          "step_index": 2,
+          "original": "Then subtract three fewer bobby pins than barrettes 6-3 =3 bobby pins",
+          "proposed": "Then subtract three fewer bobby pins than barrettes 6 minus 3 = 3 bobby pins",
+          "nll": 1.4634402990341187,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_index": 922,
+      "adaptations": [
+        {
+          "step_index": 2,
+          "original": "If each month she was paid $5000, her total earnings in the old company were $5000* 36 =$180000",
+          "proposed": "If each month she was paid $5000, her total earnings in the old company were $5000 multiplied by 36 = $180000",
+          "nll": 0.9658483266830444,
+          "status": "REVIEW_REQUIRED",
+          "rules": [
+            "verified_binary_arithmetic_verbalization"
+          ]
+        }
+      ]
+    }
+  ]
+}
