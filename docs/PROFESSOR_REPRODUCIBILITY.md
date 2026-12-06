@@ -2,60 +2,76 @@
 
 **Project:** Student-Aware Step-Level Reasoning Distillation for Small Language Models
 
-**Student model:** Qwen/Qwen2.5-0.5B-Instruct
+**Student model:** Qwen/Qwen2.5-0.5B-Instruct  
+**Benchmark:** GSM8K  
+**Last verified:** December 6, 2026
 
-**Benchmark:** GSM8K
+This document explains how to reproduce the main parts of my CPE 800 project, including dataset preparation, the KEEP/ADAPT/REMOVE (KAR) V2 implementation, and evaluation of the trained student model.
 
-**Verification date:** December 6, 2026
+I used the reference reasoning provided in GSM8K rather than generating new reasoning chains with a separate teacher model.
 
-This guide describes the verified KAR V2 implementation, saved LoRA adapter, dataset reconstruction, and GSM8K evaluation. The project used GSM8K reference reasoning rather than newly generated teacher traces.
+The KAR V2 implementation uses explicit approvals and validation checks before modifying reasoning steps. Although I implemented and tested this workflow, reasoning dependencies are still evaluated using heuristic checks, and mathematical equivalence is not automatically guaranteed.
 
-The conservative KEEP/ADAPT/REMOVE workflow uses explicit approvals and structural safeguards. Fully automatic proof of reasoning dependencies or semantic equivalence has not been established.
+## 1. Setting Up the Environment
 
-## 1. Fresh environment
+The project code, selected experimental results, and saved KAR V2 LoRA adapter are available in the repository's `main` branch.
 
-After the reviewed changes are merged into GitHub main:
+Clone the repository:
 
 ```bash
 git clone https://github.com/Wanner-HernandezR/CPE-800-SLM-Reasoning-Distillation.git
 cd CPE-800-SLM-Reasoning-Distillation
+```
 
+Record the Git revision:
+
+```bash
 git rev-parse HEAD
+```
 
+Create a Python environment and install the required packages:
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-The pinned dependencies include PyTorch 2.7.1, Transformers 4.52.4, PEFT 0.15.2, Datasets 3.6.0, Accelerate 1.7.0, tqdm 4.67.1, and PyYAML 6.0.2.
+The experiments used Python 3.11 and pinned package versions, including PyTorch 2.7.1, Transformers 4.52.4, PEFT 0.15.2, and Datasets 3.6.0. The remaining dependencies are listed in `requirements.txt`.
 
-A compatible GPU is recommended. The base Qwen model must be available from Hugging Face or a local cache.
+A compatible GPU is recommended for model evaluation. The Qwen base model must also be available through Hugging Face or a local model cache.
 
-Record the commit SHA, Python version, GPU configuration, and library versions when reproducing results.
+When reproducing results, the Git commit, Python version, GPU, and installed package versions should be recorded.
 
-## 2. Reconstruct GSM8K datasets
+## 2. Reconstructing the GSM8K Datasets
 
-On a fresh checkout, run:
+I included a reconstruction script so that the prepared datasets do not have to be transferred from my local machine.
+
+On a fresh repository checkout, run:
 
 ```bash
 python src/reconstruct_gsm8k_from_manifest.py --output-dir data/processed
 ```
 
-The reconstruction uses `configs/gsm8k_dataset_manifest_v2.json`.
+The script uses the saved manifest:
 
-Verified on December 6, 2026:
+`configs/gsm8k_dataset_manifest_v2.json`
 
-| Split | Records | SHA256 |
+On December 6, 2026, I tested the reconstruction using a separate temporary directory on my Linux machine. All four datasets were reconstructed, and their SHA256 checksums matched the expected values.
+
+| Dataset | Records | SHA256 Check |
 |---|---:|---|
-| Training | 1,024 | MATCH |
-| Validation | 100 | MATCH |
-| Development | 500 | MATCH |
-| Confirmation | 500 | MATCH |
-| Total | 2,124 | All matched |
+| Training | 1,024 | Match |
+| Validation | 100 | Match |
+| Development | 500 | Match |
+| Confirmation | 500 | Match |
+| **Total** | **2,124** | **All matched** |
 
-The reconstruction was independently tested in a temporary directory. Do not overwrite existing datasets without checking them first.
+These results confirm that the reconstruction produced files matching the recorded manifest. Existing datasets should be checked before running the reconstruction in a directory that already contains files.
 
-## 3. Verify KEEP/ADAPT/REMOVE integration
+## 3. Testing the KAR V2 Implementation
+
+The integration test checks whether the approved KEEP, ADAPT, and REMOVE actions are applied correctly when constructing the transformed training dataset.
 
 Run:
 
@@ -63,23 +79,27 @@ Run:
 bash tests/step144_v2_integration.sh
 ```
 
-Verified results:
+I ran the test successfully on December 6, 2026.
 
-- Training examples: 1,024
-- Reasoning steps: 3,718
-- KEEP: 3,712
-- ADAPT: 5
-- REMOVE: 1
-- Changed examples: 6
-- Unchanged examples: 1,018
-- Original final answers preserved: YES
-- Unrelated reasoning preserved: YES
-- Corrupted ADAPT approval rejected: YES
-- Exit code: 0
+### Recorded Integration Results
 
-The test completed without modifying the permanent training dataset or starting model training.
+| Item | Count |
+|---|---:|
+| Training examples | 1,024 |
+| Reasoning steps | 3,718 |
+| KEEP decisions | 3,712 |
+| ADAPT decisions | 5 |
+| REMOVE decisions | 1 |
+| Modified examples | 6 |
+| Unchanged examples | 1,018 |
 
-Relevant artifacts:
+The test also confirmed that the original final answers and unrelated reasoning steps remained unchanged.
+
+To check the approval safeguards, I tested a deliberately corrupted ADAPT approval. The implementation rejected it and did not create an invalid training dataset.
+
+The test completed with exit code 0, removed its temporary files, and did not start model training.
+
+The main files associated with the implementation are:
 
 - `src/build_kar_training_data_v2.py`
 - `results/kar_training_v2_step146.jsonl`
@@ -87,93 +107,111 @@ Relevant artifacts:
 - `configs/kar_adaptation_approvals_v2.json`
 - `configs/kar_removal_approvals_v1.json`
 
-These tests validate the implemented safeguards, not arbitrary mathematical correctness or automated semantic equivalence.
+These tests confirm that the implemented transformations and validation checks behaved as expected. They do not prove that every possible reasoning modification would be mathematically correct.
 
-## 4. Verify the saved LoRA model
+## 4. Loading and Testing the Saved LoRA Model
 
-The saved adapter is located at:
+The trained KAR V2 LoRA adapter is saved at:
 
 `checkpoints/gsm8k_kar_v2_1024_lr5e5_stevens/`
 
-Run the five-question smoke test:
+I used a five-question test to check whether the saved model could be loaded and evaluated without retraining.
+
+Run:
 
 ```bash
 python src/evaluate_full_cot.py --model Qwen/Qwen2.5-0.5B-Instruct --adapter checkpoints/gsm8k_kar_v2_1024_lr5e5_stevens --max-samples 5 --max-new-tokens 512 --output /tmp/kar_v2_professor_smoke.json
 ```
 
-Verified on December 6, 2026:
+I ran this command successfully on December 6, 2026. The base Qwen model and LoRA adapter loaded, and the evaluator completed all five questions.
 
-- Base Qwen model loaded successfully.
-- Saved V2 LoRA adapter loaded successfully.
-- All five questions were evaluated.
-- Original student: 2/5 (40%).
-- V2 LoRA student: 1/5 (20%).
-- Exit code: 0.
+| Model | Correct | Accuracy |
+|---|---:|---:|
+| Original Qwen student | 2/5 | 40% |
+| KAR V2 LoRA student | 1/5 | 20% |
 
-The five-question evaluation is only a functional smoke test. It is not a representative estimate of full-test accuracy.
+The evaluation completed with exit code 0 and saved its output to:
 
-Nonfatal generation-parameter warnings appeared but did not prevent inference.
+`/tmp/kar_v2_professor_smoke.json`
 
-## 5. Reproduce the full GSM8K evaluation
+The purpose of this test is to verify that model loading and inference work. Five questions are not enough to estimate the model's overall accuracy.
 
-The evaluator supports the following options:
+Transformers displayed warnings about some generation parameters being ignored, but these warnings did not prevent the evaluation from completing.
+
+## 5. Reproducing the Full GSM8K Evaluation
+
+The saved KAR V2 model can also be evaluated on the full GSM8K test set of 1,319 questions.
+
+To view the evaluator's available options:
 
 ```bash
 python src/evaluate_full_cot.py --help
 ```
 
-To evaluate all 1,319 test questions:
+To run the full evaluation:
 
 ```bash
 python src/evaluate_full_cot.py --model Qwen/Qwen2.5-0.5B-Instruct --adapter checkpoints/gsm8k_kar_v2_1024_lr5e5_stevens --max-samples 1319 --max-new-tokens 512 --output /tmp/kar_v2_professor_full.json
 ```
 
-The five-question invocation was verified. The complete 1,319-question invocation has not been independently rerun in the merged review worktree.
+The recorded experiment used greedy decoding with a maximum of 512 generated tokens.
 
-Use the recorded evaluation settings and greedy decoding, and preserve the archived evaluation file:
+The archived full-test results are available in:
 
 `results/kar_v2_gsm8k_step148.json`
 
-Recorded V2-series results:
+### Recorded KAR V2 Results
 
-| Model | Correct | Accuracy |
+| Model | Correct Answers | Accuracy |
 |---|---:|---:|
 | Original Qwen student | 494/1,319 | 37.45% |
 | KAR V2 LoRA student | 384/1,319 | 29.11% |
 
-The V2 model performed 8.34 percentage points below its paired baseline.
+The KAR V2 model scored **8.34 percentage points below its paired original-student baseline**.
 
-Historical separate evaluation series:
+These are the results from the archived STEP 148 evaluation. I verified the five-question inference test again on December 6, 2026, but I have not independently rerun the complete 1,319-question evaluation in the merged review worktree.
 
-- Corrected historical original: 489/1,319 (37.07%)
-- Full-CoT LoRA: 405/1,319 (30.71%)
-- Student-aware weighted LoRA: 396/1,319 (30.02%)
+The evaluator also supports a `--baseline` option. Any new comparison against the archived baseline should confirm that the same baseline predictions and evaluation settings are being used.
 
-Another committed baseline records 493/1,319. The differing generated-response provenance remains unresolved.
+### Earlier Training Experiments
 
-Do not combine results from these separate evaluation series as if they were one matched experiment.
+Before KAR V2, I evaluated Full Chain-of-Thought (CoT) fine-tuning and student-aware loss weighting.
 
-## 6. Research limitations
+The historical corrected evaluation recorded:
 
-The conservative KAR V2 implementation produced transformed training data, was used for LoRA fine-tuning, and has an archived full-test evaluation.
+| Model | Correct Answers | Accuracy |
+|---|---:|---:|
+| Original Qwen student | 489/1,319 | 37.07% |
+| Full-CoT LoRA | 405/1,319 | 30.71% |
+| Student-aware weighted LoRA | 396/1,319 | 30.02% |
 
-However, the V2 experiment did not improve held-out GSM8K accuracy.
+A separate committed original-student baseline records 493 correct answers out of 1,319. The differences between saved baseline predictions have not been fully reconciled.
 
-Only six of the 1,024 training examples were modified. The experiment did not isolate the causal effect of those six modifications from the effects of fine-tuning.
+I have kept these earlier results separate from the KAR V2 comparison because the evaluation histories have not all been verified as matching runs. They should not be interpreted as one controlled experiment.
 
-Student negative log-likelihood measures predictability, not mathematical correctness.
+## 6. Research Limitations
 
-Fully automatic reasoning-dependency validation, larger-scale adaptation coverage, efficiency improvements, and superiority over existing distillation methods have not been established.
+The KAR V2 experiment shows that I was able to construct a transformed reasoning dataset using approved KEEP, ADAPT, and REMOVE actions, train a LoRA model on that dataset, and evaluate the resulting model.
 
-## 7. Recommended advisor verification
+However, the experiment did not improve accuracy on the held-out GSM8K test set.
 
-For a minimal independent verification:
+One important limitation is that only six of the 1,024 training examples were modified. Most of the dataset remained unchanged, making it difficult to determine how much of the model's performance was affected by those modifications rather than fine-tuning itself.
 
-1. Clone the reviewed repository revision.
-2. Install the pinned dependencies.
-3. Reconstruct and verify the GSM8K datasets.
-4. Run the KAR V2 integration test.
-5. Load the saved LoRA adapter and run the five-question smoke test.
-6. Optionally rerun all 1,319 GSM8K test questions.
+The framework also uses student negative log-likelihood (NLL) to estimate how difficult a reasoning step is to predict. NLL does not directly measure mathematical correctness or whether modifying the step will improve final-answer accuracy.
 
-No retraining is necessary for these checks when the saved adapter is available.
+Additional limitations include the use of manual approvals, heuristic reasoning-dependency checks, limited adaptation coverage, and evaluation with a single student architecture without repeated training across multiple random seeds.
+
+The results therefore demonstrate that the conservative workflow can be implemented and evaluated. They do not establish improved accuracy, training efficiency, or superiority over existing distillation methods.
+
+## 7. How to Verify the Project
+
+For a basic review of the implementation and saved model, I recommend the following steps:
+
+1. Clone the repository and install the required dependencies.
+2. Reconstruct the prepared GSM8K datasets and confirm the SHA256 checksums.
+3. Run the KAR V2 integration test.
+4. Load the saved LoRA adapter and complete the five-question inference test.
+5. Review the archived 1,319-question GSM8K evaluation results.
+6. Optionally rerun the full test evaluation.
+
+The trained LoRA adapter is already included in the repository, so retraining is not necessary to review the saved model or reproduce its inference behavior.
