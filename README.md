@@ -158,6 +158,8 @@ Only two candidates, or 1.43%, reduced student NLL. The remaining 138 did not.
 
 The mean adapted-minus-original NLL difference was +0.5567, indicating that the rewrites had higher average NLL in this experiment.
 
+**Reproducibility note:** The original candidate-level evaluation artifact for this separate 140-candidate experiment has not been recovered during the final repository review. The reported aggregate results are retained from the research documentation but could not be independently recalculated from the currently available files.
+
 ### V4 Adaptation Pilot
 
 The V4 generator explored additional arithmetic-scaffolding rewrites.
