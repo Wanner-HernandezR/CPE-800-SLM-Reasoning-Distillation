@@ -11,7 +11,7 @@ My research focuses on how small language models learn mathematical reasoning an
 
 Instead of always training on a complete reference reasoning chain, I investigated whether individual steps could be preserved, adapted, or removed according to their difficulty and importance to the solution.
 
-I used Qwen2.5-0.5B-Instruct and the GSM8K dataset to explore this question. The experiments include baseline evaluation, Chain-of-Thought (CoT) fine-tuning, student-aware loss weighting, step-level negative log-likelihood (NLL) analysis, inference-time retry strategies, arithmetic correction, and a limited KEEP/ADAPT/REMOVE (KAR) implementation.
+I used Qwen2.5-0.5B-Instruct and the Grade School Math 8K (GSM8K) dataset to explore this question. The experiments include baseline evaluation, Chain-of-Thought (CoT) fine-tuning, student-aware loss weighting, step-level negative log-likelihood (NLL) analysis, inference-time retry strategies, arithmetic correction, and a limited KEEP/ADAPT/REMOVE (KAR) implementation.
 
 The training experiments used reference reasoning from GSM8K. I did not generate new reasoning chains using a separate teacher model.
 
@@ -35,7 +35,7 @@ The final training dataset contained:
 
 Six training examples were modified, while 1,018 remained unchanged.
 
-I successfully tested dataset reconstruction against the recorded SHA256 checksums, ran the KAR V2 integration test, and loaded the saved LoRA adapter for a five-question inference check.
+I successfully tested dataset reconstruction against the recorded SHA256 checksums, ran the KAR V2 integration test, and loaded the saved adapter produced by low-rank adaptation (LoRA) fine-tuning for a five-question inference check.
 
 The archived full GSM8K evaluation recorded:
 
@@ -281,6 +281,18 @@ For implementation details and test instructions, see:
 
 - [KAR Framework](docs/KAR_FRAMEWORK.md)
 - [Professor Verification and Reproducibility](docs/PROFESSOR_REPRODUCIBILITY.md)
+
+
+## V6B: Structured Retry Development Experiment
+
+A separate V6B development experiment evaluated whether structured retry could improve mathematical reasoning accuracy.
+
+On a 500-question development subset, structured retry answered 239 questions correctly (47.80%), compared with 228 correct answers (45.60%) for the V5 comparator.
+
+This represents an improvement of 2.20 percentage points within that development experiment. However, these exploratory results do not establish an improvement on the official GSM8K test set.
+
+V6B was an inference-time experiment and should not be confused with the KAR V2 training framework.
+
 
 ## V7: Verifier-Prioritized Independent Re-Solving
 
