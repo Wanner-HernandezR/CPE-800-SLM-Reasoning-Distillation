@@ -69,6 +69,27 @@ On December 6, 2026, I tested the reconstruction using a separate temporary dire
 
 These results confirm that the reconstruction produced files matching the recorded manifest. Existing datasets should be checked before running the reconstruction in a directory that already contains files.
 
+
+### Preparing the Dataset for the KAR V2 Integration Test
+
+The reconstruction command above verifies dataset integrity but does not write files. On a fresh repository checkout, the KAR V2 integration test also requires the reconstructed training dataset.
+
+To save the verified datasets into a new directory:
+
+```bash
+python src/reconstruct_gsm8k_from_manifest.py --output-dir ../cpe800_reconstructed_gsm8k
+```
+
+Then prepare the local training dataset:
+
+```bash
+mkdir -p data/processed
+cp -n ../cpe800_reconstructed_gsm8k/gsm8k_reference_cot_train1024.jsonl data/processed/
+```
+
+The output directory must not already exist. The copy command avoids overwriting an existing file. The local `data/processed/` directory is excluded from Git tracking.
+
+
 ## 3. Testing the KAR V2 Implementation
 
 The integration test checks whether the approved KEEP, ADAPT, and REMOVE actions are applied correctly when constructing the transformed training dataset.
