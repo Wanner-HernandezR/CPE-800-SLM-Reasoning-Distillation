@@ -481,9 +481,9 @@ The completed results do not establish that the proposed framework is more accur
 
 **KAR V2:** The approval-gated workflow was implemented and tested. Its archived GSM8K evaluation recorded 29.11% accuracy compared with 37.45% for its paired original-student baseline.
 
-**Research poster:** Submitted.
+**Research poster:** Presented and awarded second place.
 
-**Final IEEE paper:** In preparation.
+**Final IEEE paper:** Completed eight-page manuscript; final submission pending.
 
 **Submission deadline:** December 15, 2026.
 
