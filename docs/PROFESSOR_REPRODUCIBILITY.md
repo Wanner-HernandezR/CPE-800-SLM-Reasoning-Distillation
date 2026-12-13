@@ -50,7 +50,7 @@ I included a reconstruction script so that the prepared datasets do not have to 
 On a fresh repository checkout, run:
 
 ```bash
-python src/reconstruct_gsm8k_from_manifest.py --output-dir data/processed
+python src/reconstruct_gsm8k_from_manifest.py
 ```
 
 The script uses the saved manifest:
