@@ -223,3 +223,15 @@ __marimo__/
 
 # Virtual environment
 .venv/
+
+# Additional protection for local secrets and credentials
+.env.*
+!.env.example
+
+# Private keys and sensitive certificate containers
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
